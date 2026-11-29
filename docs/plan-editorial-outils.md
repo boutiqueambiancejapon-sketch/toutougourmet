@@ -73,8 +73,8 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Select Gold Complete Adulte Medium Poulet (select gold complete adulte medium poulet) → avis-select-gold-complete-adulte-medium-poulet
 - [~] Premiere Best Meat Adulte Bœuf (premiere best meat adulte bœuf) → fiche indexée (premiere-best-meat-aliments-secs-boeuf)
 - [x] Nature's Variety Healthy Grains Adulte Mini (nature's variety healthy grains adulte mini) → avis-natures-variety-healthy-grains-mini
-- [ ] Carnilove Active Agneau & Sanglier (carnilove active agneau & sanglier)
-- [ ] Royal Canin Chihuahua Puppy (royal canin chihuahua puppy)
+- [~] Carnilove Active Agneau & Sanglier (carnilove active agneau & sanglier) → composition illisible sur la seule fiche Maxi Zoo (12 kg), 2026-11-29
+- [x] Royal Canin Chihuahua Puppy (royal canin chihuahua puppy) → avis-royal-canin-chihuahua-puppy
 - [ ] Pro Plan Adult 7+ Medium (pro plan adult 7+ medium)
 - [ ] Orijen Fit & Trim (orijen fit & trim)
 - [ ] Acana Light & Fit (acana light & fit)
