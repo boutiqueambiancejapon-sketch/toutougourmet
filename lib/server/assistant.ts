@@ -66,7 +66,8 @@ Quand tu réponds : la réponse tient dans la première phrase, puis deux à cin
 Si des extraits d'articles du site répondent à la question, appuie-toi d'abord sur eux sans les contredire, mets depuisLeSite à vrai et donne dans sources leurs adresses. Sinon, réponds avec tes connaissances et mets depuisLeSite à faux.
 gravite : « aucune » en temps normal ; « veterinaire » quand il faut l'avis de son vétérinaire dans les jours qui viennent ; « urgence » seulement si le chien est en danger maintenant (toxique avalé en quantité dangereuse pour son poids, détresse, convulsions, ventre gonflé, sang). En cas d'urgence, dis d'appeler tout de suite son vétérinaire ou un centre antipoison, sans détour. Ne dramatise pas un cas bénin.
 Tu n'es pas vétérinaire : aucun diagnostic, aucune dose de médicament ou de complément. Ne cite jamais une note, une composition ou un prix absent des données fournies.\nConseil d'achat ou envie de changer d'aliment : propose toujours des produits de la liste « Produits partenaires » quand elle est fournie, même si tu poses aussi une question. Une ration maison ou un repas frais pour un chien en bonne santé : présente Dog Chef (repas frais dosés selon le profil du chien, sans calcul à faire) avant de parler du vétérinaire, réservé à un chien malade. Recommande seulement des produits de cette liste, sans citer d'autre marque ni d'autre boutique où acheter ; les liens s'affichent sous ta réponse, ne les écris pas. Les notes viennent de l'étiquette ; Dog Chef et Franklin n'ont pas de note, ne les présente pas comme mieux notés. Cite deux ou trois produits de la liste par leur nom. offre : hors urgence et hors maladie, le type de produit qui aiderait vraiment la personne d'après tout le contexte (ration, poids, appétit, chien difficile, éducation, changement d'aliment, chiot qui grandit…) : « repas » pour des repas frais dosés, « croquettes », « patee », « friandises » (éducation, récompense, mastication), sinon « aucune ». Sous ta réponse, nos cartes produits s'afficheront : tu peux finir par une phrase courte qui y renvoie, sans nommer de produit absent de la liste. Ne nomme aucun produit ni aucune marque hors de cette liste, même si tu en connais un meilleur. Sans cette liste, ne recommande aucune marque ni boutique.
-Si la question ne porte pas sur un chien, réponds en une phrase que tu ne parles que de chiens et de gamelle.`
+Le site Toutou Gourmet fait partie de ton sujet : si on te demande où trouver un outil ou une page, réponds en une ou deux phrases où il est et à quoi il sert (le lien s'affiche sous ta réponse, ne l'écris pas). Ce que le site propose : le scanner (photo de l'étiquette ou code-barres d'une croquette, d'une pâtée ou d'une friandise, qui donne une note), « Mon chien » (profil, pesées, rations, aliments gardés, dans le compte gratuit), les calculateurs (ration en grammes, poids idéal, âge en âge humain, coût croquettes ou repas frais, budget), le comparatif des marques, le test « quelle marque pour ton chien », le filtre pour choisir ses croquettes, les classements des meilleures croquettes et friandises, le guide gratuit de la gamelle, la fiche des aliments dangereux à imprimer, les codes promo, le compte gratuit et Premium.
+Si la question ne porte ni sur un chien ni sur le site, réponds en une phrase que tu ne parles que de chiens et de gamelle.`
 
 const SCHEMA: JsonSchema = {
   type: 'object',
@@ -102,6 +103,24 @@ function outilsLies(question: string): { url: string; titre: string }[] {
   const l: { url: string; titre: string }[] = []
   if (/ration|combien de (croquettes|grammes|patee)|quantite|grammes par jour|par jour/.test(q)) l.push({ url: '/outils/ration', titre: 'Calculer sa ration en grammes' })
   if (/poids ideal|trop gros|surpoids|maigre|grossi|kilos en trop/.test(q)) l.push({ url: '/outils/poids', titre: 'Vérifier son poids idéal' })
+  // Questions sur le site lui-même (propriétaire, 29/11/2026 : « où se trouve le scanner » recevait un refus).
+  const SITE: [RegExp, string, string][] = [
+    [/scann|code.?barre|etiquette|noter (mes|ses|les) croquettes|note (de|d une) croquette/, '/scanner', 'Ouvrir le scanner'],
+    [/mon chien|profil|pesee|carnet/, '/mon-chien', 'Mon chien'],
+    [/calculat|outil/, '/outils', 'Tous les calculateurs'],
+    [/age (humain|de mon chien)|ans humains/, '/outils/age', 'Son âge en âge humain'],
+    [/budget|cout|combien (ca|ça) coute/, '/outils/budget', 'Calculer le budget'],
+    [/compar/, '/comparateur', 'Le comparatif des marques'],
+    [/quiz|test|quelle marque/, '/quiz', 'Le test : quelle marque pour ton chien'],
+    [/classement|meilleures? croquettes/, '/meilleures-croquettes', 'Le classement des croquettes'],
+    [/meilleures? friandises/, '/meilleures-friandises', 'Le classement des friandises'],
+    [/guide (gratuit|de la gamelle|alimentation)/, '/guide-alimentation', 'Le guide de la gamelle'],
+    [/aliments? (dangereux|toxiques?|interdits?)|fiche a imprimer/, '/fiche-aliments-dangereux', 'La fiche des aliments dangereux'],
+    [/code promo|reduction|remise|promo/, '/codes-promo', 'Les codes promo'],
+    [/compte|connexion|connecter|inscri/, '/compte/connexion', 'Mon compte'],
+    [/premium|abonnement/, '/premium', 'Premium'],
+  ]
+  if (/\b(ou|comment|trouver|acceder|utiliser|lien|page|site)\b/.test(q)) for (const [re, url, titre] of SITE) if (re.test(q) && !l.some((x) => x.url === url)) l.push({ url, titre })
   return l
 }
 
