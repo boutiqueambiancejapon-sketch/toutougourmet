@@ -333,3 +333,8 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 ## 2026-11-28 — Relecture de cohérence (nuit)
 - File épuisée : 2 articles relus (`avis-natures-variety-healthy-grains-mini` 1 correction : transition 7 à 10 jours ; `chien-peut-manger-foie-gras` 1 correction : surveillance trois jours, + `chien-peut-manger-foie` et `chien-peut-manger-canard` alignés sur le gras plutôt que le sel). Détail dans `docs/coherence-queue.md`. En ligne (release 00dca26d).
 - À voir : promo Maxi Zoo −20 % sur la Healthy Grains Mini depuis le 28 ; `prix_kg` faux (8,10 au lieu de 10,79) pour Healthy Grains Mini Poissons Blancs 1,5 kg dans `app.food_price`.
+
+## 2026-11-29 : relecture de cohérence (2 articles, file vide)
+- `complement-alimentaire-articulation-chien` : 4 corrections (le scanner note bien les compléments, délai moule verte 4 à 8 semaines, TL;DR, prix et dose Royal Canin) ; `complement-alimentaire-chien` aligné sur le barème compléments.
+- `croquettes-premium-ou-supermarche` : beagle → cocker pour un chien de 15 kg.
+- La file `docs/coherence-queue.md` n'a plus d'article à relire : la tâche de nuit attend les nouveaux articles.
