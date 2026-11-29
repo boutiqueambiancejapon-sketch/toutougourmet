@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import { openDataCredit } from '@/components/scanner/SourceNotice'
 import type { FoodAnalysis } from '@/db/schema'
 import { sansDetail } from '@/lib/scanner/baremes/fiche'
@@ -131,7 +132,7 @@ export function ficheA4Data(row: FoodAnalysis): FicheA4Data {
     alternatives: alternativesFor(row.brand, sansDetail(d) ? null : d.score, kindOf(d)).map(({ brand, reason }) => ({
       name: brand.name,
       reason: clipWords(reason, 110),
-      url: `toutou-gourmet.com/chien/marque/${brand.slug}`,
+      url: `toutou-gourmet.com${brandPath(brand.slug)}`,
     })),
     url,
     qr: qrDataUri(url),

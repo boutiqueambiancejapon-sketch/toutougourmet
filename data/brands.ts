@@ -350,3 +350,12 @@ export function getDuelPairs(): [Brand, Brand][] {
   }
   return pairs
 }
+
+/** Adresse finale de la page d'une marque : une marque dont la page redirige (next.config.ts) renvoie directement vers sa destination,
+ *  pour ne jamais faire passer un lien interne par une redirection (audit SEO du 29/11/2026). */
+const BRAND_REDIRECTS: Record<string, string> = {
+  'dogfy-diet': '/chien/avis-marques/avis-dogfy-diet-repas-frais-chien',
+  fidelis: '/chien/avis-marques/avis-fidelis-menus-frais-chien-bocaux',
+  'petty-well': '/chien/marque/ultra-premium-direct',
+}
+export const brandPath = (slug: string): string => BRAND_REDIRECTS[slug] ?? `/chien/marque/${slug}`

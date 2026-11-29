@@ -1,5 +1,6 @@
 'use client'
 
+import { brandPath } from '@/data/brands'
 import { useId, useState } from 'react'
 import Link from 'next/link'
 import { track } from '@/lib/analytics'
@@ -93,7 +94,7 @@ export function BudgetCalculator({ dog }: { dog?: AccountDog | null }) {
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-line border-y border-line p-0">
               {rows.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/chien/marque/${r.slug}`} className="group flex min-h-14 items-center gap-3 py-2 text-ink no-underline">
+                  <Link href={`${brandPath(r.slug)}`} className="group flex min-h-14 items-center gap-3 py-2 text-ink no-underline">
                     <span className="flex min-w-0 grow flex-col">
                       <span className="font-semibold group-hover:underline">{r.name}</span>
                       <span className="text-sm text-ink-2">{r.type === 'croquettes' ? 'Croquettes, voir la fiche' : 'Repas frais, voir la fiche'}</span>

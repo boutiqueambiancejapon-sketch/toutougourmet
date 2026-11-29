@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 // @cdc lot 6 — page marque du classement : toutes les fiches PUBLIÉES d'aliments complets d'une
 // marque et leur note moyenne. Toujours noindex (décision du 2026-11-05). Lien vers la fiche marque
 // du site quand la marque est partenaire (data/brands.ts). Title « Croquettes {marque} : avis et
@@ -111,7 +112,7 @@ export default async function BrandRankingPage({ params }: Params) {
       {partner ? (
         <p className="m-0 rounded-box border border-line bg-paper p-4 text-[15px] leading-relaxed text-ink-2">
           {`${partner.name} fait partie des marques testées par la rédaction : prix, livraison et avis des clients sont sur sa `}
-          <Link href={`/chien/marque/${partner.slug}`} className="font-semibold text-orange-ink underline underline-offset-2">
+          <Link href={`${brandPath(partner.slug)}`} className="font-semibold text-orange-ink underline underline-offset-2">
             {`fiche ${partner.name}`}
           </Link>
           .

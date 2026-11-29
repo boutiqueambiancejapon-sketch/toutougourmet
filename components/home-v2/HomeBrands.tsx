@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { brands } from '@/data/brands'
 
@@ -14,7 +15,7 @@ export function HomeBrands() {
         <ul role="list" className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((b) => (
             <li key={b.slug}>
-              <Link href={`/chien/marque/${b.slug}`} className="flex h-full flex-col gap-1.5 rounded-card border border-cream/20 p-5 text-cream no-underline hover:border-cream">
+              <Link href={`${brandPath(b.slug)}`} className="flex h-full flex-col gap-1.5 rounded-card border border-cream/20 p-5 text-cream no-underline hover:border-cream">
                 <span className="font-display text-xl font-black">{b.name}</span>
                 <span className="text-sm text-cream/75">{b.tagline}</span>
                 {b.discountOffer ? <span className="mt-auto self-start rounded-pill bg-amber px-3 py-1 text-xs font-semibold text-amber-ink">{b.discountOffer}</span> : null}

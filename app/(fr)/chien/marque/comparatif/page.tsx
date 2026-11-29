@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getDuelPairs } from '@/data/brands'
@@ -38,7 +39,7 @@ export default function ComparatifHubPage() {
       <ul role="list" className="m-0 grid list-none grid-cols-1 gap-x-8 border-t border-line p-0 md:grid-cols-2">
         {comparisons.map(({ slug, label, editorial }) => (
           <li key={slug} className="border-b border-line">
-            <Link href={`/chien/marque/${slug}`} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
+            <Link href={`${brandPath(slug)}`} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
               <span className="flex grow flex-col">
                 <span className="font-semibold group-hover:underline">{label}</span>
                 <span className="text-sm text-ink-2">{editorial ? 'Article détaillé' : 'Tableau des faits et choix selon ton chien'}</span>

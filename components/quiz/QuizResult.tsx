@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { QuizAccountInvite } from './QuizAccountInvite'
 import { NextSteps, type NextStep } from '@/components/outils/NextSteps'
@@ -31,7 +32,7 @@ function rationLink(answers: QuizAnswers): NextStep {
   }
 }
 
-const reviewHref = (b: BrandKey) => `/chien/marque/${brandSlugMap[b]}`
+const reviewHref = (b: BrandKey) => `${brandPath(brandSlugMap[b])}`
 
 /** Après l'inscription : formulaire du chien pré-rempli avec le poids donné au test. */
 function profileReturn(answers: QuizAnswers): string {

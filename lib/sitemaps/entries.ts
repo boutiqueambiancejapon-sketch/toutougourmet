@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import { categories } from '@/data/categories'
 import { brands, getDuelPairs } from '@/data/brands'
 import { BRAND_PAGES_DATE, PAGE_DATES } from '@/data/page-dates'
@@ -44,13 +45,13 @@ function pageDate(path: string): Date {
 }
 
 function brandEntries(): SitemapEntry[] {
-  const brandPages = brands.filter((b) => b.slug !== 'dogfy-diet').map((b) => ({ path: `/chien/marque/${b.slug}`, lastmod: day(BRAND_PAGES_DATE) }))
+  const brandPages = brands.filter((b) => b.slug !== 'dogfy-diet').map((b) => ({ path: `${brandPath(b.slug)}`, lastmod: day(BRAND_PAGES_DATE) }))
   const duels = getDuelPairs().map(([a, b]) => {
     const slug = `${a.slug}-vs-${b.slug}`
     // Duel éditorial (content/comparatifs) : sa date ; duel automatique : date des fiches marque
     const editorial = getComparatif(slug)
     const date = editorial ? toDate(editorial.frontmatter.updatedAt) ?? toDate(editorial.frontmatter.date) : null
-    return { path: `/chien/marque/${slug}`, lastmod: date ?? day(BRAND_PAGES_DATE) }
+    return { path: `${brandPath(slug)}`, lastmod: date ?? day(BRAND_PAGES_DATE) }
   })
   return [...brandPages, ...duels, { path: '/chien/marque/comparatif', lastmod: pageDate('/chien/marque/comparatif') }]
 }

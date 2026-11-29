@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { brandOfferLabel, type Brand } from '@/data/brands'
 import { BRAND_HUB } from '@/data/brand-hub'
@@ -34,7 +35,7 @@ export function BrandPage({ brand }: { brand: Brand }) {
   const links = [
     ...promo,
     ...(fullReviews[brand.slug] ? [fullReviews[brand.slug]] : []),
-    ...(relatedComparatifs[brand.slug] ?? []).map((c) => ({ href: `/chien/marque/${c.slug}`, label: c.label })),
+    ...(relatedComparatifs[brand.slug] ?? []).map((c) => ({ href: `${brandPath(c.slug)}`, label: c.label })),
     { href: '/comparateur', label: 'Comparer les 6 marques' },
     { href: '/chien/marque', label: 'Quelle marque pour ton chien ?' },
   ]
@@ -46,10 +47,10 @@ export function BrandPage({ brand }: { brand: Brand }) {
   const brandSchema = {
     '@context': 'https://schema.org',
     '@type': 'Brand',
-    '@id': `${SITE}/chien/marque/${brand.slug}#marque`,
+    '@id': `${SITE}${brandPath(brand.slug)}#marque`,
     name: brand.name,
     description: brand.tagline,
-    url: `${SITE}/chien/marque/${brand.slug}`,
+    url: `${SITE}${brandPath(brand.slug)}`,
     ...(brand.logo ? { logo: `${SITE}${brand.logo}` } : {}),
   }
 
