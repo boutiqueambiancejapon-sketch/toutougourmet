@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-litchi',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy red Shiba Inu dog (red and cream coat, curled tail, upright triangular ears) lying on a light wooden kitchen floor in soft daylight, next to a small plain white ceramic plate holding three peeled white lychee fruits, with two whole lychees with bumpy red-pink skin beside the plate, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no logo, no writing.',
+    composition:
+      'Full frame, subject edge to edge, dog and plate filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the fruit. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-11-29 pour l'article chien-peut-manger-litchi.",
+  },
+  {
     id: 'art-avis-royal-canin-chihuahua-puppy',
     group: 'articles',
     ratio: '3:2',

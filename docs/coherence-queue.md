@@ -1842,3 +1842,4 @@
   - Vérifié dans la base : notes U 18, Brekkies 25, Beneful 35, Pedigree 37, MultiFit 45, Purina One Mini 55, Eukanuba taille moyenne 80, Franklin Dinde courge poire 89 (30,5 %), Orijen 97 (38 %) ; prix au kilo 1,83, 2,33, 7,83, 2,44 (promo, ancien prix 42,99 €), 8,24 et 13,50 € ; Franklin 5,20 à 9 €/kg (data/brand-content.ts), donc 31 à 54 € pour 6 kg ; coûts mensuels 11, 14, 15 et 49 € ; transition 7 à 10 jours
   - À vérifier (non changé) : Royal Canin « autour de 56/100 sur 160 recettes » (la base donne ce soir 55,4 sur 191 recettes, imports du jour) ; étude Brambillasca 2010 : 8 chiens et prix ×5 confirmés par le résumé, mais race (cockers), digestibilité 70 contre 82 à 85 % et selles 210 contre 120 g non relues (texte intégral PMC bloqué)
 - [ ] `avis-royal-canin-chihuahua-puppy` · nouvel article 2026-11-29
+- [ ] `chien-peut-manger-litchi` · nouvel article 2026-11-29
