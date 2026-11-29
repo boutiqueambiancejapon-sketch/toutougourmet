@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { brands, getDuelPairs } from '@/data/brands'
@@ -57,7 +58,7 @@ export default function MarqueHubPage() {
         <ul role="list" className="m-0 grid list-none grid-cols-1 gap-x-8 border-t border-line p-0 md:grid-cols-2">
           {duels.map(([a, b]) => (
             <li key={`${a.slug}-${b.slug}`} className="border-b border-line">
-              <Link href={`/chien/marque/${a.slug}-vs-${b.slug}`} className="group flex min-h-14 items-center gap-3 py-2.5 text-ink no-underline">
+              <Link href={`${brandPath(a.slug)}-vs-${b.slug}`} className="group flex min-h-14 items-center gap-3 py-2.5 text-ink no-underline">
                 <span className="grow font-semibold group-hover:underline">{a.name} vs {b.name}</span>
                 <IconChevron className="size-4 text-ink-2" />
               </Link>

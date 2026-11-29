@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { brands, brandOfferLabel, type BrandFacts } from '@/data/brands'
 import { frTypo } from '@/lib/utils'
@@ -44,7 +45,7 @@ export function BrandTable({ detailed = false, caption }: { detailed?: boolean; 
           {brands.map((b) => (
             <tr key={b.slug} className="border-b border-line last:border-b-0">
               <th scope="row" className="sticky left-0 w-36 bg-paper px-4 py-3 align-top font-semibold">
-                <Link href={`/chien/marque/${b.slug}`} className="text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">
+                <Link href={`${brandPath(b.slug)}`} className="text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">
                   {b.name}
                 </Link>
                 {b.stockNote && !detailed ? (

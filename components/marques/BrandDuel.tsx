@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { brandOfferLabel, type Brand, type BrandFacts } from '@/data/brands'
 import { BreadcrumbNav } from '@/components/ui/BreadcrumbNav'
@@ -26,7 +27,7 @@ export function BrandDuel({ brandA, brandB }: { brandA: Brand; brandB: Brand }) 
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${brandA.name} vs ${brandB.name}`,
-    itemListElement: pair.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, url: `https://www.toutou-gourmet.com/chien/marque/${b.slug}` })),
+    itemListElement: pair.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, url: `https://www.toutou-gourmet.com${brandPath(b.slug)}` })),
   }
   return (
     <>
@@ -53,7 +54,7 @@ export function BrandDuel({ brandA, brandB }: { brandA: Brand; brandB: Brand }) 
                   <th scope="col" className="w-24 px-3 py-3 font-semibold text-ink md:w-40 md:px-4">Critère</th>
                   {pair.map((b) => (
                     <th key={b.slug} scope="col" className="px-3 py-3 font-semibold text-ink md:px-4">
-                      <Link href={`/chien/marque/${b.slug}`} className="text-ink underline decoration-line-2 underline-offset-4">{b.name}</Link>
+                      <Link href={`${brandPath(b.slug)}`} className="text-ink underline decoration-line-2 underline-offset-4">{b.name}</Link>
                     </th>
                   ))}
                 </tr>

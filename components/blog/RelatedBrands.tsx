@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import { brands, brandTone, type Brand } from '@/data/brands'
 
@@ -35,7 +36,7 @@ export function RelatedBrands({ sticky = true, seed = '' }: { sticky?: boolean; 
           return (
             <li key={b.slug}>
               <Link
-                href={`/chien/marque/${b.slug}`}
+                href={`${brandPath(b.slug)}`}
                 className="group flex items-center gap-3 rounded-box border border-line bg-paper p-4 no-underline hover:border-line-2"
               >
                 <div className="min-w-0 flex-1">

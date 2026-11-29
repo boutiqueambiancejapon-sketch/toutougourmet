@@ -1,3 +1,4 @@
+import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import type { Alternative } from '@/lib/scanner/seo'
 import type { BetterProduct } from '@/lib/server/scanner-catalog'
@@ -50,7 +51,7 @@ export function FicheAlternatives({ alternatives, better = null, category = null
               >
                 {`Voir ${brand.name}`}
               </a>
-              <Link href={`/chien/marque/${brand.slug}`} className="text-sm text-ink-2 underline underline-offset-2">
+              <Link href={`${brandPath(brand.slug)}`} className="text-sm text-ink-2 underline underline-offset-2">
                 {`Notre avis sur ${brand.name}`}
               </Link>
             </div>
