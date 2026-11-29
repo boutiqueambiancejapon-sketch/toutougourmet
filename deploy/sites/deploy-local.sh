@@ -24,6 +24,8 @@ SHA=$(git -C "$SRC" rev-parse --short=12 "$BRANCH")
 CUR=$(basename "$(readlink -f "$ROOT/current" 2>/dev/null || echo none)")
 if [[ "$SHA" == "$CUR" && "$FORCE" != "--force" ]]; then echo "$NAME déjà à jour ($SHA)."; exit 0; fi
 DEST=$ROOT/releases/$SHA
+# --force sur la version en ligne : nouveau dossier, jamais un rm du dossier servi (29/11/2026 : New York hors ligne une minute).
+[[ "$(readlink -f "$ROOT/current" 2>/dev/null)" == "$DEST" ]] && DEST=$ROOT/releases/$SHA-r$(date +%H%M%S)
 rm -rf "$DEST"; mkdir -p "$DEST"
 git -C "$SRC" archive "$BRANCH" | tar -x -C "$DEST"
 PREV=$(readlink -f "$ROOT/current" 2>/dev/null || true)
