@@ -1829,5 +1829,15 @@
   - Coin de toast chez un chien de 20 kg « un œil sur lui pendant deux jours » → trois jours (tableau 72 h, encadré 24 à 72 h, étape « trois jours »)
   - Aligné : `chien-peut-manger-foie` et `chien-peut-manger-canard` donnaient le sel et l'alcool comme raisons d'éviter le foie gras → moitié graisse, risque de pancréatite (1,1 g de sel et 0,6 % d'armagnac pour 100 g, Open Food Facts)
   - Vérifié : tranche de 40 g à 204 kcal et 21 g de gras (511 kcal, 53 g pour 100 g), gras huit fois les protéines (6,4 g), 300 g = 3,3 g de sel, sous le seuil de 2 à 3 g par kilo (comme chien-peut-manger-jambon), part de ration 3 kg / 10 kg / 30 kg cohérente avec un besoin de chien stérilisé, races à pancréatite (comme pancreatite-chien-alimentation-guide et repas-noel), signes dans les 24 à 72 h partout
-- [ ] `complement-alimentaire-articulation-chien` · nouvel article 2026-11-28
-- [ ] `croquettes-premium-ou-supermarche` · nouvel article 2026-11-28
+- [x] `complement-alimentaire-articulation-chien` · nouvel article 2026-11-28 · relu 2026-11-29 : 4 corrections (+ 1 fichier aligné)
+  - « Les compléments n'ont pas de note dans notre scanner » → le scanner a un barème compléments (Canosept et bouchée Royal Canin notés en base), PetBalance pas encore dans le scanner
+  - Délai moule verte « 6 à 8 semaines » → 4 à 8 semaines (comme moule-verte-chien-arthrose-dosage)
+  - TL;DR « au bout de deux à trois mois » → d'un à trois mois (moule verte 4 à 8 semaines, oméga-3 2 à 3 mois dans le tableau)
+  - Royal Canin : dose « Selon l'emballage », prix « Non relevé » → aucune dose par poids sur la fiche, 16,99 € (Maxi Zoo et base, 29/11)
+  - Aligné : `complement-alimentaire-chien` disait aussi que les compléments n'ont pas de note → barème à part (FortiFlora et huile de saumon PetBalance notés), poudre PetBalance pas encore notée
+  - Vérifié (fiches Maxi Zoo) : poudre PetBalance 28,49 € les 600 g, 42,99 € les 1,2 kg, 1 cc ≈ 5 g, 1 à 1,5 cc de 11 à 20 kg et 2 cc de 21 à 30 kg, d'où 7 à 11 € par mois à 15 kg et 11 à 14 € à 30 kg ; dès 12 semaines ; Canosept 19,99 €, glucosamine 10 %, moule verte 10 %, collagène 5 %, chondroïtine, extrait d'encens dans les additifs, aucune dose par poids ; bouchée Royal Canin 313 kcal/100 g, 12,5 kcal la bouchée, moule verte 1,4 % ; Labradors de Kealy (25 % de moins, environ 1,8 an de plus) ; glucosamine 4 à 8 semaines (comme glucosamine-chondroitine-chien-articulations)
+  - À vérifier (non changé) : granulés PetBalance 675 g (29,99 €, maïs en tête, moule verte 25 %, ½ cc pour 10 kg), fiche Maxi Zoo introuvable ce soir
+- [x] `croquettes-premium-ou-supermarche` · nouvel article 2026-11-28 · relu 2026-11-29 : 1 correction
+  - Chien de 15 kg « comme un beagle » (9 à 11 kg) → comme un cocker (même correction que avis-select-gold-complete-adulte-medium-poulet)
+  - Vérifié dans la base : notes U 18, Brekkies 25, Beneful 35, Pedigree 37, MultiFit 45, Purina One Mini 55, Eukanuba taille moyenne 80, Franklin Dinde courge poire 89 (30,5 %), Orijen 97 (38 %) ; prix au kilo 1,83, 2,33, 7,83, 2,44 (promo, ancien prix 42,99 €), 8,24 et 13,50 € ; Franklin 5,20 à 9 €/kg (data/brand-content.ts), donc 31 à 54 € pour 6 kg ; coûts mensuels 11, 14, 15 et 49 € ; transition 7 à 10 jours
+  - À vérifier (non changé) : Royal Canin « autour de 56/100 sur 160 recettes » (la base donne ce soir 55,4 sur 191 recettes, imports du jour) ; étude Brambillasca 2010 : 8 chiens et prix ×5 confirmés par le résumé, mais race (cockers), digestibilité 70 contre 82 à 85 % et selles 210 contre 120 g non relues (texte intégral PMC bloqué)
