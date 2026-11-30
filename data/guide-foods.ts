@@ -39,7 +39,7 @@ export const FOOD_FAMILY: Record<string, GuideFamily> = Object.fromEntries([
   ...fam('viandes', [
     'chien-peut-manger-agneau', 'chien-peut-manger-boeuf-cru', 'chien-peut-manger-canard', 'chien-peut-manger-crevettes',
     'chien-peut-manger-dinde', 'chien-peut-manger-foie', 'chien-peut-manger-jambon', 'chien-peut-manger-lapin',
-    'chien-peut-manger-porc', 'chien-peut-manger-poulet-cru', 'chien-peut-manger-sardines', 'chien-peut-manger-saumon',
+    'chien-peut-manger-porc', 'chien-peut-manger-poulet-cru', 'chien-peut-manger-saint-jacques', 'chien-peut-manger-sardines', 'chien-peut-manger-saumon',
     'chien-peut-manger-thon', 'chien-peut-manger-viande-crue-barf', 'os-poulet-chien-danger',
   ]),
   ...fam('feculents', [

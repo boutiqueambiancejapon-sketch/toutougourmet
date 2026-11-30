@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-saint-jacques',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy Cavalier King Charles Spaniel (Blenheim chestnut and white coat, long silky ears) sitting on a warm light wooden kitchen floor in soft daylight, next to a small plain white ceramic plate holding two plain cooked white scallop meats cut in half, beside one empty open scallop shell lying flat on the floor, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no logo, no brand name, no writing.',
+    composition:
+      'Full frame, subject edge to edge, dog, plate and the shell filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the scallops. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-11-30 pour l'article chien-peut-manger-saint-jacques.",
+  },
+  {
     id: 'art-repas-frais-chiot-age-quantite',
     group: 'articles',
     ratio: '3:2',
