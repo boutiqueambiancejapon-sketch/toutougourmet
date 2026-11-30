@@ -54,6 +54,7 @@ fi
 (cd "$DEST" && NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 vps-build --name "$NAME-deploy" -- npx next build)
 chgrp -R sites "$DEST/.next" && chmod -R g+w "$DEST/.next"
 ln -sfn "$DEST" "$ROOT/current.new" && mv -T "$ROOT/current.new" "$ROOT/current"
+sudo systemctl enable "site@$NAME" >/dev/null 2>&1 || true  # démarrage automatique au redémarrage du serveur (30/11/2026 : Belgique et New York ne repartaient pas)
 sudo systemctl restart "site@$NAME"
 ls -1dt "$ROOT"/releases/* | tail -n +3 | xargs -r sudo rm -rf
 echo "✓ $NAME en ligne : $SHA (port $PORT)"
