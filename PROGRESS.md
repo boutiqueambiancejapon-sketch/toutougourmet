@@ -340,3 +340,8 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `complement-alimentaire-articulation-chien` : 4 corrections (le scanner note bien les compléments, délai moule verte 4 à 8 semaines, TL;DR, prix et dose Royal Canin) ; `complement-alimentaire-chien` aligné sur le barème compléments.
 - `croquettes-premium-ou-supermarche` : beagle → cocker pour un chien de 15 kg.
 - La file `docs/coherence-queue.md` n'a plus d'article à relire : la tâche de nuit attend les nouveaux articles.
+
+## 2026-11-30 : relecture de cohérence (2 articles, file vide)
+- `avis-royal-canin-chihuahua-puppy` : 1 correction (Franklin est bien noté au scanner, 83 à 92/100 en adulte ; sa recette chiot a deux protéines et n'est pas encore notée). Ration et âge vérifiés sur la fiche Royal Canin.
+- `chien-peut-manger-litchi` : 3 corrections (seuil du noyau 10 kg comme cerises et prunes, surveillance 72 h, appel si plusieurs noyaux).
+- File vide : la tâche de nuit attend les nouveaux articles.
