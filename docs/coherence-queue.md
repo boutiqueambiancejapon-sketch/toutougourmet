@@ -1841,5 +1841,13 @@
   - Chien de 15 kg « comme un beagle » (9 à 11 kg) → comme un cocker (même correction que avis-select-gold-complete-adulte-medium-poulet)
   - Vérifié dans la base : notes U 18, Brekkies 25, Beneful 35, Pedigree 37, MultiFit 45, Purina One Mini 55, Eukanuba taille moyenne 80, Franklin Dinde courge poire 89 (30,5 %), Orijen 97 (38 %) ; prix au kilo 1,83, 2,33, 7,83, 2,44 (promo, ancien prix 42,99 €), 8,24 et 13,50 € ; Franklin 5,20 à 9 €/kg (data/brand-content.ts), donc 31 à 54 € pour 6 kg ; coûts mensuels 11, 14, 15 et 49 € ; transition 7 à 10 jours
   - À vérifier (non changé) : Royal Canin « autour de 56/100 sur 160 recettes » (la base donne ce soir 55,4 sur 191 recettes, imports du jour) ; étude Brambillasca 2010 : 8 chiens et prix ×5 confirmés par le résumé, mais race (cockers), digestibilité 70 contre 82 à 85 % et selles 210 contre 120 g non relues (texte intégral PMC bloqué)
-- [ ] `avis-royal-canin-chihuahua-puppy` · nouvel article 2026-11-29
-- [ ] `chien-peut-manger-litchi` · nouvel article 2026-11-29
+- [x] `avis-royal-canin-chihuahua-puppy` · nouvel article 2026-11-29 · relu 2026-11-30 : 1 correction
+  - Franklin « une seule protéine nommée » et « pas dans notre scanner » → recette chiot Poulet, Saumon & Fenouil (deux protéines, 70 % de viande, 37,5 % de protéines) ; sept recettes adulte notées 83 à 92/100, recette chiot pas encore notée (data/brand-content.ts, base)
+  - Vérifié : fiche Royal Canin (produit 2438, 30/11) : jusqu'à 8 mois, Chihuahua Adult à 9 mois, tableau de ration identique (29 à 84 g), 30 % / 20 %, ni calcium ni phosphore ni kcal, gluten de blé ; base : notes 64, 58 (Mini Chiot), 86 (Select Gold Chiot Mini), 80 (Nature's Variety), 55 (Chihuahua Adult), prix 22,49 € (14,99 €/kg), 8,00, 7,12 et 10,79 €/kg ; 56 g/j ≈ 1,7 kg et 25 € par mois ; transition 7 à 10 jours
+  - À vérifier (non changé) : la page Royal Canin affiche 12,26 €/kg (prix de la marque, pas Maxi Zoo) ; les Sources citent « Mini Chiot 2 kg » mais le tableau prend le sac de 4 kg (8,00 €/kg)
+- [x] `chien-peut-manger-litchi` · nouvel article 2026-11-29 · relu 2026-11-30 : 3 corrections
+  - FAQ noyau « chien de plus de 20 kg » → plus de 10 kg (comme le texte de l'article, cerises, prunes et abricots)
+  - Surveillance « 24 à 48 heures » (étape) et « 48 heures » (FAQ) → 72 heures et trois jours (le noyau passe en un à trois jours, comme cerises)
+  - Étape d'appel « s'il a avalé des noyaux » → plusieurs noyaux (comme la FAQ)
+  - Vérifié : 66 kcal, 15,2 g de sucres, 81,8 % d'eau (USDA 169086), litchi de 10 g ≈ 6 kcal, portions croissantes et sous 10 % des calories ; enquête Muzaffarpur 2014 (Shrivastava 2017) ; Isenberg 2016 (hypoglycine A dans la chair du litchi et du longane) et Sanford 2018 (noyaux) confirmés
+  - À vérifier (non changé) : « on manque de données sur le ramboutan » (texte intégral d'Isenberg 2016 non relu)
