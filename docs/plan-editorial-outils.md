@@ -333,7 +333,7 @@ Validé par le propriétaire (2026-11-07) : un client Dog Chef rapporte 50 €, 
 
 - [~] Elmut ou Dog Chef : lequel choisir ? (`quiz`) → déjà couvert par le duel /chien/marque/elmut-vs-dog-chef (content/comparatifs), à renforcer plutôt que doubler ; · « elmut ou dog chef » 141 affichages par mois, position 8,6 sur `/comparateur` ; slug `elmut-vs-dog-chef`, catégorie avis-marques, comparaison factuelle (prix par gabarit tirés de `data/brand-content.ts`, recettes, livraison, engagement), un `BrandCTA` par marque, Dog Chef en encadré principal
 - [x] Combien coûte un repas frais pour chien par mois ? (`budget`) → prix-repas-frais-chien-par-mois
-- [ ] Repas frais pour chiot : à partir de quel âge et combien ?
+- [x] Repas frais pour chiot : à partir de quel âge et combien ? → repas-frais-chiot-age-quantite
 - [ ] Repas frais pour chien âgé : est-ce mieux que les croquettes ?
 - [ ] Repas frais pour chien stérilisé ou en surpoids : comment doser ?
 - [ ] Mon chien ne finit jamais sa gamelle : faut-il changer d'aliment ? (`bien-nourri`)

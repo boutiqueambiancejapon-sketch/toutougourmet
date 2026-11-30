@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-repas-frais-chiot-age-quantite',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy Bernese Mountain Dog puppy about three months old (tricolour black, white and rust coat, fluffy, round paws) sitting on a light wooden kitchen floor in soft daylight, next to a plain white ceramic bowl filled with a fresh cooked meal of shredded chicken pieces, small diced carrot and a few green peas, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no tray, no logo, no brand name, no writing.',
+    composition:
+      'Full frame, subject edge to edge, puppy and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-11-30 pour l'article repas-frais-chiot-age-quantite.",
+  },
+  {
     id: 'art-chien-peut-manger-litchi',
     group: 'articles',
     ratio: '3:2',

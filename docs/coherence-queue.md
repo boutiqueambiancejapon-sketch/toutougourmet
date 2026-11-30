@@ -1851,3 +1851,4 @@
   - Étape d'appel « s'il a avalé des noyaux » → plusieurs noyaux (comme la FAQ)
   - Vérifié : 66 kcal, 15,2 g de sucres, 81,8 % d'eau (USDA 169086), litchi de 10 g ≈ 6 kcal, portions croissantes et sous 10 % des calories ; enquête Muzaffarpur 2014 (Shrivastava 2017) ; Isenberg 2016 (hypoglycine A dans la chair du litchi et du longane) et Sanford 2018 (noyaux) confirmés
   - À vérifier (non changé) : « on manque de données sur le ramboutan » (texte intégral d'Isenberg 2016 non relu)
+- [ ] `repas-frais-chiot-age-quantite` · nouvel article 2026-11-30
