@@ -75,12 +75,12 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Nature's Variety Healthy Grains Adulte Mini (nature's variety healthy grains adulte mini) → avis-natures-variety-healthy-grains-mini
 - [~] Carnilove Active Agneau & Sanglier (carnilove active agneau & sanglier) → composition illisible sur la seule fiche Maxi Zoo (12 kg), 2026-11-29
 - [x] Royal Canin Chihuahua Puppy (royal canin chihuahua puppy) → avis-royal-canin-chihuahua-puppy
-- [ ] Pro Plan Adult 7+ Medium (pro plan adult 7+ medium)
-- [ ] Orijen Fit & Trim (orijen fit & trim)
-- [ ] Acana Light & Fit (acana light & fit)
-- [ ] Hill's Adult Healthy Mobility Poulet (hill's adult healthy mobility poulet)
-- [ ] Real Nature Country Selection Irish Green (real nature country selection irish green)
-- [ ] Eukanuba Breed Specific Berger Allemand (eukanuba breed specific berger allemand)
+- [~] Pro Plan Adult 7+ Medium (pro plan adult 7+ medium) → fiche indexée (pro-plan-adult-7-medium-large-age-defence-poulet)
+- [~] Orijen Fit & Trim (orijen fit & trim) → fiche indexée (orijen-fit-trim)
+- [~] Acana Light & Fit (acana light & fit) → fiche indexée (acana-light-fit)
+- [~] Hill's Adult Healthy Mobility Poulet (hill's adult healthy mobility poulet) → fiche indexée (hills-science-plan-aliment-sec-healthy-mobility-medium-adult-au-poulet)
+- [~] Real Nature Country Selection Irish Green (real nature country selection irish green) → fiche indexée (real-nature-country-selection-irish-green-agneau-irlandais-au-canard)
+- [x] Eukanuba Breed Specific Berger Allemand (eukanuba breed specific berger allemand) → avis-eukanuba-berger-allemand
 - [ ] Ultima Medium Maxi Adulte Poulet (ultima medium maxi adulte poulet)
 - [ ] Select Gold Complete Maxi Junior Poulet (select gold complete maxi junior poulet)
 - [ ] Premiere Best Meat Junior Volaille (premiere best meat junior volaille)

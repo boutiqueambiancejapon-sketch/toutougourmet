@@ -1860,3 +1860,4 @@
   - Tableau 5 à 10 kg « 1 noix (15 à 20 g) » → 17 à 25 g (calibre 40/60 de la source et des autres lignes)
   - « Tous les mollusques partagent une protéine allergisante… un chien qui réagit aux crevettes » (la crevette est un crustacé) → Crustacés et mollusques partagent (Woo et Bahna 2011, comme chien-peut-manger-huitres)
   - Vérifié : 111 kcal, moins d'1 g de gras pour 100 g (USDA, noix vapeur) ; portions toutes sous 10 % des calories (½ noix ≈ 11 kcal pour 2 à 5 kg) ; oignon dès 5 g par kilo comme ail-oignon, huîtres, cornichons, curry ; surveillance 72 h (coquille, sauce) et 48 h (noix crue) cohérentes avec leur cas
+- [ ] `avis-eukanuba-berger-allemand` · nouvel article 2026-12-01
