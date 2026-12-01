@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-esperance-vie-chien-race-poids',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'green',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy senior Border Collie (black and white coat, greying muzzle, soft brown eyes) lying relaxed on a light wooden floor in soft daylight, next to a plain white ceramic bowl of brown dry kibble and a small round green rubber ball, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no logo, no brand name, no writing, no numbers, no birthday cake.',
+    composition:
+      'Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-01 pour l'article esperance-vie-chien-race-poids.",
+  },
+  {
     id: 'art-avis-eukanuba-berger-allemand',
     group: 'articles',
     ratio: '3:2',

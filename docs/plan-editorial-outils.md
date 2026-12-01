@@ -396,10 +396,10 @@ Validé par le propriétaire (2026-11-07) : un client Dog Chef rapporte 50 €, 
 
 ## Âge humain (`age`)
 
-- [ ] À quel âge un chien est-il senior selon sa taille
-- [ ] Alimentation du chien âgé de plus de 10 ans
-- [ ] Quand passer des croquettes chiot aux croquettes adulte
-- [ ] Espérance de vie du chien selon la race et le poids
+- [~] À quel âge un chien est-il senior selon sa taille → alimentation-chien-senior-guide (section « À quel âge un chien devient-il senior ? »)
+- [~] Alimentation du chien âgé de plus de 10 ans → alimentation-chien-senior-guide
+- [~] Quand passer des croquettes chiot aux croquettes adulte → alimentation-chiot-6-12-mois
+- [x] Espérance de vie du chien selon la race et le poids → esperance-vie-chien-race-poids
 
 ## Budget et coût (`budget`, `cout`)
 

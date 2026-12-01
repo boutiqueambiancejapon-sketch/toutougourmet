@@ -353,3 +353,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `repas-frais-chiot-age-quantite` : 3 corrections (races d'exemple du tableau et du texte : un bichon de 3 à 5 kg a déjà passé la moitié de son poids adulte, remplacé par beagle et cocker ; coquille « .. »). Faits Dog Chef revérifiés sur la page chiot.
 - `chien-peut-manger-saint-jacques` : 2 corrections (noix de 17 à 25 g dans le tableau comme le calibre 40/60 ; la crevette est un crustacé, « crustacés et mollusques » partagent la tropomyosine).
 - En ligne (release deac640a). File vide : la tâche de nuit attend les nouveaux articles.
+
+## 2026-12-01 : article informatif (20 h)
+- Complété : `esperance-vie-chien-race-poids` (dossier santé, thème « Âge humain », encart `<ToolCta tool="age" />`), requête « espérance de vie chien selon la race et le poids ». Chiffres de l'étude britannique de 2024 (584 734 chiens), cover Border Collie senior. Lien ajouté depuis `alimentation-chien-senior-guide`. Les 3 autres sujets « Âge » cochés `[~]` (déjà couverts).
