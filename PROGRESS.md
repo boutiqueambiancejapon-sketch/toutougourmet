@@ -347,3 +347,8 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `avis-royal-canin-chihuahua-puppy` : 1 correction (Franklin est bien noté au scanner, 83 à 92/100 en adulte ; sa recette chiot a deux protéines et n'est pas encore notée). Ration et âge vérifiés sur la fiche Royal Canin.
 - `chien-peut-manger-litchi` : 3 corrections (seuil du noyau 10 kg comme cerises et prunes, surveillance 72 h, appel si plusieurs noyaux).
 - File vide : la tâche de nuit attend les nouveaux articles.
+
+## 2026-12-01 : relecture de cohérence (2 articles, file vide)
+- `repas-frais-chiot-age-quantite` : 3 corrections (races d'exemple du tableau et du texte : un bichon de 3 à 5 kg a déjà passé la moitié de son poids adulte, remplacé par beagle et cocker ; coquille « .. »). Faits Dog Chef revérifiés sur la page chiot.
+- `chien-peut-manger-saint-jacques` : 2 corrections (noix de 17 à 25 g dans le tableau comme le calibre 40/60 ; la crevette est un crustacé, « crustacés et mollusques » partagent la tropomyosine).
+- En ligne (release deac640a). File vide : la tâche de nuit attend les nouveaux articles.
