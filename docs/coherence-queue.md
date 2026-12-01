@@ -1851,5 +1851,12 @@
   - Étape d'appel « s'il a avalé des noyaux » → plusieurs noyaux (comme la FAQ)
   - Vérifié : 66 kcal, 15,2 g de sucres, 81,8 % d'eau (USDA 169086), litchi de 10 g ≈ 6 kcal, portions croissantes et sous 10 % des calories ; enquête Muzaffarpur 2014 (Shrivastava 2017) ; Isenberg 2016 (hypoglycine A dans la chair du litchi et du longane) et Sanford 2018 (noyaux) confirmés
   - À vérifier (non changé) : « on manque de données sur le ramboutan » (texte intégral d'Isenberg 2016 non relu)
-- [ ] `repas-frais-chiot-age-quantite` · nouvel article 2026-11-30
-- [ ] `chien-peut-manger-saint-jacques` · nouvel article 2026-11-30
+- [x] `repas-frais-chiot-age-quantite` · nouvel article 2026-11-30 · relu 2026-12-01 : 3 corrections
+  - « Un chiot de 3 kg, futur bichon ou shih tzu » (adulte 5 à 7 kg, déjà à la moitié de son poids adulte, donc hors du tableau) → futur beagle ou cocker
+  - Tableau, races d'exemple : 2 à 5 kg « Bichon, Shih Tzu, Jack Russell » → Jack Russell, Beagle, Cocker ; 5 à 8 kg « Beagle, Cocker, Border Collie » → Border Collie, Springer, Staffie (le tableau ne vaut que sous la moitié du poids adulte ; un bichon de 5 kg aurait reçu 510 g au lieu d'environ 310 g)
+  - « puis 2 repas.. » → puis 2 repas.
+  - Vérifié : rations recalculées (95 à 110 kcal par kg métabolique, ×2, 133 kcal/100 g) pour 1, 2, 3, 5, 8, 10, 12 et 16 kg ; chiot de 4 kg ≈ adulte de 10 kg, chiot de 10 kg ≈ adulte de 25 kg, facteur 2,5 ; page Dog Chef chiot (1er/12) : menu dès 2 mois, Puppy Booster jusqu'à 14 semaines et offert jusqu'à 6 mois, 3 à 4 repas jusqu'à 4 mois, 3 de 4 à 6 mois, puis 2, portions réajustées chaque mois, 7 jours au frigo, 10 mois au congélateur, box de 14 jours à −30 % ; prix 83 € (10 kg) et 153 à 163 € (25 kg) comme data/brand-content.ts ; Elmut dès 4 mois ; Franklin chiot poulet et saumon avec DHA, −30 % en abonnement ; Kealy (restriction de 25 % dès 8 semaines, 1,8 an de plus) ; fin de croissance 18 à 24 mois pour une race géante comme les fiches dogue allemand et saint-bernard
+- [x] `chien-peut-manger-saint-jacques` · nouvel article 2026-11-30 · relu 2026-12-01 : 2 corrections
+  - Tableau 5 à 10 kg « 1 noix (15 à 20 g) » → 17 à 25 g (calibre 40/60 de la source et des autres lignes)
+  - « Tous les mollusques partagent une protéine allergisante… un chien qui réagit aux crevettes » (la crevette est un crustacé) → Crustacés et mollusques partagent (Woo et Bahna 2011, comme chien-peut-manger-huitres)
+  - Vérifié : 111 kcal, moins d'1 g de gras pour 100 g (USDA, noix vapeur) ; portions toutes sous 10 % des calories (½ noix ≈ 11 kcal pour 2 à 5 kg) ; oignon dès 5 g par kilo comme ail-oignon, huîtres, cornichons, curry ; surveillance 72 h (coquille, sauce) et 48 h (noix crue) cohérentes avec leur cas
