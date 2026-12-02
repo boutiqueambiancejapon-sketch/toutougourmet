@@ -11,7 +11,7 @@ export function ActusOptin() {
       <h2 id="actus-optin" className="m-0 font-display text-xl font-black text-ink">Les actus du chien dans ta boîte mail</h2>
       <p className="m-0 text-ink-2">Lundi, mercredi et vendredi à 8 h 30 : l’histoire insolite du jour, les nouveautés et une offre partenaire. Désinscription en un clic.</p>
       {state === 'ok' ? (
-        <p className="m-0 font-bold text-green-ink" role="status">C’est noté. Regarde ta boîte mail pour confirmer.</p>
+        <p className="m-0 font-bold text-green-ink" role="status">C’est noté : ton premier mail arrive lundi, mercredi ou vendredi à 8 h 30.</p>
       ) : (
         <form action={action} className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor="actus-email" className="sr-only">Ton adresse e-mail</label>
