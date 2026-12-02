@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-allergique-poulet-dinde',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Golden Retriever lying on a light wooden floor in soft daylight, chin resting near a plain white ceramic bowl holding a few pieces of plain cooked white turkey breast, looking at the bowl with curious, patient eyes, mouth closed, not eating. No humans, no bag, no packaging, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-02 pour l'article chien-allergique-poulet-dinde.",
+  },
+  {
     id: 'art-orijen-vs-acana',
     group: 'articles',
     ratio: '3:2',

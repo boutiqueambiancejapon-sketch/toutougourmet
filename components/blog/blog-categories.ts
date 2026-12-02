@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'chien-allergique-poulet-dinde': 'art-chien-allergique-poulet-dinde',
   'esperance-vie-chien-race-poids': 'art-esperance-vie-chien-race-poids',
   'avis-eukanuba-berger-allemand': 'art-avis-eukanuba-berger-allemand',
   'repas-frais-chiot-age-quantite': 'art-repas-frais-chiot-age-quantite',

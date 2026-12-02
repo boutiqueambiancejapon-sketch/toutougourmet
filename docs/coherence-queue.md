@@ -1863,3 +1863,4 @@
 - [ ] `avis-eukanuba-berger-allemand` · nouvel article 2026-12-01
 - [ ] `esperance-vie-chien-race-poids` · nouvel article 2026-12-01
 - [ ] `orijen-vs-acana` · nouvel article 2026-12-02
+- [ ] `chien-allergique-poulet-dinde` · nouvel article 2026-12-02
