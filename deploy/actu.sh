@@ -34,6 +34,15 @@ if [[ "$(git rev-parse HEAD)" == "$BEFORE" ]]; then
   exit 1
 fi
 
+# Contrôle de rédaction avant publication (scripts/lint-redaction.sh, 02/12/2026) : une passe de correction, sinon rien n'est publié.
+NEW=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'content/*.mdx' | tr '\n' ' ')
+if [[ -n "$NEW" ]] && ! bash scripts/lint-redaction.sh $NEW > "$LOGS/lint.txt"; then
+  cat "$LOGS/lint.txt"
+  claude -p "Corrige ces défauts de rédaction dans $NEW, sans rien changer d'autre (règle 50 du skill boileau), puis git commit --amend --no-edit :
+$(cat "$LOGS/lint.txt")" --permission-mode auto --output-format text
+  if ! bash scripts/lint-redaction.sh $NEW; then echo "✗ Défauts de rédaction restants : rien n'est publié."; exit 1; fi
+fi
+
 for i in 1 2 3; do
   git fetch --quiet origin v2
   if git rebase --quiet origin/v2 && git push --quiet origin HEAD:v2; then
