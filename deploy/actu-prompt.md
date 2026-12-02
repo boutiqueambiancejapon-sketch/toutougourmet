@@ -5,12 +5,14 @@ Tâche : rédiger UNE actualité pour le hub « Actualités » de Toutou Gourmet
 2. Charger le skill `boileau` (`.claude/skills/boileau/SKILL.md`) et l'appliquer dès le premier jet. Pas de « ce qui / ce que » dans le titre.
 3. Lister `content/actualites/` et `content/blog/` (`grep -ril`) : jamais deux fois le même sujet ni le même angle qu'une actualité des 30 derniers jours.
 
-## Choisir le sujet (dans cet ordre)
-1. **Rappel de produit pour chien** publié depuis la dernière actualité : chercher sur rappel.conso.gouv.fr (WebFetch/WebSearch : « rappel conso croquettes chien », « rappel conso aliment chien », friandises, pâtées). Un vrai rappel passe toujours en premier : marque, produit, lots, dates, motif, que faire, lien officiel.
-2. **Nouveauté ou changement** d'une marque d'aliment pour chien (nouvelle recette, changement de composition, nouvelle gamme, prix), vérifié sur le site officiel de la marque ou un communiqué.
-3. **Danger de saison** à la date du jour (chocolat et foie gras en décembre, chenilles processionnaires au printemps, chaleur en été, champignons en automne…), avec un angle neuf.
-4. **Article qui pousse à l'achat**, un jour sur deux au moins quand 1-3 n'ont rien : « 5 marques de croquettes à connaître en … », « Les repas frais pour chien qui changent la donne », « Ce que valent vraiment les croquettes sans céréales », « 3 box d'essai à tester ce mois-ci »… Les marques partenaires (Dog Chef, Franklin, Elmut, Dogfy Diet, Ultra Premium Direct) y ont leur place quand elles s'y prêtent vraiment ; les notes et classements du site ne sont JAMAIS ajustés pour un partenaire.
-5. Une étude ou un chiffre récent sur l'alimentation du chien, raconté simplement (au plus 2 noms d'organisme hors Sources).
+## Choisir le sujet (propriétaire, 02/12/2026 : « full thune, on vise la conversion affiliation »)
+1. **Seule exception : un vrai rappel de produit pour chien** publié depuis la dernière actualité (rappel.conso.gouv.fr, catégorie alimentation animale). Il passe en premier, sans bouton d'achat.
+2. **Sinon, toujours un article qui pousse à l'achat chez nos partenaires** (Dog Chef, Franklin, Elmut, Dogfy Diet, Ultra Premium Direct), avec 2 à 4 boutons `BrandCTA` directs. File prioritaire, dans l'ordre (prendre le premier pas encore publié dans `content/actualites/`) :
+   - « Box d'essai pour chien : 4 offres de décembre à comparer » : Dogfy Diet, Elmut, Dog Chef, Franklin ; pour chacune pour quel chien, prix par jour lu sur le site officiel, comment arrêter, bouton direct. Remises : seulement celles de `data/partner-discounts.ts`.
+   - « Repas frais pour chien : ce que coûte vraiment un mois » : Dog Chef, Elmut, Dogfy Diet, prix lus sur les sites officiels pour un chien de 10 kg et de 25 kg, boutons directs.
+   - « Croquettes premium : ce que Franklin change dans la gamelle » : composition lue sur la page officielle, pour quels chiens, note du scanner telle qu'elle est (jamais ajustée), bouton Franklin.
+   - « Cadeaux de Noël pour chien : 5 idées utiles chez nos partenaires » : uniquement des produits réellement vendus par les partenaires (vérifiés sur leur site), boutons directs.
+3. File vide : invente un nouvel angle d'achat sur le même modèle (duel de deux partenaires, « pour un chiot », « pour un chien qui grossit », « petit budget »…), vérifié sur les sites officiels. Les notes et classements du site ne sont JAMAIS ajustés pour un partenaire, et on ne promet aucun effet sur la santé.
 
 ## Titre et accroche (Discover)
 - Titre de 60 caractères au plus, curieux mais honnête : la promesse est tenue dans l'article, aucun piège à clic, aucun « vous ne croirez jamais ». Varier les formes (affirmation, question, chiffre, citation courte).
