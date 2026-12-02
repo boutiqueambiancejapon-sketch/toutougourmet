@@ -4,7 +4,7 @@
 // Accord du propriétaire (02/12/2026) : une image générée par actualité, 3 par jour au plus (plafond tenu ici).
 // Usage : node scripts/actu-image.mjs <slug> --subject "…" --composition "…" [--tone amber|green|blue|rose] [--decorations "a,b"]
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -30,5 +30,6 @@ if (!src) { console.error('Aucune image reçue.'); process.exit(1) }
 const out = path.join(process.cwd(), 'public/images/actualites', `${slug}.webp`)
 let q = 84, buf
 do { buf = await sharp(path.join(tmp, src)).resize(1200, 675, { fit: 'cover' }).webp({ quality: q }).toBuffer(); q -= 6 } while (buf.length > 150_000 && q > 40)
+mkdirSync(path.dirname(out), { recursive: true })
 writeFileSync(out, buf)
 console.log(`✓ public/images/actualites/${slug}.webp (${Math.round(buf.length / 1024)} Ko)`)
