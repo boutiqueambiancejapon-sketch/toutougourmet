@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm'
 import { getActu, getAllActus, tagSlug } from '@/lib/actualites'
 import { articleMdxComponents } from '@/components/mdx/article-components'
 import { ActuCard } from '@/components/actualites/ActuCard'
+import { ActusOptin } from '@/components/actualites/ActusOptin'
 import { DEFAULT_AUTHOR } from '@/data/authors'
 
 // @cdc actualites — article Discover : image propre 1200 × 675 en og:image, primaryImageOfPage et NewsArticle.image.
@@ -68,6 +69,7 @@ export default async function ActuPage({ params }: Props) {
           <ul className="m-0 pl-5">{f.sources.map((s) => <li key={s}>{s}</li>)}</ul>
         </section>
       )}
+      <ActusOptin />
       {more.length > 0 && (
         <section aria-labelledby="suite" className="flex flex-col gap-6 border-t border-line pt-8">
           <h2 id="suite" className="m-0 font-display text-2xl font-black text-ink">À lire aussi</h2>
