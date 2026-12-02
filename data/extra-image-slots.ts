@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-orijen-vs-acana',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult blue merle Australian Shepherd dog lying on a light wooden floor, chin raised, between two plain white ceramic bowls of brown dry kibble, one bowl on its left and one on its right, glancing from one to the other as if comparing them, mouth closed, not eating. No humans, no bag, no packaging, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and the two bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-02 pour l'article orijen-vs-acana.",
+  },
+  {
     id: 'art-esperance-vie-chien-race-poids',
     group: 'articles',
     ratio: '3:2',

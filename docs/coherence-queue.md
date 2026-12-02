@@ -1862,3 +1862,4 @@
   - Vérifié : 111 kcal, moins d'1 g de gras pour 100 g (USDA, noix vapeur) ; portions toutes sous 10 % des calories (½ noix ≈ 11 kcal pour 2 à 5 kg) ; oignon dès 5 g par kilo comme ail-oignon, huîtres, cornichons, curry ; surveillance 72 h (coquille, sauce) et 48 h (noix crue) cohérentes avec leur cas
 - [ ] `avis-eukanuba-berger-allemand` · nouvel article 2026-12-01
 - [ ] `esperance-vie-chien-race-poids` · nouvel article 2026-12-01
+- [ ] `orijen-vs-acana` · nouvel article 2026-12-02

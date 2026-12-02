@@ -182,6 +182,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'chien-peut-manger-huitres': 'art-chien-peut-manger-huitres',
   'chien-peut-manger-saint-jacques': 'art-chien-peut-manger-saint-jacques',
   'royal-canin-vs-pro-plan': 'art-royal-canin-vs-pro-plan',
+  'orijen-vs-acana': 'art-orijen-vs-acana',
   'pourquoi-chien-se-gratte': 'art-pourquoi-chien-se-gratte',
   'chien-peut-manger-ketchup': 'art-chien-peut-manger-ketchup',
   'avis-whimzees': 'art-avis-whimzees',

@@ -356,3 +356,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 
 ## 2026-12-01 : article informatif (20 h)
 - Complété : `esperance-vie-chien-race-poids` (dossier santé, thème « Âge humain », encart `<ToolCta tool="age" />`), requête « espérance de vie chien selon la race et le poids ». Chiffres de l'étude britannique de 2024 (584 734 chiens), cover Border Collie senior. Lien ajouté depuis `alimentation-chien-senior-guide`. Les 3 autres sujets « Âge » cochés `[~]` (déjà couverts).
+
+## 2026-12-02 : article transactionnel (7 h)
+- Complété : `orijen-vs-acana` (duel, « Duels et besoins », encart `<ToolCta tool="scanner" />`), requête « orijen ou acana ». 10 fiches Maxi Zoo lues le 2/12 (Orijen Original 97, Acana Adult Dog 85, chiot 97 contre 59, senior 98 contre 82, allégé 98 contre 82), calories officielles (3 860 contre 3 510 kcal/kg) : environ 60 € par mois pour l'un comme l'autre pour un chien de 20 kg. Cover berger australien. Liens ajoutés depuis `avis-acana` et `avis-orijen`. Acana Adult Dog 2 kg illisible : note tirée du seul sac de 11,4 kg.
