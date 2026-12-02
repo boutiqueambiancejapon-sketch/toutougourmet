@@ -14,6 +14,7 @@ export const SITEMAP_TYPES = [
   'recettes',
   'pages',
   'croquettes',
+  'actualites',
 ] as const
 
 export type SitemapType = (typeof SITEMAP_TYPES)[number]
@@ -27,6 +28,7 @@ export const SITEMAP_LABELS: Record<SitemapType, string> = {
   recettes: 'Recettes',
   pages: 'Outils et pages principales',
   croquettes: 'Fiches croquettes du scanner',
+  actualites: 'Actualités',
 }
 
 export function isSitemapType(value: string): value is SitemapType {
@@ -37,6 +39,7 @@ export function isSitemapType(value: string): value is SitemapType {
 export function sitemapTypeOf(path: string): SitemapType {
   const segments = path.replace(/\/+$/, '').split('/').filter(Boolean)
   if (segments[0] === 'croquettes') return 'croquettes'
+  if (segments[0] === 'actualites') return 'actualites'
   // Accueil des guides (/chien) et hubs de rubrique (/chien/fruit, /chien/marque…)
   if (segments[0] === 'chien' && segments.length <= 2) return 'pages'
   switch (pageTypeOf(path)) {

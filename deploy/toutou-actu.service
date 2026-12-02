@@ -1,0 +1,13 @@
+# Une actualité Discover (deploy/actu.sh), 02/12/2026.
+[Unit]
+Description=Toutou Gourmet : actualité Discover
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=administrator
+Environment=HOME=/home/administrator
+Environment=LANG=C.UTF-8
+ExecStart=/home/administrator/Toutou/deploy/actu.sh
+TimeoutStartSec=2h
