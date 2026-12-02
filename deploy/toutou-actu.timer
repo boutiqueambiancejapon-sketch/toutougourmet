@@ -1,0 +1,10 @@
+[Unit]
+Description=Toutou Gourmet : actualités à 11:30 et 16:30 (avant les pics de 13 h et 17-20 h)
+
+[Timer]
+OnCalendar=*-*-* 11:30:00 Europe/Brussels
+OnCalendar=*-*-* 16:30:00 Europe/Brussels
+Persistent=false
+
+[Install]
+WantedBy=timers.target

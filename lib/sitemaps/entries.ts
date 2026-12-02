@@ -9,6 +9,7 @@ import { marquesPromo } from '@/lib/server/promos'
 import { ficheIndexeePath } from '@/lib/scanner/fiches-indexees'
 import { fichesIndexees } from '@/lib/server/fiches-indexees'
 import { sitemapTypeOf, type SitemapType } from './types'
+import { getAllActus } from '@/lib/actualites'
 
 // @cdc seo — liste des URL des sitemaps : uniquement des adresses finales en 200 (aucune
 // redirection, aucune page noindex). Même périmètre que l'ancien next-sitemap : pas de /compte,
@@ -108,5 +109,10 @@ async function croquettesEntries(): Promise<SitemapEntry[]> {
 
 export async function sitemapEntries(type: SitemapType): Promise<SitemapEntry[]> {
   if (type === 'croquettes') return croquettesEntries()
+  // Hub Discover : le hub et chaque actualité publiée (les pages de tags sont en noindex).
+  if (type === 'actualites') {
+    const actus = getAllActus()
+    return actus.length ? [{ path: '/actualites', lastmod: new Date(actus[0].frontmatter.date) }, ...actus.map((a) => ({ path: `/actualites/${a.slug}`, lastmod: new Date(a.frontmatter.updatedAt ?? a.frontmatter.date) }))] : []
+  }
   return contentEntries().filter((e) => sitemapTypeOf(e.path) === type)
 }

@@ -437,3 +437,9 @@ Nouvelle architecture du tableau de bord : 7 écrans de pilotage (Aujourd'hui, G
 - Core Web Vitals : mesure maison avec les observateurs du navigateur (LCP, INP, CLS, mêmes définitions que la bibliothèque web-vitals, sans nouvelle dépendance : une dépendance demandait une PR dédiée), envoyée par la balise (`Web Vital`) ; CrUX branché mais « À connecter » tant que `CRUX_API_KEY` manque.
 
 - **Fidelis : fin du programme d’affiliation (2026-11-28)** : Fidelis France arrête son programme le 30/11/2026. Marque marquée `ended` dans `data/brands.ts` (sortie de toutes les listes, offres, boutons et e-mails), page `/chien/marque/fidelis` redirigée vers l’avis, avis gardé comme contenu éditorial sans lien partenaire.
+
+## 2026-12-02 — Hub « Actualités » pour Google Discover
+- Décision du propriétaire : 1 à 3 actualités par jour dans `/actualites` (hors silos des guides, pages de tags en noindex), publiées à 11 h 30 et 16 h 30 (avant les pics de visites de 13 h et 17-20 h relevés dans `analytics.hits` sur 28 jours).
+- Exception à la règle « jamais d'image en dur dans un frontmatter » : chaque actualité a SA propre image 16:9 (1200 × 675, `public/images/actualites/<slug>.webp`), générée dans la DA par `scripts/actu-image.mjs` (prompt système figé), 3 par jour au plus. Discover affiche l'image en grand : une couverture de catégorie partagée ne convient pas.
+- Liens d'achat directs vers les partenaires dans les actualités (BrandCTA, remises de `data/partner-discounts.ts`), pour limiter la friction ; jamais sur un rappel sanitaire grave ni une urgence.
+- `max-image-preview:large` déclaré sur tout le site (layout racine).
