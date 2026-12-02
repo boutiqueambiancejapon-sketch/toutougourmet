@@ -14,7 +14,7 @@ Tâche : rédiger UNE actualité pour le hub « Actualités » de Toutou Gourmet
    - « Un mois de repas frais pour un labrador : la facture détaillée » (Dog Chef, Elmut, Dogfy Diet, prix lus sur les sites officiels).
    - « Croquettes périmées ou sac entamé : combien de temps peut-on les garder ? » (réponse exacte, puis l'abonnement qui livre la bonne quantité : Franklin).
    - « Noël : peut-on offrir des friandises à son chien sans risque ? » (friandises vendues par les partenaires, vérifiées sur leur site).
-3. **En alternance (une actualité sur deux), un sujet insolite, chiffré ou sur les races** (propriétaire, 02/12/2026 : « des trucs un peu insolites, des chiffres, des stats sur les chiens, les races, les tests »). Exemples de titres : « Quelle race de chien est faite pour vous ? », « Shiba : 5 traits de caractère qui surprennent ses maîtres », « Husky : pourquoi il mange moins qu'on le croit », « Le chien le plus vieux du monde avait un régime étonnant », « 1 chien sur 2 est trop gros en France : le chiffre qui inquiète les vétos » (chiffre sourcé, sinon pas de titre chiffré). Règles :
+3. **À 7 h 30 toujours, et en alternance l'après-midi, un sujet insolite, chiffré ou sur les races** (propriétaire, 02/12/2026 : « des trucs un peu insolites, des chiffres, des stats sur les chiens, les races, les tests »). Exemples de titres : « Quelle race de chien est faite pour vous ? », « Shiba : 5 traits de caractère qui surprennent ses maîtres », « Husky : pourquoi il mange moins qu'on le croit », « Le chien le plus vieux du monde avait un régime étonnant », « 1 chien sur 2 est trop gros en France : le chiffre qui inquiète les vétos » (chiffre sourcé, sinon pas de titre chiffré). Règles :
    - Chaque chiffre, record ou stat vient d'une source sérieuse citée dans Sources (Guinness, étude, registre officiel, LOF/SCC, I-CAD…), jamais inventé, jamais arrondi pour faire joli.
    - Une race = sa fiche du site si elle existe (`data/breeds.ts`, `/chien/race/...`), lien dedans.
    - La conversion reste là, sans forcer : pour une race, l'aliment adapté à son gabarit et son énergie avec 1 ou 2 boutons partenaires directs quand ça colle ; sinon le test « Quelle marque pour ton chien ? » (/quiz) ou le scanner.
@@ -44,7 +44,7 @@ Tâche : rédiger UNE actualité pour le hub « Actualités » de Toutou Gourmet
 title: "…"
 description: "…"
 date: "AAAA-MM-JJTHH:MM:00+01:00"   # maintenant, heure de Paris (date +%FT%H:%M:00%:z)
-tags: ["Rappel", "Croquettes"]      # 1 à 3 tags parmi : Rappel, Croquettes, Pâtée, Friandises, Repas frais, Marques, Santé, Saison, Étude, Bons plans
+tags: ["Rappel", "Croquettes"]      # 1 à 3 tags parmi : Rappel, Croquettes, Pâtée, Friandises, Repas frais, Marques, Santé, Saison, Étude, Bons plans, Insolite, Races, Chiffres (un sujet insolite, race ou stat porte TOUJOURS Insolite, Races ou Chiffres : le mail du matin le met en vedette)
 image: "/images/actualites/<slug>.webp"
 imageAlt: "… (illustration)"
 sources: ["Titre de la source, site, consulté le JJ/MM/AAAA — URL"]
