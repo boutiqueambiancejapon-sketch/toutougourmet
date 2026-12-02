@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Illustration } from '@/components/ui/Illustration'
 import { getCategoryPill } from '@/lib/og/tokens'
@@ -30,16 +31,20 @@ interface ArticleHeaderProps {
   /** Urgence, aliment « danger » : pas d'image, verdict juste sous le chapô et juste avant les gestes ;
       la ligne auteur et date passe en bas d'article (ArticleLayout), le bouton d'appel reste au premier écran. */
   urgent?: boolean
+  /** Actualités (Discover) : image propre à l'article à la place de la couverture de rubrique */
+  coverImage?: { src: string; alt: string }
+  /** Actualités : lien de rubrique vers /actualites au lieu de /chien/<rubrique> */
+  categoryLink?: { href: string; label: string }
 }
 
-type ArticleMetaProps = Pick<ArticleHeaderProps, 'categorySlug' | 'author' | 'updatedIso' | 'updatedDisplay' | 'readTime'>
+type ArticleMetaProps = Pick<ArticleHeaderProps, 'categorySlug' | 'author' | 'updatedIso' | 'updatedDisplay' | 'readTime' | 'categoryLink'>
 
-export function ArticleMeta({ categorySlug, author, updatedIso, updatedDisplay, readTime }: ArticleMetaProps) {
-  const pill = getCategoryPill(categorySlug)
+export function ArticleMeta({ categorySlug, author, updatedIso, updatedDisplay, readTime, categoryLink }: ArticleMetaProps) {
+  const pill = categoryLink ?? { label: getCategoryPill(categorySlug).label, href: `/chien/${categorySlug}` }
   return (
     <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
-      <Link href={`/chien/${categorySlug}`} className="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-ink">
-        <CategoryIcon slug={categorySlug} className="size-[18px]" />
+      <Link href={pill.href} className="inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-ink">
+        {categoryLink ? null : <CategoryIcon slug={categorySlug} className="size-[18px]" />}
         {pill.label}
       </Link>
       <span aria-hidden="true">·</span>
@@ -55,7 +60,7 @@ export function ArticleMeta({ categorySlug, author, updatedIso, updatedDisplay, 
 }
 
 export function ArticleHeader(props: ArticleHeaderProps) {
-  const { breadcrumb, coverSlot, title, description, extra, lead, urgent = false } = props
+  const { breadcrumb, coverSlot, title, description, extra, lead, urgent = false, coverImage } = props
   return (
     <header className={`v2 mx-auto flex max-w-page flex-col px-4 md:px-8 md:pt-10 ${urgent ? 'gap-2 pt-2' : 'gap-6 pt-6'}`}>
       <BreadcrumbNav items={breadcrumb} compact={urgent} />
@@ -72,14 +77,16 @@ export function ArticleHeader(props: ArticleHeaderProps) {
         </div>
         {urgent ? null : (
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-hero">
-            <Illustration
+            {coverImage ? (
+              <Image src={coverImage.src} alt={coverImage.alt} fill priority sizes="(max-width: 1024px) 100vw, 520px" className="object-cover" />
+            ) : <Illustration
               slot={coverSlot}
               alt={`Illustration : ${title}`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 520px"
               className="!rounded-none"
-            />
+            />}
           </div>
         )}
       </div>

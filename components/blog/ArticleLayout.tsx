@@ -43,6 +43,9 @@ export interface ArticleLayoutProps {
   /** Classement placé avant ou après le résumé (lib/mdx.ts › extractClassement) */
   classementBefore?: React.ReactNode
   classementAfter?: React.ReactNode
+  /** Actualités (Discover) : image propre et lien de rubrique /actualites */
+  coverImage?: { src: string; alt: string }
+  categoryLink?: { href: string; label: string }
 }
 
 const TLDR_ID = 'l-essentiel'
@@ -70,6 +73,8 @@ export function ArticleLayout({
   children,
   classementBefore,
   classementAfter,
+  coverImage,
+  categoryLink,
 }: ArticleLayoutProps) {
   const { frontmatter, slug } = article
   const catSlug = categorySlug ?? frontmatter.categorySlug
@@ -109,6 +114,8 @@ export function ArticleLayout({
         extra={breed ? <RaceFacts breed={breed} /> : alternatives ? <AlternativesLink {...alternatives} /> : undefined}
         lead={frontmatter.verdict ? <VerdictHero verdict={frontmatter.verdict} note={frontmatter.verdictNote} call={urgent || frontmatter.verdict === 'danger'} /> : undefined}
         urgent={urgent}
+        coverImage={coverImage}
+        categoryLink={categoryLink}
       />
 
       <div className={`mx-auto max-w-page px-4 md:px-8 ${urgent ? 'pt-2' : 'pt-8'}`}>
@@ -134,7 +141,7 @@ export function ArticleLayout({
             {urgent ? null : <SummarizeWithAI title={frontmatter.title} url={canonicalUrl} domain="toutou-gourmet.com" />}
             {urgent ? (
               <div className="v2 mt-6">
-                <ArticleMeta categorySlug={catSlug} author={DEFAULT_AUTHOR} updatedIso={frontmatter.updatedAt || frontmatter.date} updatedDisplay={dateDisplay} readTime={readTime} />
+                <ArticleMeta categorySlug={catSlug} categoryLink={categoryLink} author={DEFAULT_AUTHOR} updatedIso={frontmatter.updatedAt || frontmatter.date} updatedDisplay={dateDisplay} readTime={readTime} />
               </div>
             ) : null}
             <AuthorBox author={DEFAULT_AUTHOR} />

@@ -1,16 +1,21 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
-import { getActu, getAllActus, tagSlug } from '@/lib/actualites'
+import { getActu, getAllActus } from '@/lib/actualites'
+import { getAllArticles, extractTldr, stripTldr, unSeulEncadre, estimateReadTime, extractFaqs, type Article } from '@/lib/mdx'
+import { formatDate } from '@/lib/utils'
+import { ArticleLayout } from '@/components/blog/ArticleLayout'
+import { StickyOffer } from '@/components/blog/StickyOffer'
 import { articleMdxComponents } from '@/components/mdx/article-components'
-import { ActuCard } from '@/components/actualites/ActuCard'
-import { ActusOptin } from '@/components/actualites/ActusOptin'
+import { remarkFormula } from '@/lib/remark-formula'
+import { signupInvitePlugins } from '@/lib/article-signup'
+import { compactDiscount, partnerSlugFromName } from '@/data/partner-discounts'
 import { DEFAULT_AUTHOR } from '@/data/authors'
+import { ActusOptin } from '@/components/actualites/ActusOptin'
 
-// @cdc actualites — article Discover : image propre 1200 × 675 en og:image, primaryImageOfPage et NewsArticle.image.
+// @cdc actualites — même gabarit et même CRO que les articles de blog (propriétaire, 02/12/2026 : « même template,
+// même CRO, juste on le met dans actualité ») ; seules changent l'adresse et l'image propre 1200 × 675 (Discover).
 export const revalidate = 3600
 const SITE = 'https://www.toutou-gourmet.com'
 interface Props { params: Promise<{ slug: string }> }
@@ -32,50 +37,60 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const fmt = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
-
 export default async function ActuPage({ params }: Props) {
   const a = getActu((await params).slug)
   if (!a) notFound()
   const f = a.frontmatter, url = `${SITE}/actualites/${a.slug}`
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: f.title, description: f.description,
-    image: [{ '@type': 'ImageObject', url: `${SITE}${f.image}`, width: 1200, height: 675 }],
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url, primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${f.image}` } },
-    datePublished: f.date, dateModified: f.updatedAt ?? f.date,
-    author: { '@type': 'Person', name: DEFAULT_AUTHOR.name, url: `${SITE}${DEFAULT_AUTHOR.url}` },
-    publisher: { '@type': 'Organization', name: 'Toutou Gourmet', logo: { '@type': 'ImageObject', url: `${SITE}/images/brand/logo.webp` } },
+  const article: Article = {
+    slug: a.slug, content: a.content, rawContent: a.content,
+    frontmatter: { title: f.title, description: f.description, date: f.date, updatedAt: f.updatedAt ?? f.date, category: 'Actualités', categorySlug: 'actualites', tags: f.tags, image: f.image, author: DEFAULT_AUTHOR.name },
   }
-  const more = getAllActus().filter((x) => x.slug !== a.slug).slice(0, 2)
+  const tldr = extractTldr(a.content)
+  const faqs = extractFaqs(a.content)
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'NewsArticle', headline: f.title, description: f.description,
+      image: [{ '@type': 'ImageObject', url: `${SITE}${f.image}`, width: 1200, height: 675 }],
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url, primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${f.image}` } },
+      datePublished: f.date, dateModified: f.updatedAt ?? f.date,
+      author: { '@type': 'Person', name: DEFAULT_AUTHOR.name, url: `${SITE}${DEFAULT_AUTHOR.url}` },
+      publisher: { '@type': 'Organization', name: 'Toutou Gourmet', logo: { '@type': 'ImageObject', url: `${SITE}/images/brand/logo.webp` } },
+    },
+    ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })) }] : []),
+  ]
+  // Barre collante : le premier partenaire posé dans l'actualité (BrandCTA), avec sa remise confirmée.
+  const cta = /<BrandCTA[^>]*brandName="([^"]+)"[^>]*affiliateUrl="([^"]+)"/.exec(a.content)
+  const partner = cta ? partnerSlugFromName(cta[1]) : null
+  const offer = partner ? compactDiscount(partner) : null
   return (
-    <article className="v2 mx-auto flex max-w-prose flex-col gap-6 px-4 pt-6 pb-16 md:pt-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <nav aria-label="Fil d’Ariane" className="text-sm text-ink-3"><Link href="/" className="underline">Accueil</Link> › <Link href="/actualites" className="underline">Actualités</Link></nav>
-      <header className="flex flex-col gap-3">
-        <h1 className="m-0 font-display text-[clamp(1.8rem,3.4vw,2.4rem)] font-black leading-[1.1] tracking-tight text-ink">{f.title}</h1>
-        <p className="m-0 text-lg leading-relaxed text-ink-2">{f.description}</p>
-        <p className="m-0 text-sm text-ink-3">
-          Par <Link href={DEFAULT_AUTHOR.url} className="underline">{DEFAULT_AUTHOR.name}</Link> · <time dateTime={f.date}>{fmt(f.date)}</time>
-          {f.tags.map((t) => <span key={t}> · <Link href={`/actualites/tag/${tagSlug(t)}`} className="underline">{t}</Link></span>)}
-        </p>
-      </header>
-      <Image src={f.image} alt={f.imageAlt} width={1200} height={675} priority sizes="(min-width: 768px) 680px, 100vw" className="h-auto w-full rounded-2xl" />
-      <div className="mdx-content">
-        <MDXRemote source={a.content} components={articleMdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
-      </div>
-      {f.sources && f.sources.length > 0 && (
-        <section aria-labelledby="sources" className="text-sm text-ink-3">
-          <h2 id="sources" className="m-0 mb-2 text-base font-bold text-ink-2">Sources</h2>
-          <ul className="m-0 pl-5">{f.sources.map((s) => <li key={s}>{s}</li>)}</ul>
-        </section>
-      )}
-      <ActusOptin />
-      {more.length > 0 && (
-        <section aria-labelledby="suite" className="flex flex-col gap-6 border-t border-line pt-8">
-          <h2 id="suite" className="m-0 font-display text-2xl font-black text-ink">À lire aussi</h2>
-          {more.map((m) => <ActuCard key={m.slug} actu={m} />)}
-        </section>
-      )}
-    </article>
+    <>
+      {ld.map((x, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(x) }} />)}
+      <ArticleLayout
+        article={article}
+        breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Actualités', href: '/actualites' }, { label: f.title }]}
+        canonicalUrl={url}
+        dateDisplay={formatDate(f.updatedAt ?? f.date)}
+        readTime={estimateReadTime(a.content)}
+        tldrItems={tldr}
+        allArticles={getAllArticles()}
+        categorySlug="actualites"
+        coverImage={{ src: f.image, alt: f.imageAlt }}
+        categoryLink={{ href: '/actualites', label: 'Actualités' }}
+      >
+        <MDXRemote
+          source={unSeulEncadre(stripTldr(a.content))}
+          components={articleMdxComponents}
+          options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkFormula, ...signupInvitePlugins({ slug: a.slug, categorySlug: 'actualites', verdict: undefined, hasBreed: false })] } }}
+        />
+        {f.sources && f.sources.length > 0 && (
+          <>
+            <h2>Sources</h2>
+            <ul>{f.sources.map((s) => <li key={s}>{s}</li>)}</ul>
+          </>
+        )}
+        <div className="not-prose mt-10"><ActusOptin /></div>
+      </ArticleLayout>
+      {cta && offer ? <StickyOffer brandName={cta[1]} href={cta[2]} offer={offer} stopAt='[data-cta^="brand"]' /> : null}
+    </>
   )
 }
