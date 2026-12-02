@@ -13,14 +13,17 @@ mkdir -p "$FEEDS"; chmod 700 "$FEEDS"
 set -a; . /home/administrator/.config/toutou/awin.env; set +a
 curl -sf --max-time 1800 -o "$FEEDS/cdiscount.csv.gz.new" "$AWIN_FEED_CDISCOUNT" && mv "$FEEDS/cdiscount.csv.gz.new" "$FEEDS/cdiscount.csv.gz"
 curl -sf --max-time 300 -o "$FEEDS/fnac.csv.gz.new" "$AWIN_FEED_FNAC" && mv "$FEEDS/fnac.csv.gz.new" "$FEEDS/fnac.csv.gz"
+# Flux Fnac + Cdiscount du site vidéoprojecteur (propriétaire, 02/12/2026).
+curl -sf --max-time 900 -o "$FEEDS/multi.csv.gz.new" "$AWIN_FEED_MULTI" && mv "$FEEDS/multi.csv.gz.new" "$FEEDS/multi.csv.gz"
 [[ -e "$WORK/.git" ]] || git -C "$REPO" worktree add -q --detach "$WORK"
 cd "$WORK"
 git fetch -q origin "$BRANCH"
 git checkout -q -B offres "origin/$BRANCH"
 node scripts/offres-awin.mjs "$FEEDS/cdiscount.csv.gz" "$FEEDS/fnac.csv.gz"
+[[ -s "$FEEDS/multi.csv.gz" ]] && node scripts/offres-niche.mjs videoprojecteur "$FEEDS/multi.csv.gz" || echo "Relevé vidéoprojecteur en échec" >&2
 rm -f "$FEEDS/cdiscount.csv.gz"  # 700 Mo, retéléchargé chaque semaine
-if git diff --quiet -- content/offres/offres.json; then echo "Prix inchangés."; exit 0; fi
-git add content/offres/offres.json
+if git diff --quiet -- content/offres/offres.json niches/videoprojecteur/offres.json; then echo "Prix inchangés."; exit 0; fi
+git add content/offres/offres.json niches/videoprojecteur/offres.json
 git commit -qm "chore(offres): Cdiscount and Fnac prices (twice a day)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
