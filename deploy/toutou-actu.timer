@@ -1,7 +1,8 @@
 [Unit]
-Description=Toutou Gourmet : actualités à 11:30 et 16:30 (avant les pics de 13 h et 17-20 h)
+Description=Toutou Gourmet : actualités à 07:30, 11:30 et 16:30 (avant les pics de 13 h et 17-20 h)
 
 [Timer]
+OnCalendar=*-*-* 07:30:00 Europe/Brussels
 OnCalendar=*-*-* 11:30:00 Europe/Brussels
 OnCalendar=*-*-* 16:30:00 Europe/Brussels
 Persistent=false
