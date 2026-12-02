@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description:
     'Ration en grammes, aliments à éviter et croquettes comparées, avec les sources citées, pour nourrir ton chien sans deviner.',
   metadataBase: new URL('https://www.toutou-gourmet.com'),
+  // Google Discover (propriétaire, 02/12/2026) : grandes miniatures autorisées (max-image-preview:large), extraits et vidéos sans limite.
+  // Une page en noindex déclare son propre robots et remplace celui-ci.
+  robots: { googleBot: { 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   // Pas de canonical par défaut : chaque page indexable déclare la sienne ; une page en noindex
   // (compte, mentions, 404) n'en a pas, au lieu de pointer vers l'accueil (audit 2026-11-03, E28).
   // Icônes — on ne déclare PLUS /favicon.ico ici. Raison :
