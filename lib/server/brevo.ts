@@ -19,14 +19,16 @@ export function isValidEmail(email: unknown): email is string {
 
 export type SubscribeResult = 'ok' | 'invalid' | 'error'
 
-export async function subscribe(email: string, source: string): Promise<SubscribeResult> {
+/** list : « lettre » (BREVO_LIST_ID, lettre mensuelle) ou « actus » (BREVO_ACTUS_LIST_ID, mail des actus lun-mer-ven, 02/12/2026). */
+export async function subscribe(email: string, source: string, list: 'lettre' | 'actus' = 'lettre'): Promise<SubscribeResult> {
   if (!isValidEmail(email)) return 'invalid'
   if (dryRun()) {
     console.info(`[brevo] (à blanc) inscription non envoyée, source=${source.slice(0, 80)}`)
     return 'ok'
   }
   const key = process.env.BREVO_API_KEY ?? ''
-  const listId = Number(process.env.BREVO_LIST_ID)
+  const listId = Number(list === 'actus' ? process.env.BREVO_ACTUS_LIST_ID : process.env.BREVO_LIST_ID)
+  if (!Number.isInteger(listId) || listId <= 0) return 'error'
   const doiTemplate = Number(process.env.BREVO_DOI_TEMPLATE_ID || 0)
   const attributes = { SOURCE: source.slice(0, 80) }
   const body = doiTemplate

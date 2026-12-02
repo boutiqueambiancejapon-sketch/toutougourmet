@@ -1,0 +1,9 @@
+[Unit]
+Description=Toutou Gourmet - mail des actus, lundi, mercredi et vendredi à 8 h 05 (envoi à 8 h 30)
+
+[Timer]
+OnCalendar=Mon,Wed,Fri *-*-* 08:05:00 Europe/Paris
+Persistent=false
+
+[Install]
+WantedBy=timers.target

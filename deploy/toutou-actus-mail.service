@@ -1,0 +1,17 @@
+# Mail des actus : lundi, mercredi et vendredi, crée la campagne Brevo programmée à 8 h 30 (02/12/2026).
+[Unit]
+Description=Toutou Gourmet - mail des actus (campagne Brevo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=toutou
+WorkingDirectory=/srv/toutou/current
+EnvironmentFile=/srv/toutou/shared/.env
+Environment=ACTUS_STATE_FILE=/srv/toutou/shared/actus-mail-state.json
+ExecStart=/srv/toutou/current/node_modules/.bin/tsx scripts/newsletter-actus.ts
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/toutou/shared /tmp
+PrivateTmp=true

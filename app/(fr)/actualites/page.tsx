@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllActus, allTags } from '@/lib/actualites'
 import { ActuCard } from '@/components/actualites/ActuCard'
+import { ActusOptin } from '@/components/actualites/ActusOptin'
 
 // @cdc actualites — hub Discover (propriétaire, 02/12/2026), hors des silos des guides.
 export const revalidate = 3600
@@ -33,6 +34,7 @@ export default function ActualitesPage() {
           {actus.map((a, i) => <ActuCard key={a.slug} actu={a} first={i === 0} />)}
         </div>
       )}
+      <div className="max-w-prose"><ActusOptin /></div>
     </div>
   )
 }

@@ -90,11 +90,13 @@ export interface CampaignDraft {
   htmlContent: string
   /** ISO 8601 avec décalage horaire (ex. 2026-12-01T18:00:00+01:00) */
   scheduledAt: string
+  /** Liste visée (défaut : BREVO_LIST_ID, la lettre mensuelle) */
+  listId?: number
 }
 
 /** Crée la campagne programmée sur la liste de la lettre. Renvoie son identifiant. */
 export async function createCampaign(d: CampaignDraft): Promise<number> {
-  const id = listId()
+  const id = d.listId ?? listId()
   const senderEmail = process.env.BREVO_SENDER_EMAIL
   if (!id || !senderEmail) throw new Error('brevo-not-configured')
   const res = await brevo('/emailCampaigns', {
@@ -140,4 +142,14 @@ export async function listScheduledCampaigns(): Promise<ScheduledCampaign[]> {
 export async function suspendCampaign(campaignId: number): Promise<void> {
   const res = await brevo(`/emailCampaigns/${campaignId}/status`, { method: 'PUT', body: { status: 'suspended' } })
   if (!res.ok) await fail(res, 'suspension campagne')
+}
+
+/** Crée une liste de contacts (dossier de la liste principale) et renvoie son identifiant. */
+export async function createList(name: string): Promise<number> {
+  const main = listId()
+  const info = main ? await brevo(`/contacts/lists/${main}`) : null
+  const folderId = info?.ok ? ((await info.json()) as { folderId?: number }).folderId : undefined
+  const res = await brevo('/contacts/lists', { method: 'POST', body: { name, folderId: folderId ?? 1 } })
+  if (!res.ok) await fail(res, 'création liste')
+  return ((await res.json()) as { id: number }).id
 }
