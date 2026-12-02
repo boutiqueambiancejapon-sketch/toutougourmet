@@ -54,7 +54,7 @@ date: "AAAA-MM-JJTHH:MM:00+01:00"   # maintenant, heure de Paris (date +%FT%H:%M
 tags: ["Rappel", "Croquettes"]      # 1 à 3 tags parmi : Rappel, Croquettes, Pâtée, Friandises, Repas frais, Marques, Santé, Saison, Étude, Bons plans, Insolite, Races, Chiffres (un sujet insolite, race ou stat porte TOUJOURS Insolite, Races ou Chiffres : le mail du matin le met en vedette)
 image: "/images/actualites/<slug>.webp"
 imageAlt: "… (illustration)"
-sources: ["Titre de la source, site, consulté le JJ/MM/AAAA — URL"]
+sources: ["Titre de la source, site, consulté le JJ/MM/AAAA : URL"]
 ---
 ```
 

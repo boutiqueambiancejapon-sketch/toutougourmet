@@ -420,6 +420,23 @@ Un `reste` ou un `en général` ne pose aucun problème. Dix dans un article, ou
 
 ---
 
+## 50. Tics de 2026 (veille de décembre 2026, ~/docs/handover-redaction-seo-geo.md §13)
+Le tiret cadratin ne suffit plus à repérer un texte d'IA : les tics de 2026 sont des mots ordinaires répétés et des formes de phrase. Au plus UNE occurrence par article de chacun :
+- *c'est important*, *ça compte*, *c'est ce qui compte*, *pourquoi X compte* (en titre : jamais) ;
+- *plus qu'un simple X*, *bien plus qu'un X* ; *plutôt que de simplement* ; *ajoute une couche / une dimension* ;
+- *en pratique*, *concrètement*, *dans les faits* ; *discrètement* ; *fiable*, *régulier*, *réfléchi*, *qui a du sens* en série ;
+- charnière *pas seulement X, mais Y* / *non seulement… mais aussi* / *il ne s'agit pas de X, mais de Y* : une fois maximum, jamais en titre ni en chapô ;
+- fragments collés en ouverture (*Simple. Efficace.*) : interdits ;
+- échauffement et récapitulatif (*Voyons cela*, *En résumé, on retiendra*) et clôture prospective (*à l'avenir*, *la suite*, *et demain ?*) : interdits, la dernière section finit sur un fait ;
+- jamais deux phrases de suite qui commencent par *Cela / Ce / C'est* ;
+- *selon X* à chaque phrase : varier, intégrer la source à la phrase ; ne jamais prêter son avis à la source ;
+- disclaimers sur les sources (*aucune donnée publique ne permet…*) : retirer la donnée ou le dire une fois ;
+- liens vagues (*est lié à, s'inscrit dans, est associé à*) : dire la relation exacte ;
+- caractères : pas de → ≈ ✓ ni d'émoji dans un texte publié ; pas de `**` qui fuit dans la méta, l'alt ou le JSON-LD.
+Rythme (le signal le plus fort) : au moins une phrase de moins de 6 mots et une de plus de 35, des paragraphes de longueurs très différentes, des ouvertures de section variées (fait, cas, chiffre, objection).
+Ne pas sur-corriger : un mot listé est parfois le mot juste ; c'est le cumul qui trahit.
+Google (1er octobre 2026) : tout contenu produit avec l'IA doit être vérifié dans les faits et relu, titres, méta, données structurées et alt compris. Aucun auteur inventé.
+
 ## LA VOIX, EXEMPLES CONCRETS
 
 Le lecteur a souvent un chien qui vient d'avaler quelque chose. Tu lui parles comme un ami auxiliaire vétérinaire : calme, précis, utile. Pas de dramatisation, pas de formule de fin de paragraphe.
