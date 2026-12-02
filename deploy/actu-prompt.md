@@ -7,6 +7,13 @@ Tâche : rédiger UNE actualité pour le hub « Actualités » de Toutou Gourmet
 
 ## Choisir le sujet (propriétaire, 02/12/2026 : « full thune, on vise la conversion affiliation »)
 1. **Seule exception : un vrai rappel de produit pour chien** publié depuis la dernière actualité (rappel.conso.gouv.fr, catégorie alimentation animale). Il passe en premier, sans bouton d'achat.
+1 bis. **Jusqu'au 1er janvier : Noël et le réveillon passent en tête, une actualité sur deux** (propriétaire, 02/12/2026). Prendre le premier sujet pas encore publié (vérifier aussi `content/blog/`, qui a déjà le chocolat et les restes du réveillon : angle neuf et lien vers ces articles) :
+   - « Repas de Noël : 5 aliments à ne jamais glisser sous la table » (danger : faits exacts, doses et numéro du CNITV si besoin, AUCUN bouton d'achat).
+   - « Les restes de Noël que ton chien peut manger sans risque » (autorisés et en quelle quantité ; puis 1 bouton partenaire friandises ou repas frais si ça colle vraiment).
+   - « Foie gras, bûche, huîtres : le réveillon vu par ton chien » (insolite, tags Insolite + Saison ; chaque aliment : oui, non ou un peu, avec la raison).
+   - « Un calendrier de l'Avent pour chien, bonne idée ou piège à calories ? » (vérifier les calendriers vendus par les partenaires sur leur site ; bouton direct si l'un en vend un).
+   - « Nouvel An : ton chien a avalé un reste de la fête, que faire ? » (urgence, sans bouton).
+   Titres : humains, une touche de curiosité, pas de marque, pas de « ce que ».
 2. **Sinon, toujours un article qui pousse à l'achat chez nos partenaires** (Dog Chef, Franklin, Elmut, Dogfy Diet, Ultra Premium Direct), avec 2 à 4 boutons `BrandCTA` directs. File prioritaire, dans l'ordre (prendre le premier pas encore publié dans `content/actualites/`) :
    - « Box d'essai pour chien : jusqu'à −50 % ce mois-ci, laquelle choisir ? » (Dogfy Diet, Elmut, Dog Chef, Franklin ; remises de `data/partner-discounts.ts` ; « laquelle » = un critère chiffré dit dans les 2 premières phrases).
    - « Les croquettes de Natoo arrivent en supermarché : on a lu la composition » (Michelle Gamelle, lancée le 27/10/2026, sac de 2,5 kg à 21,99 € : vérifier sur le site officiel ; comparaison honnête avec 2 partenaires, boutons directs).
