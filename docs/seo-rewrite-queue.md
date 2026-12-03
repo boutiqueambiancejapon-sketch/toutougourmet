@@ -62,8 +62,8 @@ Pages que Google montre juste après la première page (28 jours au 5 novembre).
 - [x] `chien-peut-manger-celeri` · legumes · màj 2026-03-21 · réécrit 2026-11-21
 - [x] `chien-peut-manger-champignons` · legumes · màj 2026-03-21 · réécrit 2026-11-26
 - [x] `chien-peut-manger-fenouil` · legumes · màj 2026-03-21 · réécrit 2026-11-26
-- [ ] `chien-peut-manger-mais` · legumes · màj 2026-03-21
-- [ ] `chien-peut-manger-navet` · legumes · màj 2026-03-21
+- [x] `chien-peut-manger-mais` · legumes · màj 2026-03-21 · réécrit 2026-12-03
+- [x] `chien-peut-manger-navet` · legumes · màj 2026-03-21 · réécrit 2026-12-03
 - [ ] `chien-peut-manger-olives` · legumes · màj 2026-03-21
 - [ ] `chien-peut-manger-patate-douce` · legumes · màj 2026-03-21
 - [ ] `chien-peut-manger-pissenlits` · legumes · màj 2026-03-21
