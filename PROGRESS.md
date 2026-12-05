@@ -365,3 +365,9 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 
 ## 2026-12-03 : réécriture SEO/GEO (2 articles)
 - Complété : `chien-peut-manger-mais` (CompareTable remplacé par `SizeTable` avec grammes, tableau des formes : polenta, pop-corn, chips, corn flakes, sirop ; section « Quels chiens doivent éviter le maïs ? », encart `<ToolCta tool="ration" />`, lien barbecue, FAQ à 8) et `chien-peut-manger-navet` (`SizeTable`, section glucosinolates « goût piquant », tableau purée/soupe/pot-au-feu avec renvoi oignon, alternatives courgette/carotte/panais, `<ToolCta tool="ration" />`, FAQ à 8 avec rutabaga et chou-rave ; pourcentages de cuisson non sourcés et index glycémique retirés, émojis du StatRow remplacés). `check-portions` cohérent, build OK.
+
+## 2026-12-05 : clics partenaires, robots bloqués (Toutou et QRT)
+- Constat sur 30 jours : les sites voyage sont propres depuis le filtre Neko du 29/11 (~3 faux clics passés par jour au total), mais Toutou (~340 redirections en 4 jours pour 11 vrais clics) et QRT (~370 pour 31) envoyaient encore des robots vers Amazon et Awin : ordinateurs au Brésil, aux États-Unis, en Chine, à Singapour, lien ouvert sans page d'origine.
+- Complété : `app/go/[t]/route.ts` (Toutou) et `lib/go-filtre.ts` (QRT, branche `fix/go-filtre-v2`, partagé avec aspirateur et vidéoprojecteur) reprennent le filtre Neko : sans Sec-Fetch-Mode ou Chrome < 100 → 403 ; clic interne avec Referer d'un autre site → 403 ; lien ouvert hors de nos pages → page « Continuer vers le partenaire ». Referer absent toléré en same-origin (boutons en `rel="noreferrer"`).
+- Vérifié en ligne : clic réel depuis une page (Chromium) → 302 vers le marchand sur les deux sites ; appel direct ou sans signal du navigateur → 403. Tests QRT : 361/361.
+- À suivre : comparer d'ici le 08/12 les 302 `kind='human'` sur `/go/` aux événements `Affiliate Click` / `affiliate_click` (écart attendu proche de zéro).
