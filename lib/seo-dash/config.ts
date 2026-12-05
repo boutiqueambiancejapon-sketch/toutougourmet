@@ -1,4 +1,5 @@
 import { TAUX_CLIENT, VALEUR_CLIENT } from '@/data/partner-values'
+import { SSO_TARGETS } from '@/lib/dashboard/sso-targets'
 
 // @cdc tableau de bord SEO — tout ce qui est propre au site vit ici. Pour copier le tableau de bord sur
 // 10minlanguages ou Quel Robot Tondeuse : changer ce fichier (et data/partner-values.ts), garder le reste.
@@ -59,13 +60,10 @@ export const SITE: SiteConfig = {
     { key: 'outil', label: 'outil', plural: 'Accueil et outils', match: /^\/($|outils|scanner|quiz|comparateur|choisir-croquettes|assistant|mon-chien|guide-alimentation)/ },
   ],
   linkHubs: ['/plan-du-site'],
+  // Connexion unique (05/12/2026) : chaque autre site s'ouvre par /tableau-de-bord/vers, déjà connecté (lib/server/dashboard-login/sso.ts).
   sites: [
     { key: 'toutou', label: 'Toutou Gourmet', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord' },
-    { key: 'aj', label: 'Ambiance Japon', url: 'https://ambiance-japon.com/dashboard' },
-    { key: 'miami', label: 'Miami with Neko', url: 'https://miamiwithneko.com/dashboard' },
-    { key: 'belgium', label: 'Travel to Belgium', url: 'https://travel-to-belgium.com/dashboard' },
-    { key: 'qrt', label: 'Quel Robot Tondeuse', url: 'https://quel-robot-tondeuse.com/dashboard' },
-    { key: '10min', label: '10minlanguages', url: 'https://10minlanguages.com/dashboard' },
+    ...SSO_TARGETS.map((t) => ({ key: t.key, label: t.label, url: `https://dashboard.toutou-gourmet.com/tableau-de-bord/vers?site=${t.key}` })),
   ],
 }
 
