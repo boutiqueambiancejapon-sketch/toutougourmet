@@ -16,10 +16,14 @@ export interface AmazonChoix extends AmazonItem {
 const norm = (s: string): string =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' ').replace(/[^a-z0-9.,]+/g, ' ').replace(/\s+/g, ' ').trim()
 
+/** Comparaison de marque sans espaces ni apostrophes : « Hills » retrouve « Hill's » (0 fiche Hill's trouvée avant le 06/12/2026). */
+const compact = (s: string): string => norm(s).replace(/[^a-z0-9]/g, '')
+
 /** Mots du nom à retrouver dans le titre Amazon (sans les mots vides ni les poids). */
 const STOP = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux', 'a', 'et', 'pour', 'chien', 'chiens', 'croquettes', 'patee', 'patees', 'en', 'avec', 'sans'])
 export function motsCles(nom: string): string[] {
-  return [...new Set(norm(nom).split(' ').filter((m) => m.length > 1 && !STOP.has(m) && !/^\d+([.,]\d+)?(kg|g)?$/.test(m)))]
+  // Virgules et points collés aux mots retirés (« Light, » ne retrouvait pas « Light »), ainsi que « 2x6 » et « kg » (06/12/2026).
+  return [...new Set(norm(nom).split(' ').map((m) => m.replace(/^[.,]+|[.,]+$/g, '')).filter((m) => m.length > 1 && !STOP.has(m) && !/^\d+([.,]\d+)?(kg|g)?$/.test(m) && !/^\d+x\d+([.,]\d+)?$/.test(m) && m !== 'kg'))]
 }
 
 /** Poids total d'un titre : « 12 kg », « 2 x 12 kg », « 6 x 400 g », « 1,5kg ». null si absent ou ambigu. */
@@ -44,10 +48,9 @@ export function poidsKg(titre: string): number | null {
  * (décision du propriétaire du 2026-11-28 : en cas de doute, la plus chère).
  */
 export function choisir(items: AmazonItem[], marque: string, produit: string, poidsMaxiZoo: number | null): AmazonChoix | null {
-  const m = norm(marque)
   const mots = motsCles(produit).filter((x) => !norm(marque).split(' ').includes(x))
   const ok = items
-    .filter((i) => i.dispo && i.prix !== null && norm(i.titre).includes(m))
+    .filter((i) => i.dispo && i.prix !== null && compact(i.titre).includes(compact(marque)))
     .map((i) => {
       const t = ` ${norm(i.titre)} `
       const vus = mots.filter((x) => t.includes(` ${x} `)).length
