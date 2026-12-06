@@ -40,18 +40,18 @@ export interface PromoPage {
 export const PROMO_PAGES: PromoPage[] = [
   {
     slug: 'dog-chef',
-    title: "Code promo Dog Chef WZU7090 : −30 % sur la box d'essai",
+    title: "Code promo Dog Chef WZU7090 : −35 % sur la box d'essai",
     description:
-      "Code promo Dog Chef WZU7090 : −30 % sur la box d'essai et livraison gratuite. Offre vérifiée le 2 novembre 2026, mode d'emploi pas à pas.",
-    h1: "Code promo Dog Chef : WZU7090, −30 % sur la box d'essai",
+      "Code promo Dog Chef WZU7090 : −35 % sur la box d'essai et livraison gratuite. Offre vérifiée le 2 novembre 2026, mode d'emploi pas à pas.",
+    h1: "Code promo Dog Chef : WZU7090, −35 % sur la box d'essai",
     intro:
-      "Le code WZU7090 retire 30 % du prix de la box d'essai Dog Chef, et la livraison est gratuite. Notre lien ouvre Dog Chef avec ce code déjà associé. Tu peux aussi le taper toi-même à la fin du questionnaire.",
+      "Le code WZU7090 retire 35 % du prix de la box d'essai Dog Chef, et la livraison est gratuite. Notre lien ouvre Dog Chef avec ce code déjà associé. Tu peux aussi le taper toi-même à la fin du questionnaire.",
     code: 'WZU7090',
     steps: [
       'Ouvre Dog Chef par notre lien : le code WZU7090 y est déjà rattaché.',
       "Lance le calcul du prix et décris ton chien (poids, âge, activité). Dog Chef demande ce profil avant toute commande, il sert à calculer la ration.",
       "À la fin du questionnaire, si la remise n'apparaît pas, ajoute un code promo et tape WZU7090 en majuscules, puis confirme.",
-      "Vérifie la ligne −30 % dans le récapitulatif, puis termine la commande. Si elle manque, ne paie pas et contacte le service client de Dog Chef.",
+      "Vérifie la ligne −35 % dans le récapitulatif, puis termine la commande. Si elle manque, ne paie pas et contacte le service client de Dog Chef.",
     ],
     conditions: [
       "La remise porte sur la box d'essai, donc sur la première commande.",

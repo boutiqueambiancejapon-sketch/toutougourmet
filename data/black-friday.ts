@@ -41,9 +41,9 @@ export const BF_PAGES: BfPage[] = [
     slug: 'dog-chef',
     name: 'Dog Chef',
     title: 'Black Friday Dog Chef 2026 : la remise du moment',
-    description: "Black Friday Dog Chef 2026 : −30 % sur la box d'essai et livraison gratuite avec le code WZU7090. Ce qu'on sait de l'offre et quand commander.",
+    description: "Black Friday Dog Chef 2026 : −35 % sur la box d'essai et livraison gratuite avec le code WZU7090. Ce qu'on sait de l'offre et quand commander.",
     h1: 'Black Friday Dog Chef : quelle remise en 2026 ?',
-    intro: "Dog Chef offre en ce moment −30 % sur sa box d'essai, livraison comprise, avec le code WZU7090. Aucune offre Black Friday plus forte n'est annoncée pour l'instant : cette remise s'applique dès aujourd'hui.",
+    intro: "Dog Chef offre en ce moment −35 % sur sa box d'essai, livraison comprise, avec le code WZU7090. Aucune offre Black Friday plus forte n'est annoncée pour l'instant : cette remise s'applique dès aujourd'hui.",
     wait: "Attendre le 27 novembre ne sert à rien si ton chien termine son sac maintenant. La remise porte sur la box d'essai, donc sur une seule commande : autant la passer quand tu es prêt à faire la transition. Les repas sont frais : on ne fait pas de stock chez Dog Chef.",
     faqs: [
       noOffer('Dog Chef'),

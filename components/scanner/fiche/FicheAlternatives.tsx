@@ -9,14 +9,14 @@ import { toGo } from '@/lib/go'
 // marques partenaires (data/brands.ts), lien sponsorisé déclaré comme tel.
 
 export function FicheAlternatives({ alternatives, better = null, category = null }: { alternatives: Alternative[]; better?: BetterProduct | null; category?: string | null }) {
-  if (alternatives.length === 0) return null
+  if (alternatives.length === 0 && !better) return null
   return (
     <section aria-labelledby="remplacer" className="flex flex-col gap-3">
       <h2 id="remplacer" className="m-0 font-display text-2xl font-black text-ink">
         Par quoi les remplacer&nbsp;?
       </h2>
       <p className="m-0 text-base leading-relaxed text-ink-2">
-        {`Sous 55/100, la composition cumule plusieurs défauts. ${better ? 'Un produit mieux noté, puis nos marques partenaires' : 'Nos marques partenaires'} en croquettes :`}
+        {`Sous 55/100, la composition cumule plusieurs défauts. ${better && alternatives.length ? 'Un produit mieux noté, puis nos marques partenaires' : better ? 'Un produit mieux noté du même rayon' : 'Nos marques partenaires'} :`}
       </p>
       <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
         {better ? (

@@ -8,7 +8,10 @@ import pg from 'pg'
 import { marquePage } from '../data/marque-pages'
 import { MODEL_REVIEWS } from '../data/model-reviews'
 import { horsListes } from '../lib/scanner/baremes/fiche'
-import { isTherapeutic, LOW_SCORE_BELOW } from '../lib/scanner/fiche-lists'
+import { isTherapeutic } from '../lib/scanner/fiche-lists'
+// 06/12/2026 (propriétaire) : « mal notée » = sous 75, le seuil où la fiche propose Dog Chef et Franklin
+// (components/scanner/fiche/FichePartenaires.tsx) ; 20 fiches par jour dont la moitié mal notées.
+const LOW_SCORE_BELOW = 75
 import { cleCanonique, nomRecette } from '../lib/scanner/fiches-indexees'
 import { displayBrand, fold, recipeKey } from '../lib/scanner/rankings'
 import type { ScoreResult } from '../lib/scanner/score'
@@ -22,7 +25,7 @@ const option = (nom: string) => process.argv.find((a) => a.startsWith(`--${nom}=
 type Ligne = { id: string; brand: string; product: string; score: number; extracted: ExtractedLabel; details: ScoreResult & { bareme?: { fiabilite?: string; simple?: boolean } } }
 
 async function main(): Promise<void> {
-  const n = Number(option('n') ?? 10)
+  const n = Number(option('n') ?? 20)
   const appliquer = process.argv.includes('--appliquer')
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
   const deja = (await pool.query<{ cle: string; brand: string | null; product: string | null }>('SELECT i.cle, f.brand, f.product FROM app.fiche_index i JOIN app.food_analysis f ON f.id = i.food_analysis_id')).rows
@@ -56,7 +59,7 @@ async function main(): Promise<void> {
     vues.add(k)
     return true
   })
-  const mauvaises = Math.round(n * 0.4)
+  const mauvaises = Math.round(n * 0.5)
   const bas = [...tri].reverse().filter(([, r]) => r.score < LOW_SCORE_BELOW).filter(plafond).slice(0, mauvaises)
   const haut = tri.filter(([, r]) => r.score >= LOW_SCORE_BELOW).filter(plafond).slice(0, n - bas.length)
   const choix = [...haut, ...bas]

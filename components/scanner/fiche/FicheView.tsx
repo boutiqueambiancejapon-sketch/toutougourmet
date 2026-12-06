@@ -6,6 +6,7 @@ import { ShareButton } from '../ShareButton'
 import { SourceNotice } from '../SourceNotice'
 import { LabelData } from '../LabelData'
 import { FicheAlternatives } from './FicheAlternatives'
+import { FichePartenaires } from './FichePartenaires'
 import { FicheBuy } from './FicheBuy'
 import { avecAmazon, buyLink } from '@/lib/scanner/buy-link'
 import { amazonDe } from '@/lib/server/amazon'
@@ -21,8 +22,8 @@ import { isTherapeutic } from '@/lib/scanner/fiche-lists'
 import { FicheHero } from './FicheHero'
 import { FicheMonChien } from './FicheMonChien'
 import { toScanAnalysis } from '@/lib/scanner/result'
-import { ALTERNATIVE_BELOW, alternativesFor, brandSlug } from '@/lib/scanner/seo'
-import { betterAtMaxiZoo } from '@/lib/server/scanner-catalog'
+import { ALTERNATIVE_BELOW, brandSlug } from '@/lib/scanner/seo'
+import { notesPartenaires, betterAtMaxiZoo } from '@/lib/server/scanner-catalog'
 import { reviewedItemsSafe } from '@/lib/server/scanner-catalog'
 import { h1Fiche } from '@/lib/scanner/fiche-texte'
 import { sansDetail } from '@/lib/scanner/baremes/fiche'
@@ -117,7 +118,8 @@ export async function FicheView({ row, indexee, path }: { row: FoodAnalysis; ind
 
       <FicheBuy link={buy} amazon={amz} />
       <FicheComparer row={row} noun={noun} nom={nom} />
-      <FicheAlternatives better={better} category={CATEGORY_PHRASE[noun]} alternatives={alternativesFor(a.brand, a.score, kindOf(a.details))} />
+      <FicheAlternatives better={better} category={CATEGORY_PHRASE[noun]} alternatives={[]} />
+      {treat || isTherapeutic({ brand: a.brand, product: a.product }) ? null : <FichePartenaires score={a.score} brand={a.brand} croquettes={noun === 'croquettes'} notes={await notesPartenaires()} />}
       {treat ? <TreatHomemade score={a.score} /> : null}
       <FicheQuestions label={a.label} nom={nom} note={a.score} magasin={buy?.store ?? null} />
       {mere ? (
