@@ -52,6 +52,9 @@ while read -r site repo _port branch <&3; do
   [[ -z ${site:-} || $site == \#* ]] && continue
   [[ $repo == -local || $repo == -socle:* ]] && continue  # dépôt local sans GitHub (ambiance-japon, socle) : pas d’articles automatiques
   [[ $site == travel-belgium ]] && continue  # passé sur le moteur Neko (destination belgium) le 27/11/2026 : rédacteur du centre de contrôle
+  # Économie de quota (06/12/2026) : QRT a déjà son rédacteur au centre de contrôle (doublon) ; aspirateur et vidéoprojecteur
+  # partagent son dépôt et échouaient chaque nuit (leurs guides passent par le moteur, niches/<site>/articles).
+  [[ $site == robot-tondeuse || $site == robot-aspirateur || $site == videoprojecteur ]] && continue
   [[ -n $ONLY && $site != "$ONLY" ]] && continue
   echo "=== $(date -Is) $site"
   write_one "$site" "$repo" "$branch" </dev/null || FAILED="$FAILED $site"
