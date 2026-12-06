@@ -8,3 +8,6 @@ Règles communes à toutes les rédactions de nuit (tu tournes sur le serveur, s
 - Si le build ne passe pas et que tu ne sais pas le réparer : pas de commit, explique pourquoi.
 - Compte rendu de 3 lignes maximum.
 
+
+## Titres Google (règle du propriétaire, 06/12/2026, tous les sites)
+Chaque titre (balise title / frontmatter title) contient le mot-clé principal de la page, PLUS un chiffre vrai OU une question OU une accroche qui donne envie de cliquer, en 65 signes au plus. Exemples : « Croquettes chien stérilisé : les 7 meilleures dès 2 € le kg », « Combien de croquettes par jour pour un chien de 10 kg ? ». Jamais de titre-étiquette, de « (2026) », de « notés sur 10 ». À chaque passage, corrige aussi au plus 10 titres existants hors règle (liste : python3 ~/tools/titres.py <domaine>), en commençant par les pages qui ont le plus d'impressions dans la Search Console ; ne change pas l'adresse de la page.
