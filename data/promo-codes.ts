@@ -51,7 +51,7 @@ export const PROMO_PAGES: PromoPage[] = [
       'Ouvre Dog Chef par notre lien : le code WZU7090 y est déjà rattaché.',
       "Lance le calcul du prix et décris ton chien (poids, âge, activité). Dog Chef demande ce profil avant toute commande, il sert à calculer la ration.",
       "À la fin du questionnaire, si la remise n'apparaît pas, ajoute un code promo et tape WZU7090 en majuscules, puis confirme.",
-      "Vérifie la ligne −30 % dans le récapitulatif, puis termine la commande. Si elle manque, ne paie pas et contacte le service client de Dog Chef.",
+      "Vérifie la ligne −35 % dans le récapitulatif, puis termine la commande. Si elle manque, ne paie pas et contacte le service client de Dog Chef.",
     ],
     conditions: [
       "La remise porte sur la box d'essai, donc sur la première commande.",
