@@ -7,6 +7,7 @@ import { toGo } from '@/lib/go'
 // ajustées). Lien d'achat direct, et « En savoir plus » qui ouvre un résumé (popover natif, sans JavaScript).
 
 export const PARTENAIRES_SOUS = 75
+const min = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 type Slug = 'dog-chef' | 'franklin'
 const ANGLE: Record<Slug, { titre: string; bouton: string }> = {
   'dog-chef': { titre: 'Repas frais cuisinés, portion calculée pour ton chien', bouton: 'Composer son menu' },
@@ -32,10 +33,10 @@ function Carte({ b, slug, note }: { b: Brand; slug: Slug; note: number }) {
       <div id={id} popover="auto" className="m-auto w-[min(92vw,30rem)] rounded-card border-2 border-ink bg-paper p-5 text-ink backdrop:bg-ink/40">
         <p className="m-0 font-display text-xl font-black">{b.name}</p>
         <p className="mt-1 mb-3 text-sm text-ink-2">{b.tagline}</p>
-        <ul className="m-0 flex flex-col gap-1.5 pl-5 text-[15px] leading-relaxed">
-          {b.pros.slice(0, 4).map((p) => <li key={p}>{p}</li>)}
+        <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed">
+          {b.pros.filter((p) => !p.startsWith(b.tagline.split(' ').slice(0, 3).join(' '))).slice(0, 4).map((p) => <li key={p}>{p}</li>)}
         </ul>
-        <p className="mt-3 mb-0 text-sm text-ink-2">{`Fabrication : ${b.facts.madeIn}. Livraison : ${b.facts.delivery}. Prix : ${b.facts.price}.`}</p>
+        <p className="mt-3 mb-0 text-sm text-ink-2">{`Fabrication : ${min(b.facts.madeIn)}. Livraison : ${min(b.facts.delivery)}. Prix : ${min(b.facts.price)}.`}</p>
         {b.discountOffer ? <p className="mt-2 mb-0 text-sm font-semibold">{`Offre : ${b.discountOffer}`}</p> : null}
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a href={go} rel="sponsored nofollow noopener" target="_blank" data-cta={`fiche-alternative-${slug}-modale`} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-control bg-orange px-4 font-semibold text-ink no-underline hover:underline">
