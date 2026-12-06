@@ -7,7 +7,7 @@ export type OfferSlug = 'dog-chef' | 'dogfy-diet' | 'elmut' | 'franklin' | 'ultr
 
 /** Remises confirmées le 2026-11-02. null : pas de remise affichée. */
 export const CONFIRMED_DISCOUNTS: Record<OfferSlug, string | null> = {
-  'dog-chef': "−30 % sur la box d'essai, livraison gratuite",
+  'dog-chef': "−35 % sur la box d'essai, livraison gratuite",
   'dogfy-diet': "−50 % sur la box d'essai de 14 jours",
   elmut: '−40 % sur la première commande',
   franklin: '−30 % en abonnement',

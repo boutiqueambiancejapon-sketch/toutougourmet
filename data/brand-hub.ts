@@ -174,7 +174,7 @@ export const BRAND_HUB: Record<string, Pick<RankingContent, 'sections'>> = {
         h2: 'Combien coûte Dog Chef par jour ?',
         paragraphs: [
           "Dog Chef annonce trois plans au 5 novembre 2026 : le plan frais à partir de 1,50 € par jour, le plan mixte à partir de 1,16 € et le plan partiel à partir de 0,75 €. Ces prix de départ concernent les petits chiens, et la facture grimpe avec le poids : le prix exact s'affiche après le questionnaire.",
-          "La livraison est annoncée gratuite et la box d'essai bénéficie de −30 %. Notre page [code promo Dog Chef](/codes-promo/dog-chef) explique comment l'obtenir. Pour comparer avec des croquettes sur toute l'année, notre outil de [coût annuel](/outils/cout) fait le calcul selon ton chien.",
+          "La livraison est annoncée gratuite et la box d'essai bénéficie de −35 %. Notre page [code promo Dog Chef](/codes-promo/dog-chef) explique comment l'obtenir. Pour comparer avec des croquettes sur toute l'année, notre outil de [coût annuel](/outils/cout) fait le calcul selon ton chien.",
         ],
       },
       {

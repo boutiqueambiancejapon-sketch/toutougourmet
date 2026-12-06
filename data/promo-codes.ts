@@ -40,12 +40,12 @@ export interface PromoPage {
 export const PROMO_PAGES: PromoPage[] = [
   {
     slug: 'dog-chef',
-    title: "Code promo Dog Chef WZU7090 : −30 % sur la box d'essai",
+    title: "Code promo Dog Chef WZU7090 : −35 % sur la box d'essai",
     description:
-      "Code promo Dog Chef WZU7090 : −30 % sur la box d'essai et livraison gratuite. Offre vérifiée le 2 novembre 2026, mode d'emploi pas à pas.",
-    h1: "Code promo Dog Chef : WZU7090, −30 % sur la box d'essai",
+      "Code promo Dog Chef WZU7090 : −35 % sur la box d'essai et livraison gratuite. Offre vérifiée le 2 novembre 2026, mode d'emploi pas à pas.",
+    h1: "Code promo Dog Chef : WZU7090, −35 % sur la box d'essai",
     intro:
-      "Le code WZU7090 retire 30 % du prix de la box d'essai Dog Chef, et la livraison est gratuite. Notre lien ouvre Dog Chef avec ce code déjà associé. Tu peux aussi le taper toi-même à la fin du questionnaire.",
+      "Le code WZU7090 retire 35 % du prix de la box d'essai Dog Chef, et la livraison est gratuite. Notre lien ouvre Dog Chef avec ce code déjà associé. Tu peux aussi le taper toi-même à la fin du questionnaire.",
     code: 'WZU7090',
     steps: [
       'Ouvre Dog Chef par notre lien : le code WZU7090 y est déjà rattaché.',

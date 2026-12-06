@@ -7,7 +7,7 @@ import { frTypo } from '@/lib/utils'
 
 const TITLE = 'Codes promo croquettes et repas frais pour chien'
 const DESCRIPTION =
-  "Codes promo pour chien vérifiés : Dog Chef WZU7090 −30 %, Dogfy Diet −50 %, Elmut −40 %, Franklin −30 %, Ultra Premium Direct −20 %. Mode d'emploi."
+  "Codes promo pour chien vérifiés : Dog Chef WZU7090 −35 %, Dogfy Diet −50 %, Elmut −40 %, Franklin −30 %, Ultra Premium Direct −20 %. Mode d'emploi."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
