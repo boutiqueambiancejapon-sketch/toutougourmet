@@ -126,3 +126,18 @@ export async function betterAtMaxiZoo(noun: FoodNoun, brand: string | null, scor
   if (!best || best.score === null || !best.buyUrl) return null
   return { slug: best.slug, name: [best.brand, best.product].filter(Boolean).join(', '), score: best.score, imageUrl: best.imageUrl, buyUrl: best.buyUrl }
 }
+
+/** Meilleure note de chaque marque partenaire mise en avant (Dog Chef, Franklin), lue dans nos fiches (06/12/2026). */
+export const notesPartenaires = cache(async (): Promise<Record<'dog-chef' | 'franklin', number | null>> => {
+  const d = getDb()
+  const out: Record<'dog-chef' | 'franklin', number | null> = { 'dog-chef': null, franklin: null }
+  if (!d) return out
+  const rows = await d
+    .select({ brand: foodAnalysis.brand, score: sql<number>`max(${foodAnalysis.score})` })
+    .from(foodAnalysis)
+    .where(sql`NOT ${foodAnalysis.discarded} AND ${foodAnalysis.score} IS NOT NULL AND (${foodAnalysis.brand} ILIKE 'dog chef%' OR ${foodAnalysis.brand} ILIKE 'franklin%')`)
+    .groupBy(foodAnalysis.brand)
+    .catch(() => [])
+  for (const r of rows) out[/dog chef/i.test(r.brand ?? '') ? 'dog-chef' : 'franklin'] = r.score === null ? null : Number(r.score)
+  return out
+})
