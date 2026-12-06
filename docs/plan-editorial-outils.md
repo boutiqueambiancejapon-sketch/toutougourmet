@@ -290,7 +290,7 @@ Règles de ces pages, en plus de celles de « Avis + Maxi Zoo » :
 
 - [x] Complément alimentaire pour chien : lesquels servent vraiment (meilleur complement alimentaire chien) : page centrale, à écrire en premier → complement-alimentaire-chien
 - [x] Complément alimentaire pour les articulations du chien (complement alimentaire articulation chien, maxi zoo) → complement-alimentaire-articulation-chien
-- [ ] Complément alimentaire contre les démangeaisons du chien (meilleur complement alimentaire chien demangeaison)
+- [x] Complément alimentaire contre les démangeaisons du chien (meilleur complement alimentaire chien demangeaison) → complement-alimentaire-chien-demangeaisons
 - [ ] Complément alimentaire pour chien senior (meilleur complement alimentaire chien senior)
 - [ ] Complément alimentaire pour chien arthrosique (complément alimentaire chien arthrose)
 - [ ] FortiFlora pour chien : avis et dosage (probiotique chien fortiflora)

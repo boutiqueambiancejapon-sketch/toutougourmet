@@ -1877,3 +1877,4 @@
   - Vérifié : DAPP, gale contagieuse, allergènes bœuf et poulet, additifs comme croquettes-chien-demangeaisons ; liens partenaires non touchés
 - [x] `accompagner-chien-senior` · article ajouté le 2026-11-25, absent de la file · relu 2026-12-06 : rien à corriger
   - Vérifié : senior au dernier tiers de la vie, grands chiens vers 6 à 8 ans, deux visites par an, moins de calories et autant de protéines, comme alimentation-chien-senior-guide et esperance-vie-chien-race-poids
+- [ ] `complement-alimentaire-chien-demangeaisons` · nouvel article 2026-12-06

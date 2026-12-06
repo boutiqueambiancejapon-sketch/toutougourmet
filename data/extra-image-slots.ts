@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-complement-alimentaire-chien-demangeaisons',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult white Samoyed dog with a thick fluffy coat lying relaxed on a light wooden floor in soft daylight, next to a plain white ceramic bowl of brown dry kibble with a small plain glass bottle of golden fish oil standing beside the bowl, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating, not scratching. No humans, no packaging, no label, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog, bowl and bottle filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the bowl or the bottle. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-06 pour l'article complement-alimentaire-chien-demangeaisons.",
+  },
+  {
     id: 'art-chien-allergique-poulet-dinde',
     group: 'articles',
     ratio: '3:2',

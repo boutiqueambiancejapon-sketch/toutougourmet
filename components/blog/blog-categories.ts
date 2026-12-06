@@ -165,6 +165,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'chien-peut-manger-litchi': 'art-chien-peut-manger-litchi',
   'avis-royal-canin-chihuahua-puppy': 'art-avis-royal-canin-chihuahua-puppy',
   'croquettes-premium-ou-supermarche': 'art-croquettes-premium-ou-supermarche',
+  'complement-alimentaire-chien-demangeaisons': 'art-complement-alimentaire-chien-demangeaisons',
   'complement-alimentaire-articulation-chien': 'art-complement-alimentaire-articulation-chien',
   'avis-natures-variety-healthy-grains-mini': 'art-avis-natures-variety-healthy-grains-mini',
   'fruits-chien-peut-manger-liste': 'art-fruits-chien-peut-manger-liste',

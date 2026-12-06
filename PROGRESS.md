@@ -385,3 +385,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - 1 correction : le Cushing et l'hypothyroïdie ne font pas gratter en eux-mêmes (les démangeaisons viennent d'une infection de peau), aligné sur l'article chute de poils. Article senior : rien à corriger.
 - Liens partenaires externes de ces deux articles (besti.fr, certivet.com) non touchés.
 - À prévoir : la file se vide, la tâche de nuit n'aura rien à relire tant que les nouveaux articles n'y sont pas ajoutés. Les articles publiés hors tâche automatique doivent être ajoutés à la main.
+
+## 2026-12-06 : article transactionnel (7 h)
+- Complété : `complement-alimentaire-chien-demangeaisons` (guide d'achat, section « Compléments Maxi Zoo », J=340, encart `<ToolCta tool="scanner" />`, barre collante huile de saumon PetBalance), requête « meilleur complement alimentaire chien demangeaison ». 4 fiches PetBalance lues le 6/12 (huile de saumon 30 % EPA+DHA 17,49 €, huile peau et pelage sans EPA/DHA 18,29 €, comprimés 14,39 €, tonique 11,39 €). Beaphar bonbons écarté (fiche ambiguë : algues ou saumon). Cover samoyède. Liens ajoutés depuis `complement-alimentaire-chien` et `huile-saumon-chien-bienfaits-dosage` (dont le `why` PetBalance mis à jour : le taux de 30 % figure désormais sur la fiche).
