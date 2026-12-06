@@ -29,6 +29,20 @@ const DOG_CHEF: MidCtaConfig = {
   secondary: { label: 'Pas sûr de sa ration ? Calcule-la avec notre outil', href: '/outils/ration' },
 }
 
+// @cdc affiliation — croquettes (06/12/2026, propriétaire : « top repas frais Dog Chef, top croquettes Franklin ») :
+// pages de choix ou d'avis de croquettes non partenaires. Faits tirés de data/brands.ts (fiche Franklin), remise de
+// data/partner-discounts.ts ; le scanner reste en lien secondaire.
+const FRANKLIN: MidCtaConfig = {
+  id: 'franklin',
+  eyebrow: `Abonnement Franklin : ${CONFIRMED_DISCOUNTS.franklin}`,
+  title: 'Des croquettes mono-protéine, jusqu’à 70 % de viande',
+  body: "Franklin Pet Food fait des croquettes sans céréales à une seule protéine animale, pratiques pour un chien allergique ou à la digestion sensible. Recettes formulées avec une vétérinaire nutritionniste, livrées en abonnement sans engagement.",
+  checks: ['Une seule protéine animale par recette', 'Sans céréales', 'Abonnement sans engagement'],
+  button: { label: `Voir les croquettes, ${shortDiscount('franklin').replace(' ', '\u00a0')}`, href: 'https://c3po.link/Q3xbJhfapn' },
+  badge: { big: shortDiscount('franklin'), small: 'abonnement' },
+  secondary: { label: 'Ou note tes croquettes actuelles avec le scanner', href: '/scanner' },
+}
+
 const POIDS: MidCtaConfig = {
   id: 'poids',
   eyebrow: 'Gratuit, sans inscription',
@@ -51,8 +65,10 @@ const SCANNER: MidCtaConfig = {
 }
 
 /** Articles sur la lecture d'une étiquette ou le choix de croquettes : le scanner y répond directement. */
-const SCANNER_TOPIC = /etiquette-croquettes|glucides-croquettes|additifs-croquettes|croquettes-sans-cereales|^avis-croquettes-|^meilleures-croquettes/
+const SCANNER_TOPIC = /etiquette-croquettes|glucides-croquettes|additifs-croquettes|croquettes-sans-cereales/
 /** Avis de marques de repas frais : pas de code-barres de croquettes à scanner. */
+/** Choix ou avis de croquettes : Franklin au milieu (06/12/2026). */
+const KIBBLE_CHOICE = /^avis-croquettes-|^meilleures-croquettes|^croquettes-chien-|-croquettes-chien|^quelles-croquettes/
 const FRESH_FOOD = /butternut|repas-frais|dog-chef|dogfy|elmut/
 
 interface MidCtaInput {
@@ -79,9 +95,11 @@ export function getMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBra
   if (type === 'sante') return POIDS
   // @cdc cro-carte — avis de marques de croquettes non partenaires : le scanner, aucune marque
   // poussée à côté de l'avis. Avis de repas frais : rien, l'avis porte déjà sa marque.
-  if (categorySlug === 'avis-marques') return FRESH_FOOD.test(slug) ? null : SCANNER
-  // @cdc cro-carte — étiquette, glucides, choix de croquettes : le scanner y répond directement.
+  // 06/12/2026 : avis et choix de croquettes → Franklin (le scanner passe en lien secondaire de l'encart).
+  if (categorySlug === 'avis-marques') return FRESH_FOOD.test(slug) ? null : FRANKLIN
+  // @cdc cro-carte — étiquette, glucides : le scanner y répond directement.
   if (SCANNER_TOPIC.test(slug)) return SCANNER
+  if (KIBBLE_CHOICE.test(slug)) return FRANKLIN
   // @cdc cro-carte — nutrition, marques, comparatifs : l'offre partenaire reste (objectif clic).
   // Recettes : repas frais pour qui n'a pas le temps de cuisiner (objectif secondaire de la carte).
   // Races sans comparatif et autres articles : Dog Chef, comme avant.

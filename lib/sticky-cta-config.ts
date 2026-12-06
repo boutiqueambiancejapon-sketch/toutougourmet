@@ -36,6 +36,17 @@ export const DOG_CHEF_CTA: StickyCtaConfig = {
   subButton: 'Livraison incluse · sans engagement',
 }
 
+/** Franklin — croquettes (06/12/2026) : bandeau des pages de choix ou d'avis de croquettes. */
+export const FRANKLIN_CTA: StickyCtaConfig = {
+  brandName: 'Franklin',
+  url: 'https://c3po.link/Q3xbJhfapn',
+  label: 'croquettes mono-protéine, sans céréales',
+  badge: shortDiscount('franklin'),
+  socialProof: '★★★★★ 4,6/5 · 12 158 avis Trustpilot',
+  buttonLabel: 'Voir →',
+  subButton: 'Abonnement sans engagement',
+}
+
 /**
  * Conservé pour usage interne. Le bilan Bien Nourri recommande Dog Chef depuis le 2026-11-04
  * (data/bien-nourri.ts → recommend()).
@@ -158,7 +169,8 @@ export function getStickyCtaForArticle(category: string, slug: string): StickyCt
     return { kind: 'single', config: BIEN_NOURRI_CTA }
   }
 
-  // Tout le reste → Dog Chef enrichi (phase quick-win single CTA)
+  // Choix ou avis de croquettes → Franklin ; tout le reste → Dog Chef, repas frais (propriétaire, 06/12/2026).
+  if (/croquettes/.test(slug) && !/dog-chef|butternut|repas-frais|dogfy|elmut/.test(slug)) return { kind: 'single', config: FRANKLIN_CTA }
   return { kind: 'single', config: DOG_CHEF_CTA }
 }
 
