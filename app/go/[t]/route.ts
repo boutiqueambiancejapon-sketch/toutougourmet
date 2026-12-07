@@ -13,6 +13,9 @@ export const runtime = 'nodejs'
 const BOT = /bot|crawl|spider|slurp|curl|wget|python|httpclient|okhttp|go-http|java\/|headless|phantom|puppeteer|playwright|selenium|preview|facebookexternalhit|scrapy|axios|node-fetch|libwww|semrush|ahrefs|mj12|petal|bytespider|gptbot|claude|perplexity|ccbot/i
 const WINDOW = 10 * 60_000
 const hits = new Map<string, number[]>()
+// Agents IA qui agissent pour une vraie personne (propriétaire, 07/12/2026 : Muse de Meta bloqué en 403 sur « Voir l'offre ») :
+// ils passent vers le partenaire (limite de rafale conservée) ; seuls les robots d'exploration restent refusés.
+const PERSON_AGENT = /ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|Gemini-User|Google-Agent|meta-externalfetcher|meta-externalagent|DuckAssistBot|OAI-Operator/i
 const NO = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
 const html = (body: string, status: number) =>
   new NextResponse(`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Lien partenaire</title><body style="font:16px system-ui;max-width:520px;margin:15vh auto;padding:0 20px">${body}</body></html>`,
@@ -37,6 +40,13 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ t: string }
   const h = req.headers
   if (/prefetch/i.test(h.get('sec-purpose') ?? h.get('purpose') ?? '') || h.get('next-router-prefetch')) return new NextResponse(null, { status: 204, headers: NO })
   const ua = h.get('user-agent') ?? ''
+  if (PERSON_AGENT.test(ua)) {
+    const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || 'inconnu', now = Date.now()
+    const mine = (hits.get(ip) ?? []).filter((x) => now - x < WINDOW)
+    if (mine.length >= 8) return refuse(429)
+    hits.set(ip, [...mine, now])
+    return NextResponse.redirect(to, { status: 302, headers: NO })
+  }
   if (!ua || BOT.test(ua) || !h.get('accept-language')) return refuse(403)
   // Tous les navigateurs actuels envoient Sec-Fetch-Mode ; Chrome d'avant 2022 = robot.
   if (!h.get('sec-fetch-mode')) return refuse(403)
