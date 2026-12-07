@@ -32,6 +32,12 @@ fi
 [[ -f "$ROOT/shared/prebuild.sh" ]] && (cd "$DEST" && bash "$ROOT/shared/prebuild.sh")
 set -a; [[ -f "$ROOT/shared/.env" ]] && . "$ROOT/shared/.env"; set +a
 # File d'attente commune du serveur (Safeguard) : un seul build à la fois, mémoire bornée.
+# Garde-fous (propriétaire, 07/12/2026) : si le moteur fournit scripts/usine/pre-deploy.sh, il tourne avant la construction et
+# bloque la mise en ligne en cas d'échec. Urgence seulement : SKIP_CHECKS=1.
+if [[ -f "$DEST/scripts/usine/pre-deploy.sh" && "${SKIP_CHECKS:-0}" != 1 ]]; then
+  echo "Contrôles avant mise en ligne ($NAME)"
+  (cd "$DEST" && bash -euo pipefail scripts/usine/pre-deploy.sh "$NAME") || { echo "✗ contrôles en échec : rien n'est mis en ligne ($NAME)"; exit 1; }
+fi
 (cd "$DEST" && NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 vps-build --name "$NAME-deploy" -- npx next build ${NEXT_BUILD_FLAGS:-})
 chgrp -R sites "$DEST/.next" && chmod -R g+w "$DEST/.next"
 ln -sfn "$DEST" "$ROOT/current.new" && mv -T "$ROOT/current.new" "$ROOT/current"
