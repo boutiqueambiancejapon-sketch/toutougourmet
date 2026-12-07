@@ -1885,3 +1885,4 @@
   - Tableau, moins de 5 kg, boudin blanc : « plus d'une journée de calories » (300 à 350 kcal contre 351 kcal par jour pour 5 kg, lib/calculators.ts) → autant de calories que toute sa journée, ou plus
   - Vérifié : seuil 5 g d'oignon par kilo, signes 1 à 5 jours, Akita et Shiba comme chien-mange-ail-oignon-urgence ; 125 g × 30 à 37 % ≈ 40 à 45 g d'oignon, dose d'un chien de 8 à 9 kg, demi-boudin pour 4 kg, rondelle de 30 g = deux tiers de la dose d'un Chihuahua de 3 kg ; boudin blanc 20 à 25 g de gras, sel 0,6 à 1,4 g, 237 à 282 kcal (Open Food Facts), Labrador 30 kg ≈ 1 350 kcal donc un quart ; Schnauzer nain, Cocker, Yorkshire comme pancreatite-chien-alimentation-guide
 - [ ] `avis-natures-variety-healthy-grains-chiot-mini` · nouvel article 2026-12-07
+- [ ] `combien-coute-chien-par-an` · nouvel article 2026-12-07

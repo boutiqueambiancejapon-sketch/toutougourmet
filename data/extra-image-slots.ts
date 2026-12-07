@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-combien-coute-chien-par-an',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Pembroke Welsh Corgi (red and white coat, upright ears) sitting on a light wooden floor in soft daylight, next to a plain white ceramic bowl of brown dry kibble and a small plain pink ceramic piggy bank, a red leash coiled beside them, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers, no coins with text.',
+    composition:
+      'Full frame, subject edge to edge, corgi, bowl and piggy bank filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the objects. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-07 pour l'article combien-coute-chien-par-an.",
+  },
+  {
     id: 'art-avis-natures-variety-healthy-grains-chiot-mini',
     group: 'articles',
     ratio: '3:2',

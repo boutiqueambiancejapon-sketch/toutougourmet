@@ -403,7 +403,7 @@ Validé par le propriétaire (2026-11-07) : un client Dog Chef rapporte 50 €, 
 
 ## Budget et coût (`budget`, `cout`)
 
-- [ ] Combien coûte un chien par an (alimentation, vétérinaire, assurance)
+- [x] Combien coûte un chien par an (alimentation, vétérinaire, assurance) → combien-coute-chien-par-an
 - [ ] Croquettes pas chères mais de qualité : comment choisir
 - [ ] Repas frais livrés : le vrai prix par jour selon le poids
 - [ ] Acheter ses croquettes en gros : économie réelle et conservation

@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'combien-coute-chien-par-an': 'art-combien-coute-chien-par-an',
   'chien-peut-manger-boudin': 'art-chien-peut-manger-boudin',
   'chien-allergique-poulet-dinde': 'art-chien-allergique-poulet-dinde',
   'esperance-vie-chien-race-poids': 'art-esperance-vie-chien-race-poids',
