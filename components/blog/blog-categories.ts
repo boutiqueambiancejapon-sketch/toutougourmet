@@ -168,6 +168,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'croquettes-premium-ou-supermarche': 'art-croquettes-premium-ou-supermarche',
   'complement-alimentaire-chien-demangeaisons': 'art-complement-alimentaire-chien-demangeaisons',
   'complement-alimentaire-articulation-chien': 'art-complement-alimentaire-articulation-chien',
+  'avis-natures-variety-healthy-grains-chiot-mini': 'art-avis-natures-variety-healthy-grains-chiot-mini',
   'avis-natures-variety-healthy-grains-mini': 'art-avis-natures-variety-healthy-grains-mini',
   'fruits-chien-peut-manger-liste': 'art-fruits-chien-peut-manger-liste',
   'avis-select-gold-complete-adulte-medium-poulet': 'art-avis-select-gold-complete-adulte-medium-poulet',

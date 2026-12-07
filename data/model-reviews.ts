@@ -8,6 +8,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   'eukanuba|croquettes chien breed specific berger allemand adulte': '/chien/avis-marques/avis-eukanuba-berger-allemand',
   'edgard & cooper|barquette chien adulte dinde poulet': '/chien/avis-marques/avis-edgard-cooper-barquette',
   "nature's variety|healthy grain mini poulet": '/chien/avis-marques/avis-natures-variety-healthy-grains-mini',
+  "nature's variety|healthy grains chiot mini poulet": '/chien/avis-marques/avis-natures-variety-healthy-grains-chiot-mini',
   'pro plan|puppy medium sensitive digestion agneau': '/chien/avis-marques/avis-pro-plan-puppy-medium-sensitive-digestion',
   'real nature|croquettes country selection pour chien adulte scandinavia saumon et renne': '/chien/avis-marques/avis-real-nature-country-selection-scandinavia',
   'royal canin|chihuahua puppy': '/chien/avis-marques/avis-royal-canin-chihuahua-puppy',

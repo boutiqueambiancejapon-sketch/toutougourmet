@@ -81,10 +81,10 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Hill's Adult Healthy Mobility Poulet (hill's adult healthy mobility poulet) → fiche indexée (hills-science-plan-aliment-sec-healthy-mobility-medium-adult-au-poulet)
 - [~] Real Nature Country Selection Irish Green (real nature country selection irish green) → fiche indexée (real-nature-country-selection-irish-green-agneau-irlandais-au-canard)
 - [x] Eukanuba Breed Specific Berger Allemand (eukanuba breed specific berger allemand) → avis-eukanuba-berger-allemand
-- [ ] Ultima Medium Maxi Adulte Poulet (ultima medium maxi adulte poulet)
-- [ ] Select Gold Complete Maxi Junior Poulet (select gold complete maxi junior poulet)
-- [ ] Premiere Best Meat Junior Volaille (premiere best meat junior volaille)
-- [ ] Nature's Variety Healthy Grains Chiot Mini (nature's variety healthy grains chiot mini)
+- [~] Ultima Medium Maxi Adulte Poulet (ultima medium maxi adulte poulet) → composition illisible sur la seule fiche Maxi Zoo (7,5 kg), 2026-12-07
+- [~] Select Gold Complete Maxi Junior Poulet (select gold complete maxi junior poulet) → fiche indexée (select-gold-complete-maxi-junior-poulet)
+- [~] Premiere Best Meat Junior Volaille (premiere best meat junior volaille) → fiche indexée (premiere-best-meat-junior-volaille)
+- [x] Nature's Variety Healthy Grains Chiot Mini (nature's variety healthy grains chiot mini) → avis-natures-variety-healthy-grains-chiot-mini
 - [ ] Royal Canin Dermacomfort Mini (royal canin dermacomfort mini)
 - [ ] Pro Plan Adult Large Athletic Everyday (pro plan adult large athletic everyday)
 - [ ] Orijen Senior (orijen senior)
