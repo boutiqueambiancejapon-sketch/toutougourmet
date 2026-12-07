@@ -1877,5 +1877,10 @@
   - Vérifié : DAPP, gale contagieuse, allergènes bœuf et poulet, additifs comme croquettes-chien-demangeaisons ; liens partenaires non touchés
 - [x] `accompagner-chien-senior` · article ajouté le 2026-11-25, absent de la file · relu 2026-12-06 : rien à corriger
   - Vérifié : senior au dernier tiers de la vie, grands chiens vers 6 à 8 ans, deux visites par an, moins de calories et autant de protéines, comme alimentation-chien-senior-guide et esperance-vie-chien-race-poids
-- [ ] `complement-alimentaire-chien-demangeaisons` · nouvel article 2026-12-06
-- [ ] `chien-peut-manger-boudin` · nouvel article 2026-12-06
+- [x] `complement-alimentaire-chien-demangeaisons` · nouvel article 2026-12-06 · relu 2026-12-07 : 1 correction
+  - « moins d'un millilitre par jour pour un chien de 5 kg » (à la dose de départ peau allergique de l'article, 700 mg pour 10 kg, soit 2,5 ml d'une huile à 30 %, un chien de 5 kg en reçoit 1,3 à 1,5 ml) → environ un millilitre et demi
+  - Vérifié : 2,5 ml × 30 % ≈ 700 mg et flacon de 500 ml pour plus de six mois ; 700 mg pour 10 kg et 40 kcal la cuillère à café comme huile-saumon-chien-bienfaits-dosage ; 17,49 € l'huile de saumon (base, 7 décembre) ; 60 chiens et deux mois (Saevik 2004), dix semaines poisson et lin (Mueller 2004), oclacitinib (2024) ; éviction de huit semaines comme allergie-alimentaire-chien-symptomes-diagnostic
+  - À vérifier (non changé) : prix des trois autres PetBalance (18,29, 14,39 et 11,39 €) absents de la base, pas relus
+- [x] `chien-peut-manger-boudin` · nouvel article 2026-12-06 · relu 2026-12-07 : 1 correction
+  - Tableau, moins de 5 kg, boudin blanc : « plus d'une journée de calories » (300 à 350 kcal contre 351 kcal par jour pour 5 kg, lib/calculators.ts) → autant de calories que toute sa journée, ou plus
+  - Vérifié : seuil 5 g d'oignon par kilo, signes 1 à 5 jours, Akita et Shiba comme chien-mange-ail-oignon-urgence ; 125 g × 30 à 37 % ≈ 40 à 45 g d'oignon, dose d'un chien de 8 à 9 kg, demi-boudin pour 4 kg, rondelle de 30 g = deux tiers de la dose d'un Chihuahua de 3 kg ; boudin blanc 20 à 25 g de gras, sel 0,6 à 1,4 g, 237 à 282 kcal (Open Food Facts), Labrador 30 kg ≈ 1 350 kcal donc un quart ; Schnauzer nain, Cocker, Yorkshire comme pancreatite-chien-alimentation-guide
