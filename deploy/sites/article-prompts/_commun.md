@@ -11,3 +11,9 @@ Règles communes à toutes les rédactions de nuit (tu tournes sur le serveur, s
 
 ## Titres Google (règle du propriétaire, 06/12/2026, tous les sites)
 Chaque titre (balise title / frontmatter title) contient le mot-clé principal de la page, PLUS un chiffre vrai OU une question OU une accroche qui donne envie de cliquer, en 65 signes au plus. Exemples : « Croquettes chien stérilisé : les 7 meilleures dès 2 € le kg », « Combien de croquettes par jour pour un chien de 10 kg ? ». Jamais de titre-étiquette, de « (2026) », de « notés sur 10 ». À chaque passage, corrige aussi au plus 10 titres existants hors règle (liste : python3 ~/tools/titres.py <domaine>), en commençant par les pages qui ont le plus d'impressions dans la Search Console ; ne change pas l'adresse de la page.
+
+## Guide d'écriture commun (propriétaire, 07/12/2026)
+Avant d'écrire, lis /home/administrator/docs/guide-titres-et-texte.md et applique-le : titles (mot-clé + chiffre vrai ou question,
+≤ 65 signes, formules interdites), méta orientée bénéfice, H2 en questions, mots des clients, avis qui tranche, et surtout le
+« Dosage du ton » (§ 8) : ton pro qui conseille par défaut, style raconté en touche rare selon le type de page, jamais en série.
+Jamais 3 paragraphes de suite sans bloc visuel ; listes à puces stylées ; FAQ en H3.
