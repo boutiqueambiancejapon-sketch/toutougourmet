@@ -35,6 +35,7 @@ import remarkGfm from 'remark-gfm'
 import { signupInvitePlugins } from '@/lib/article-signup'
 import { guideTopPlugins } from '@/lib/remark-guide-top'
 import { getBreedForArticle } from '@/data/breeds'
+import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
 
 interface Props {
   params: Promise<{ category: string; slug: string }>
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {}
   const { frontmatter } = article
   const canonical = `${SITE_URL}/chien/${frontmatter.categorySlug}/${slug}`
-  // og:image et twitter:image : générés par opengraph-image.tsx (miniature A1)
+  // og:image et twitter:image : générés par opengraph-image.tsx (miniature A1, ou carte réponse des pages « peut-il manger »)
   return {
     // @cdc seo — sans le suffixe « | Toutou Gourmet » quand il ferait dépasser 60 caractères
     title: frontmatter.title.length > 42 ? { absolute: frontmatter.title } : frontmatter.title,
@@ -113,13 +114,24 @@ export default async function ArticleCategoryPage({ params }: Props) {
   const articleImageUrl = getArticleImageUrl(slug, frontmatter.category)
   const tldrItems = extractTldr(rawContent)
   const readTime = estimateReadTime(rawContent)
+  // @cdc 06-seo — carte réponse (pages « peut-il manger ») : première image de l'article en ImageObject.
+  const answer = answerCardFor(article)
+  const answerImage = answer ? {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}${answerCardPath(answer)}`,
+    contentUrl: `${SITE_URL}${answerCardPath(answer)}`,
+    width: ANSWER_CARD_SIZE.width,
+    height: ANSWER_CARD_SIZE.height,
+    caption: answer.alt,
+    representativeOfPage: true,
+  } : null
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: frontmatter.title,
     description: frontmatter.description,
-    image: [articleImageUrl],
+    image: answerImage ? [answerImage, articleImageUrl] : [articleImageUrl],
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,

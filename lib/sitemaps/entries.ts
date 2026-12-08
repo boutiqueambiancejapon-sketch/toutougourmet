@@ -10,6 +10,7 @@ import { ficheIndexeePath } from '@/lib/scanner/fiches-indexees'
 import { fichesIndexees } from '@/lib/server/fiches-indexees'
 import { sitemapTypeOf, type SitemapType } from './types'
 import { getAllActus } from '@/lib/actualites'
+import { answerCardFor, answerCardPath } from '@/lib/answer-card'
 
 // @cdc seo — liste des URL des sitemaps : uniquement des adresses finales en 200 (aucune
 // redirection, aucune page noindex). Même périmètre que l'ancien next-sitemap : pas de /compte,
@@ -20,6 +21,8 @@ import { getAllActus } from '@/lib/actualites'
 export interface SitemapEntry {
   path: string
   lastmod: Date
+  /** Images de la page déclarées au plan du site (carte réponse des pages « peut-il manger ») */
+  images?: string[]
 }
 
 /** Frontmatter : gray-matter rend une date non entre guillemets en objet Date. */
@@ -60,10 +63,14 @@ function brandEntries(): SitemapEntry[] {
 /** Articles MDX, hubs, outils et pages principales (tout sauf les fiches croquettes). */
 function contentEntries(): SitemapEntry[] {
   const articles = getAllArticles().filter((a) => a.frontmatter.categorySlug)
-  const articleEntries = articles.map((a) => ({
-    path: `/chien/${a.frontmatter.categorySlug}/${a.slug}`,
-    lastmod: articleDate(a),
-  }))
+  const articleEntries = articles.map((a): SitemapEntry => {
+    const card = answerCardFor(a)
+    return {
+      path: `/chien/${a.frontmatter.categorySlug}/${a.slug}`,
+      lastmod: articleDate(a),
+      ...(card ? { images: [answerCardPath(card)] } : {}),
+    }
+  })
   const newest = latest(articleEntries.map((e) => e.lastmod))
 
   // Hub de rubrique : date de son article le plus récent (rubrique mère : ses sous-rubriques)

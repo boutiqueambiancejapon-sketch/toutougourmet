@@ -22,6 +22,7 @@ import { FoodPortionCalc } from '@/components/article/FoodPortionCalc'
 import { GuideFicheLink } from '@/components/guide/GuideFicheLink'
 import { UrgenceSuite } from '@/components/guide/UrgenceSuite'
 import type { Article } from '@/lib/mdx'
+import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
 
 // @cdc 04-pages — gabarit d'article V2 (prototype docs/v2/prototype) : en-tête, puis
 // colonne de lecture + colonne de droite (sommaire, encart ration, marques).
@@ -98,6 +99,7 @@ export function ArticleLayout({
   // Aliment « danger », urgence, « mon chien a mangé… » : jamais le panneau du guide (lib/guide/use-guide-popup.ts).
   const noPopup = endCta === 'fiche-link' || slug.startsWith('chien-mange-')
   const alternatives = getAlternativesLink(article)
+  const answer = answerCardFor(article)
 
   return (
     <article className="bg-cream pb-20" {...(noPopup ? { 'data-no-popup': '' } : {})}>
@@ -116,6 +118,7 @@ export function ArticleLayout({
         urgent={urgent}
         coverImage={coverImage}
         categoryLink={categoryLink}
+        answerCard={answer ? { src: answerCardPath(answer), alt: answer.alt, ...ANSWER_CARD_SIZE } : undefined}
       />
 
       <div className={`mx-auto max-w-page px-4 md:px-8 ${urgent ? 'pt-2' : 'pt-8'}`}>
