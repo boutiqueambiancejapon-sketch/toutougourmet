@@ -19,12 +19,16 @@ function w3cDate(d: Date): string {
 
 const HEADER = '<?xml version="1.0" encoding="UTF-8"?>\n'
 const NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+const NS_IMAGE = 'http://www.google.com/schemas/sitemap-image/1.1'
 
 export function urlsetXml(entries: SitemapEntry[]): string {
-  const urls = entries.map(
-    (e) => `  <url><loc>${escapeXml(SITE_URL + e.path)}</loc><lastmod>${w3cDate(e.lastmod)}</lastmod></url>`,
-  )
-  return `${HEADER}<urlset xmlns="${NS}">\n${urls.join('\n')}\n</urlset>\n`
+  const urls = entries.map((e) => {
+    // @cdc seo — plan du site des images (carte réponse) : balise image:image dans l'URL de sa page.
+    const images = (e.images ?? []).map((src) => `<image:image><image:loc>${escapeXml(SITE_URL + src)}</image:loc></image:image>`).join('')
+    return `  <url><loc>${escapeXml(SITE_URL + e.path)}</loc><lastmod>${w3cDate(e.lastmod)}</lastmod>${images}</url>`
+  })
+  const withImages = entries.some((e) => e.images && e.images.length > 0)
+  return `${HEADER}<urlset xmlns="${NS}"${withImages ? ` xmlns:image="${NS_IMAGE}"` : ''}>\n${urls.join('\n')}\n</urlset>\n`
 }
 
 export function indexXml(sitemaps: { path: string; lastmod: Date | null }[]): string {

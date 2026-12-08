@@ -5,6 +5,8 @@ import { getSlotPath, resolveSlot } from '@/data/image-utils'
 import { VerdictCard, PHOTO } from '@/lib/og/VerdictCard'
 import { loadOgFonts, loadOgPhoto, pngResponseToJpeg } from '@/lib/og/assets'
 import { OG_SIZE, getCategoryPill } from '@/lib/og/tokens'
+import { answerCardFor } from '@/lib/answer-card'
+import { renderAnswerCard } from '@/lib/og/answer-card-render'
 
 // @cdc 06-seo — miniature de partage par article, générée au build (1200×630, JPEG)
 export const size = OG_SIZE
@@ -28,6 +30,9 @@ export default async function Image({ params }: { params: Promise<{ category: st
   const { slug } = await params
   const article = getArticleBySlug(slug)
   const fm = article?.frontmatter
+  // @cdc 06-seo — pages « peut-il manger » : la carte réponse sert aussi au partage (même image, en JPEG).
+  const card = article ? answerCardFor(article) : null
+  if (card) return renderAnswerCard(card, 'jpeg')
   const [fonts, photo] = await Promise.all([
     loadOgFonts(),
     fm ? loadOgPhoto(photoPath(slug, fm.category), PHOTO.width, PHOTO.height) : Promise.resolve(null),

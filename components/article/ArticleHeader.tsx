@@ -35,6 +35,8 @@ interface ArticleHeaderProps {
   coverImage?: { src: string; alt: string }
   /** Actualités : lien de rubrique vers /actualites au lieu de /chien/<rubrique> */
   categoryLink?: { href: string; label: string }
+  /** Pages « peut-il manger » : carte réponse indexable sous le H1, à la place de la couverture (lib/answer-card.ts) */
+  answerCard?: { src: string; alt: string; width: number; height: number }
 }
 
 type ArticleMetaProps = Pick<ArticleHeaderProps, 'categorySlug' | 'author' | 'updatedIso' | 'updatedDisplay' | 'readTime' | 'categoryLink'>
@@ -60,7 +62,11 @@ export function ArticleMeta({ categorySlug, author, updatedIso, updatedDisplay, 
 }
 
 export function ArticleHeader(props: ArticleHeaderProps) {
-  const { breadcrumb, coverSlot, title, description, extra, lead, urgent = false, coverImage } = props
+  const { breadcrumb, coverSlot, title, description, extra, lead, urgent = false, coverImage, answerCard } = props
+  // @cdc 06-seo — carte réponse : adresse stable gardée telle quelle dans le HTML (unoptimized) pour Google Images.
+  const card = answerCard ? (
+    <Image src={answerCard.src} alt={answerCard.alt} width={answerCard.width} height={answerCard.height} unoptimized priority className="h-auto w-full rounded-hero border border-line" />
+  ) : null
   return (
     <header className={`v2 mx-auto flex max-w-page flex-col px-4 md:px-8 md:pt-10 ${urgent ? 'gap-2 pt-2' : 'gap-6 pt-6'}`}>
       <BreadcrumbNav items={breadcrumb} compact={urgent} />
@@ -73,9 +79,10 @@ export function ArticleHeader(props: ArticleHeaderProps) {
           {urgent ? null : lead}
           {urgent ? null : <ArticleMeta {...props} />}
           {urgent ? lead : null}
+          {urgent ? card : null}
           {extra}
         </div>
-        {urgent ? null : (
+        {urgent ? null : card ?? (
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-hero">
             {coverImage ? (
               <Image src={coverImage.src} alt={coverImage.alt} fill priority sizes="(max-width: 1024px) 100vw, 520px" className="object-cover" />
