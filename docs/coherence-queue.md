@@ -1884,5 +1884,15 @@
 - [x] `chien-peut-manger-boudin` · nouvel article 2026-12-06 · relu 2026-12-07 : 1 correction
   - Tableau, moins de 5 kg, boudin blanc : « plus d'une journée de calories » (300 à 350 kcal contre 351 kcal par jour pour 5 kg, lib/calculators.ts) → autant de calories que toute sa journée, ou plus
   - Vérifié : seuil 5 g d'oignon par kilo, signes 1 à 5 jours, Akita et Shiba comme chien-mange-ail-oignon-urgence ; 125 g × 30 à 37 % ≈ 40 à 45 g d'oignon, dose d'un chien de 8 à 9 kg, demi-boudin pour 4 kg, rondelle de 30 g = deux tiers de la dose d'un Chihuahua de 3 kg ; boudin blanc 20 à 25 g de gras, sel 0,6 à 1,4 g, 237 à 282 kcal (Open Food Facts), Labrador 30 kg ≈ 1 350 kcal donc un quart ; Schnauzer nain, Cocker, Yorkshire comme pancreatite-chien-alimentation-guide
-- [ ] `avis-natures-variety-healthy-grains-chiot-mini` · nouvel article 2026-12-07
-- [ ] `combien-coute-chien-par-an` · nouvel article 2026-12-07
+- [x] `avis-natures-variety-healthy-grains-chiot-mini` · nouvel article 2026-12-07 · relu 2026-12-08 : 5 corrections
+  - Prix « 12,95 € en promotion au lieu de 16,19 €, 8,63 €/kg » (prix de la Healthy Grain Mini poulet adulte, réf. 1356560) → 16,19 €, 10,79 €/kg (base, 7 décembre, sans promotion) dans le TL;DR, le tableau et la section prix
+  - Coût mensuel « 13 à 30 € » (TL;DR) et « 13 € / 28 € en promotion, 36 € au prix normal » → 8 à 55 € selon le chiot (25 à 170 g par jour, comme le tableau de ration), 16 € pour le yorkshire, 36 € pour le bichon frisé
+  - Select Gold « un sixième de moins au kilo » → un tiers (7,12 contre 10,79 €)
+  - No Grain « pour le même prix » (9,06 €/kg en promotion, vérifié sur maxizoo.fr) → pour un prix proche
+  - Vérifié : 80/100, adulte Mini 78/100 et 29/17 %, 33/19 %, 404 kcal/100 g, poulet 20 % et protéine de poulet 19 %, pois 15 %, huile de poisson 1 %, calcium absent ; No Grain 82/100 ; Select Gold 86/100, 30/20 %, 7,12 €/kg, calcium 1,3 % ; Royal Canin Chihuahua Puppy 64/100, 14,99 €/kg ; Franklin −30 % (data/partner-discounts.ts), composition Dinde, truite, patate douce sans céréales ni légumineuses (data/partner-fiches.json)
+  - À vérifier (non changé) : tableau de ration zooplus (fiche Puppy Mini introuvable le 8 décembre), « rupture de stock en livraison », page Franklin (95 %, chiot, chondroprotecteurs : erreur 429)
+- [x] `combien-coute-chien-par-an` · nouvel article 2026-12-07 · relu 2026-12-08 : 2 corrections
+  - Primo-vaccination « environ 150 à 200 € » → environ 200 € (LeComparateurAssurance, 3 visites à 8, 12 et 16 semaines)
+  - FAQ « 70 à 170 € par mois : environ 50 à 80 € pour un petit chien » (sous le bas de la fourchette de 800 € par an) → le bas de la fourchette pour un petit chien
+  - Vérifié : tableau nourriture identique à l'outil coût (lib/calculators.ts : 168/408/612, 276/684/1 020, 636/1 548/2 340 €) et rapport Labrador/Beagle 2,28 ; Test Achats 797 € de nourriture, 415 contre 276 € de santé (+50 %), un peu plus de 16 % assurés ; SantéVet 208 € pour 1,9 visite ; assurance 11 et 38 € ; stérilisation 250 à 700 €, castration 80 à 500 €, puce 40 à 80 €, détartrage jusqu'à 400 € ; aucune contradiction ailleurs dans content/blog
+  - À vérifier (non changé) : « une vingtaine de consultations sur toute une vie » (Ymanci injoignable), adoption en refuge 270 €, ligaments croisés « plus de 1 000 € » (absents des sources lues) ; l'article des Clés de la Banque cité en source est introuvable, les 11 et 38 € viennent de LeComparateurAssurance
