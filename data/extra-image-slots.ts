@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-repas-frais-chien-senior',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy senior yellow Labrador Retriever (about 12 years old, light grey hairs on the muzzle and around the eyes, soft kind expression) lying relaxed on a light wooden kitchen floor in soft daylight, next to a plain white ceramic bowl filled with a fresh home-style dog meal: small pieces of cooked chicken, diced carrots, green courgette and a little rice, the dog looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no box, no label, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-08 pour l'article repas-frais-chien-senior.",
+  },
+  {
     id: 'art-combien-coute-chien-par-an',
     group: 'articles',
     ratio: '3:2',
