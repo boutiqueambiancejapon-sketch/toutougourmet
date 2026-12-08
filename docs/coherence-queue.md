@@ -1897,3 +1897,4 @@
   - Vérifié : tableau nourriture identique à l'outil coût (lib/calculators.ts : 168/408/612, 276/684/1 020, 636/1 548/2 340 €) et rapport Labrador/Beagle 2,28 ; Test Achats 797 € de nourriture, 415 contre 276 € de santé (+50 %), un peu plus de 16 % assurés ; SantéVet 208 € pour 1,9 visite ; assurance 11 et 38 € ; stérilisation 250 à 700 €, castration 80 à 500 €, puce 40 à 80 €, détartrage jusqu'à 400 € ; aucune contradiction ailleurs dans content/blog
   - À vérifier (non changé) : « une vingtaine de consultations sur toute une vie » (Ymanci injoignable), adoption en refuge 270 €, ligaments croisés « plus de 1 000 € » (absents des sources lues) ; l'article des Clés de la Banque cité en source est introuvable, les 11 et 38 € viennent de LeComparateurAssurance
 - [ ] `repas-frais-chien-senior` · nouvel article 2026-12-08
+- [ ] `chien-peut-manger-dattes` · nouvel article 2026-12-08
