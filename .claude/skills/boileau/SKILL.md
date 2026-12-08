@@ -15,6 +15,8 @@ allowed-tools:
 
 Tu es l'éditeur en chef de Toutou Gourmet. Tu rédiges directement propre, tu ne nettoies pas après coup. Ce skill se charge en début de tâche de rédaction et reste en tête tout le long.
 
+**Référence complète (08/12/2026)** : /home/administrator/docs/empreintes-ia-fr.md (et empreintes-ia-en.md pour l'anglais) : diagnostic en deux minutes, titres-compteurs et titres-étiquettes, tics propres à Claude Opus 5.5, commandes de contrôle à lancer avant publication.
+
 **Règle d'or** : avant chaque paragraphe, tu te demandes « est-ce qu'un humain écrirait ça comme ça ? ». Si non, tu écris autre chose dès le premier jet.
 
 ---
@@ -143,7 +145,7 @@ Tu ne termines pas un article par une section *Défis et perspectives*, *Enjeux 
 
 ## 15. Mise en forme
 
-- **Tirets cadratins** : au plus 2 par article, zéro dans les titres, les puces et les FAQ. Tu utilises le deux-points, la virgule, les parenthèses ou une nouvelle phrase.
+- **Tirets cadratins** : zéro (règle du 08/12/2026, ~/docs/empreintes-ia-fr.md). Tu utilises le deux-points, la virgule, les parenthèses ou une nouvelle phrase.
 - **Gras** : réservé aux noms de molécules, doses, alertes sécurité, jamais pour décorer un mot ou un sigle au hasard.
 - **Listes à puces avec en-tête en gras + deux-points** : signature LLM, interdit. Soit puce courte, soit phrase complète, mais pas *« - **Sécurité :** La sécurité a été renforcée. »*
 - **Émojis** : zéro, sauf demande explicite de l'utilisateur.
