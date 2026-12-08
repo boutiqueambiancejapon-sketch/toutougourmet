@@ -66,8 +66,8 @@ Pages que Google montre juste après la première page (28 jours au 5 novembre).
 - [x] `chien-peut-manger-navet` · legumes · màj 2026-03-21 · réécrit 2026-12-03
 - [x] `chien-peut-manger-olives` · legumes · màj 2026-03-21 · réécrit 2026-12-07
 - [x] `chien-peut-manger-patate-douce` · legumes · màj 2026-03-21 · réécrit 2026-12-07
-- [ ] `chien-peut-manger-pissenlits` · legumes · màj 2026-03-21
-- [ ] `chien-peut-manger-pommes-de-terre` · legumes · màj 2026-03-21
+- [x] `chien-peut-manger-pissenlits` · legumes · màj 2026-03-21 · réécrit 2026-12-08
+- [x] `chien-peut-manger-pommes-de-terre` · legumes · màj 2026-03-21 · réécrit 2026-12-08
 - [ ] `chien-peut-manger-radis` · legumes · màj 2026-03-21
 - [ ] `chien-peut-manger-salade` · legumes · màj 2026-03-21
 - [ ] `chien-peut-manger-riz` · legumes · màj 2026-04-08
