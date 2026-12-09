@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-mange-sel-urgence',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Bernese Mountain Dog (tricolour coat: black, rust and white, white blaze and chest, fluffy healthy fur) lying relaxed on a light wooden floor in soft winter daylight, next to a small plain wooden tray holding a few unpainted homemade salt-dough Christmas ornaments shaped like stars and hearts, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no box, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and tray filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the tray. Exactly 8 small confetti and one small orange star, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti', 'sparkle'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-09 pour l'article chien-mange-sel-urgence.",
+  },
+  {
     id: 'art-avis-royal-canin-dermacomfort-mini',
     group: 'articles',
     ratio: '3:2',
