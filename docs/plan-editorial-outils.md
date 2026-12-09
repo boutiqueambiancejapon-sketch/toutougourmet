@@ -85,7 +85,7 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Select Gold Complete Maxi Junior Poulet (select gold complete maxi junior poulet) → fiche indexée (select-gold-complete-maxi-junior-poulet)
 - [~] Premiere Best Meat Junior Volaille (premiere best meat junior volaille) → fiche indexée (premiere-best-meat-junior-volaille)
 - [x] Nature's Variety Healthy Grains Chiot Mini (nature's variety healthy grains chiot mini) → avis-natures-variety-healthy-grains-chiot-mini
-- [ ] Royal Canin Dermacomfort Mini (royal canin dermacomfort mini)
+- [x] Royal Canin Dermacomfort Mini (royal canin dermacomfort mini) → avis-royal-canin-dermacomfort-mini
 - [ ] Pro Plan Adult Large Athletic Everyday (pro plan adult large athletic everyday)
 - [ ] Orijen Senior (orijen senior)
 - [ ] Acana Pacifica (acana pacifica)

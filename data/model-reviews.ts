@@ -11,6 +11,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   "nature's variety|healthy grains chiot mini poulet": '/chien/avis-marques/avis-natures-variety-healthy-grains-chiot-mini',
   'pro plan|puppy medium sensitive digestion agneau': '/chien/avis-marques/avis-pro-plan-puppy-medium-sensitive-digestion',
   'real nature|croquettes country selection pour chien adulte scandinavia saumon et renne': '/chien/avis-marques/avis-real-nature-country-selection-scandinavia',
+  'royal canin|dermacomfort mini': '/chien/avis-marques/avis-royal-canin-dermacomfort-mini',
   'royal canin|chihuahua puppy': '/chien/avis-marques/avis-royal-canin-chihuahua-puppy',
   'select gold|complete croquettes chien adulte medium poulet': '/chien/avis-marques/avis-select-gold-complete-adulte-medium-poulet',
   'franklin pet food|croquettes dinde patate douce epinards': '/chien/avis-marques/avis-franklin-light-dinde-patate-douce-epinards',
