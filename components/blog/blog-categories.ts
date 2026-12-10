@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'croquettes-chiot-petite-race': 'art-croquettes-chiot-petite-race',
   'royal-canin-vs-hills': 'art-royal-canin-vs-hills',
   'chien-mange-sel-urgence': 'art-chien-mange-sel-urgence',
   'avis-royal-canin-dermacomfort-mini': 'art-avis-royal-canin-dermacomfort-mini',

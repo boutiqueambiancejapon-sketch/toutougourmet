@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-croquettes-chiot-petite-race',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy Toy Poodle puppy about three months old (apricot curly coat, small round head, dark eyes, floppy ears) sitting on a light wooden floor in soft daylight next to a small plain white ceramic bowl filled with very small round brown dry kibbles, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no bag, no box, no logo, no brand name, no writing, no numbers.',
+    composition:
+      "Full frame, subject edge to edge, puppy and bowl filling the whole width, no empty band. Photographic puppy with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-10 pour l'article croquettes-chiot-petite-race.",
+  },
+  {
     id: 'art-royal-canin-vs-hills',
     group: 'articles',
     ratio: '3:2',

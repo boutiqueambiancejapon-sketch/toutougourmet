@@ -410,6 +410,6 @@ Validé par le propriétaire (2026-11-07) : un client Dog Chef rapporte 50 €, 
 
 ## Test « Quelle marque lui correspond ? » (`quiz`)
 
-- [ ] Changer de croquettes : la transition alimentaire jour par jour
-- [ ] Croquettes pour chien sensible de l'estomac : comment choisir
-- [ ] Quelles croquettes pour un chiot de petite race
+- [~] Changer de croquettes : la transition alimentaire jour par jour → transition-alimentaire-chien
+- [~] Croquettes pour chien sensible de l'estomac : comment choisir → croquettes-chien-digestion-sensible
+- [x] Quelles croquettes pour un chiot de petite race → croquettes-chiot-petite-race
