@@ -18,6 +18,23 @@ git -C "$SRC" fetch -q origin "$BRANCH"
 SHA=$(git -C "$SRC" rev-parse --short=12 "origin/$BRANCH")
 CUR=$(basename "$(readlink -f "$ROOT/current" 2>/dev/null || echo none)")
 if [[ "$SHA" == "$CUR" && "$FORCE" != "--force" ]]; then echo "$NAME déjà à jour ($SHA)."; exit 0; fi
+# Moteur à plusieurs sites (dossier niches/) : si le changement ne touche que les dossiers d'AUTRES sites
+# (niches/<autre>/, public/images/<autre>/), ce site n'est pas reconstruit. Le 10/12/2026, une phrase corrigée sur la
+# literie reconstruisait aussi QRT, le robot aspirateur et le vidéoprojecteur (processeur saturé). Le prochain vrai
+# changement reprend l'écart depuis la version en ligne, rien n'est perdu.
+if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "$SRC" cat-file -e "$CUR^{commit}" 2>/dev/null; then
+  CHANGES=$(git -C "$SRC" diff --name-only "$CUR" "origin/$BRANCH")
+  AUTRES=$(git -C "$SRC" ls-tree -d --name-only "origin/$BRANCH" niches/ | sed 's#^niches/##' | grep -vxF -e "$NAME" -e _modele || true)
+  SEUL_AUTRES=1
+  while IFS= read -r f; do
+    [[ -z "$f" ]] && continue
+    n=$(sed -nE 's#^(niches|public/images)/([^/]+)/.*#\2#p' <<<"$f")
+    if [[ -z "$n" ]] || ! grep -qxF "$n" <<<"$AUTRES"; then SEUL_AUTRES=0; break; fi
+  done <<<"$CHANGES"
+  if [[ -n "$CHANGES" && $SEUL_AUTRES == 1 ]]; then
+    echo "$NAME : seuls d'autres sites ont changé depuis $CUR, pas de reconstruction."; exit 0
+  fi
+fi
 DEST=$ROOT/releases/$SHA
 rm -rf "$DEST"; mkdir -p "$DEST"
 git -C "$SRC" archive "origin/$BRANCH" | tar -x -C "$DEST"
