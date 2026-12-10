@@ -1,0 +1,11 @@
+# 1 h 48 à Paris : entre logrotate (1 h 35) et qrt-seo-collect (2 h 05) / Maxi Zoo (2 h 13), hors :05 (prix Amazon) et :20 (déploiement).
+# Le relevé dure quelques secondes.
+[Unit]
+Description=Toutou Gourmet - flux produits partenaires, chaque nuit
+
+[Timer]
+OnCalendar=*-*-* 01:48:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target

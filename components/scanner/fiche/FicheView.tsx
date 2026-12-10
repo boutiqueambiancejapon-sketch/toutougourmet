@@ -11,6 +11,7 @@ import { FicheBuy } from './FicheBuy'
 import { avecAmazon, buyLink } from '@/lib/scanner/buy-link'
 import { amazonDe } from '@/lib/server/amazon'
 import { prixDe } from '@/lib/server/prix'
+import { lienPartenaire } from '@/lib/server/partner-offer'
 import { FicheJsonLd } from './FicheJsonLd'
 import { FicheNutrition } from './FicheNutrition'
 import { FicheVerdict } from './FicheVerdict'
@@ -52,7 +53,7 @@ export async function FicheView({ row, indexee, path }: { row: FoodAnalysis; ind
   const better = a.score !== null && a.score < ALTERNATIVE_BELOW ? await betterAtMaxiZoo(noun, a.brand, a.score) : null
   const name = [a.brand, a.product].filter(Boolean).join(' ') || 'Produit sans nom lisible'
   const nom = indexee?.nom ?? nomRecette(a.brand, a.product) ?? name
-  const buy0 = buyLink({ ...a, buyUrl: row.buyUrl, prix: await prixDe(row.id) })
+  const buy0 = buyLink({ ...a, buyUrl: row.buyUrl, prix: await prixDe(row.id), partnerUrl: await lienPartenaire(row.id) })
   // @cdc lot 6 — même produit chez Amazon (relevé de nuit) : page exacte, et deuxième bouton à côté de Maxi Zoo (28/11/2026).
   const amz = buy0 ? await amazonDe(row.id) : null
   const buy = avecAmazon(buy0, amz?.href ?? null)

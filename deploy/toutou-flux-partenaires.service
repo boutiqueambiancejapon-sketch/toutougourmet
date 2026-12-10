@@ -1,0 +1,14 @@
+# Flux produits Affilae de Franklin et d'Ultra Premium Direct : prix, promo, disponibilité, photo, adresse (10/12/2026).
+[Unit]
+Description=Toutou Gourmet - flux produits Franklin et Ultra Premium Direct
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=toutou
+WorkingDirectory=/srv/toutou/current
+EnvironmentFile=/srv/toutou/shared/.env
+Nice=15
+TimeoutStartSec=10min
+ExecStart=/srv/toutou/current/node_modules/.bin/tsx scripts/flux-partenaires.ts

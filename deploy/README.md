@@ -436,3 +436,12 @@ Onglet **Usine** du centre de contrôle (`/usine`). Moteur : `deploy/sites/usine
 - Reprise : relancer `apply` repart de l'étape en échec. `undo <id> [--dry]` : supprime seulement ce que l'assistant a créé (noté dans `/var/lib/usine/<id>/state.json`), puis archive état et journal dans `/var/lib/usine/_archive/`. `open <id> [--dry]` : STAGING=0, MAIL_MODE=live, bloc Caddy public, nouveau build, contrôles (refusé pour sslip.io). `check <id>` : dest:check + parité + DNS/Brevo en lecture. `status` : état de tous les sites.
 - Protégés : ambiance-japon, miami, toutou et les sites de `sites.conf` non créés par l'assistant. Sauvegardes : `/var/lib/usine/backups/` (Caddyfile, sites.conf) et `/etc/caddy/Caddyfile.avant-usine-*`.
 - Actions humaines : Cloudflare Email Routing (contact@ → Gmail, la clé n'a pas ce droit), Search Console et Bing à l'ouverture.
+
+## Flux produits Franklin et Ultra Premium Direct (10/12/2026)
+
+`toutou-flux-partenaires.timer`, chaque nuit à 1 h 48 (Paris) : `scripts/flux-partenaires.ts` lit `UPD_FLUX` et `FRANKLIN_FLUX_CSV` (`.env`), range les articles dans `app.partner_offer` et les fiches reconnues dans `app.partner_fiche`. Essai sans écriture : `--essai`.
+
+```
+sudo cp deploy/toutou-flux-partenaires.service deploy/toutou-flux-partenaires.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now toutou-flux-partenaires.timer
+```

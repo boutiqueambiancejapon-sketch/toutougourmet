@@ -182,6 +182,44 @@ export const foodAmazon = app.table('food_amazon', {
   majLe: ts('maj_le').notNull().defaultNow(),
 })
 
+/**
+ * Flux produits des partenaires Affilae (Franklin, Ultra Premium Direct ; relevé chaque nuit par scripts/flux-partenaires.ts) :
+ * une ligne par article du flux (une taille). Rattachement aux fiches dans partner_fiche. Sert au lien d'achat du produit
+ * exact ; jamais à la note, jamais à la composition de la fiche.
+ */
+export const partnerOffer = app.table(
+  'partner_offer',
+  {
+    partner: text('partner').notNull(),
+    offerId: text('offer_id').notNull(),
+    titre: text('titre').notNull(),
+    typeProduit: text('type_produit'),
+    taille: text('taille'),
+    gtin: text('gtin'),
+    /** Chemin du produit chez le marchand (/produits/… ou /products/…), sans paramètres */
+    chemin: text('chemin').notNull(),
+    lien: text('lien').notNull(),
+    image: text('image'),
+    prix: numeric('prix', { precision: 8, scale: 2, mode: 'number' }),
+    prixPromo: numeric('prix_promo', { precision: 8, scale: 2, mode: 'number' }),
+    dispo: boolean('dispo').notNull().default(true),
+    vuLe: ts('vu_le').notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.partner, t.offerId] }), index('partner_offer_chemin_idx').on(t.partner, t.chemin)],
+)
+
+/** Fiche reconnue dans un flux partenaire : un produit (chemin) peut servir plusieurs fiches (photo et page de la marque). */
+export const partnerFiche = app.table('partner_fiche', {
+  foodAnalysisId: uuid('food_analysis_id')
+    .primaryKey()
+    .references(() => foodAnalysis.id, { onDelete: 'cascade' }),
+  partner: text('partner').notNull(),
+  chemin: text('chemin').notNull(),
+  /** gtin · adresse · nom : comment la fiche a été reconnue */
+  rattachement: text('rattachement').notNull(),
+  majLe: ts('maj_le').notNull().defaultNow(),
+})
+
 /** Un relevé par fiche et par jour : plus bas prix récent, promotions passées. */
 export const foodPriceHistory = app.table(
   'food_price_history',

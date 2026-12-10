@@ -7,7 +7,10 @@ const PARTNERS = /^(www\.)?(awin1\.com|amazon\.fr|amzn\.to|dogchef\.com|c3po\.li
 export function isPartner(url: string): boolean {
   try {
     const u = new URL(url)
-    return (u.protocol === 'https:' || u.protocol === 'http:') && PARTNERS.test(u.hostname)
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return false
+    // Lien de suivi Affilae (flux Franklin, 10/12/2026) : accepté seulement s'il renvoie chez un partenaire.
+    if (u.hostname === 'lb.affilae.com') return u.protocol === 'https:' && isPartner(u.searchParams.get('lp') ?? '')
+    return PARTNERS.test(u.hostname)
   } catch {
     return false
   }
