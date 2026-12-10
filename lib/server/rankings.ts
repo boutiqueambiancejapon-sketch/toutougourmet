@@ -13,6 +13,7 @@ import type { ExtractedLabel } from '@/lib/scanner/types'
 import { getDb } from './drizzle'
 import { recipeHref } from '@/data/model-reviews'
 import { fichesIndexees } from '@/lib/server/fiches-indexees'
+import { liensPartenaires } from '@/lib/server/partner-offer'
 
 // @cdc cluster scanner — recettes des classements : fiches Maxi Zoo et fiches relues, hors aliments
 // thérapeutiques et compléments. Plusieurs tailles d'une recette : une ligne, la note la plus basse, par prudence.
@@ -36,12 +37,13 @@ export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
   const d = getDb()
   if (!d) return []
   const rows = await d
-    .select({ slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, image: foodAnalysis.imageUrl, buyUrl: foodAnalysis.buyUrl, prix: foodPrice.prix, prixKg: foodPrice.prixKg, prixAncien: foodPrice.prixAncien, majLe: foodPrice.majLe, extracted: foodAnalysis.extracted, details: foodAnalysis.details, updatedAt: foodAnalysis.updatedAt, amzAsin: foodAmazon.asin, amzPrix: foodAmazon.prix, amzPrixKg: foodAmazon.prixKg, amzPoids: foodAmazon.poidsKg, amzFrais: sql<boolean>`${foodAmazon.majLe} > now() - interval '70 minutes'` })
+    .select({ id: foodAnalysis.id, slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, image: foodAnalysis.imageUrl, buyUrl: foodAnalysis.buyUrl, prix: foodPrice.prix, prixKg: foodPrice.prixKg, prixAncien: foodPrice.prixAncien, majLe: foodPrice.majLe, extracted: foodAnalysis.extracted, details: foodAnalysis.details, updatedAt: foodAnalysis.updatedAt, amzAsin: foodAmazon.asin, amzPrix: foodAmazon.prix, amzPrixKg: foodAmazon.prixKg, amzPoids: foodAmazon.poidsKg, amzFrais: sql<boolean>`${foodAmazon.majLe} > now() - interval '70 minutes'` })
     .from(foodAnalysis)
     .leftJoin(foodPrice, eq(foodPrice.foodAnalysisId, foodAnalysis.id))
     .leftJoin(foodAmazon, and(eq(foodAmazon.foodAnalysisId, foodAnalysis.id), eq(foodAmazon.dispo, true), sql`${foodAmazon.majLe} > now() - interval '26 hours'`))
     .where(and(isNotNull(foodAnalysis.score), sql`NOT ${foodAnalysis.discarded}`, or(eq(foodAnalysis.source, 'maxizoo'), eq(foodAnalysis.reviewed, true))))
   const fiches = await fichesIndexees()
+  const partenaires = await liensPartenaires()
   const best = new Map<string, RankedRecipe>()
   for (const r of rows) {
     const label = r.extracted as ExtractedLabel
@@ -63,7 +65,7 @@ export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
       protein: label.constituants.proteines,
       score,
       image: r.image,
-      buy: avecAmazon(buyLink({ ...r, prix: r.prix === null ? null : { prix: r.prix, prixKg: r.prixKg, prixAncien: r.prixAncien, releve: r.majLe ? r.majLe.toISOString().slice(0, 10) : '' } }), r.amzAsin ? amazonUrl(r.amzAsin, AMAZON_TAG) : null),
+      buy: avecAmazon(buyLink({ ...r, partnerUrl: partenaires.get(r.id) ?? null, prix: r.prix === null ? null : { prix: r.prix, prixKg: r.prixKg, prixAncien: r.prixAncien, releve: r.majLe ? r.majLe.toISOString().slice(0, 10) : '' } }), r.amzAsin ? amazonUrl(r.amzAsin, AMAZON_TAG) : null),
       amazon: r.amzAsin ? { href: amazonUrl(r.amzAsin, AMAZON_TAG), prix: r.amzFrais ? r.amzPrix : null, prixKg: r.amzFrais ? r.amzPrixKg : null, poidsKg: r.amzPoids } : null,
       updatedAt: r.updatedAt,
     })
