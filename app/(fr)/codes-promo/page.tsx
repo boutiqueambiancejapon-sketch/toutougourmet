@@ -5,7 +5,7 @@ import { frTypo } from '@/lib/utils'
 
 // @cdc affiliation — hub /codes-promo : les offres confirmées des partenaires (data/promo-codes.ts).
 
-const TITLE = 'Codes promo croquettes et repas frais pour chien'
+const TITLE = "Codes promo croquettes et repas frais : jusqu'à −50 %"
 const DESCRIPTION =
   "Codes promo pour chien vérifiés : Dog Chef WZU7090 −35 %, Dogfy Diet −50 %, Elmut −40 %, Franklin −30 %, Ultra Premium Direct −20 %. Mode d'emploi."
 

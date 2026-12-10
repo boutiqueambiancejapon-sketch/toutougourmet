@@ -1905,3 +1905,4 @@
   - Vérifié (USDA Deglet Noor) : 282 kcal, 63 g de sucres, 8 g de fibres, 7 g et 20 kcal la datte, Medjool 24 g ; poire 10 g de sucres ; Yorkshire 3 kg stérilisé ≈ 191 kcal (lib/calculators.ts), deux dattes ≈ un cinquième ; portions du tableau toutes sous 10 % (2 kg ≈ 6 %, 10 kg ≈ 4 %) ; noyau dangereux sous 10 kg comme pêches et abricots ; fruits secs « prudence sans être interdits » comme fruits-chien-peut-manger-liste
 - [ ] `avis-royal-canin-dermacomfort-mini` · nouvel article 2026-12-09
 - [ ] `chien-mange-sel-urgence` · nouvel article 2026-12-09
+- [ ] `royal-canin-vs-hills` · nouvel article 2026-12-10
