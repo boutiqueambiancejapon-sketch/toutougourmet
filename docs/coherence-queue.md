@@ -1907,3 +1907,4 @@
 - [ ] `chien-mange-sel-urgence` · nouvel article 2026-12-09
 - [ ] `royal-canin-vs-hills` · nouvel article 2026-12-10
 - [ ] `croquettes-chiot-petite-race` · nouvel article 2026-12-10
+- [ ] `avis-select-gold-complete-senior-maxi-poulet` · nouvel article 2026-12-11

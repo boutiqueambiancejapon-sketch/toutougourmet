@@ -179,6 +179,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'avis-natures-variety-healthy-grains-mini': 'art-avis-natures-variety-healthy-grains-mini',
   'fruits-chien-peut-manger-liste': 'art-fruits-chien-peut-manger-liste',
   'avis-select-gold-complete-adulte-medium-poulet': 'art-avis-select-gold-complete-adulte-medium-poulet',
+  'avis-select-gold-complete-senior-maxi-poulet': 'art-avis-select-gold-complete-senior-maxi-poulet',
   'avis-real-nature-country-selection-scandinavia': 'art-avis-real-nature-country-selection-scandinavia',
   'chien-peut-manger-panais': 'art-chien-peut-manger-panais',
   'quelles-croquettes-choisir-maxi-zoo': 'art-quelles-croquettes-choisir-maxi-zoo',

@@ -86,14 +86,14 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Premiere Best Meat Junior Volaille (premiere best meat junior volaille) → fiche indexée (premiere-best-meat-junior-volaille)
 - [x] Nature's Variety Healthy Grains Chiot Mini (nature's variety healthy grains chiot mini) → avis-natures-variety-healthy-grains-chiot-mini
 - [x] Royal Canin Dermacomfort Mini (royal canin dermacomfort mini) → avis-royal-canin-dermacomfort-mini
-- [ ] Pro Plan Adult Large Athletic Everyday (pro plan adult large athletic everyday)
-- [ ] Orijen Senior (orijen senior)
-- [ ] Acana Pacifica (acana pacifica)
-- [ ] Hill's Mature Adult 7+ (hill's mature adult 7+)
-- [ ] Real Nature Country Selection Mini Adult (real nature country selection mini adult)
-- [ ] Eukanuba Breed Specific Boxer (eukanuba breed specific boxer)
-- [ ] Ultima Medium Maxi Senior Poulet (ultima medium maxi senior poulet)
-- [ ] Select Gold Complete Senior Maxi Poulet (select gold complete senior maxi poulet)
+- [~] Pro Plan Adult Large Athletic Everyday (pro plan adult large athletic everyday) → fiche indexée (purina-pro-plan-large-athletic-adult-everyday)
+- [~] Orijen Senior (orijen senior) → fiche indexée (orijen-senior)
+- [~] Acana Pacifica (acana pacifica) → composition illisible sur les fiches Maxi Zoo 2 kg et 11,4 kg, 2026-12-11
+- [~] Hill's Mature Adult 7+ (hill's mature adult 7+) → fiche indexée (hills-science-plan-medium-mature-adult-poulet)
+- [~] Real Nature Country Selection Mini Adult (real nature country selection mini adult) → fiche indexée (real-nature-country-selection-mini-adult-scandinavie)
+- [~] Eukanuba Breed Specific Boxer (eukanuba breed specific boxer) → fiche indexée (eukanuba-breed-specific-boxer)
+- [~] Ultima Medium Maxi Senior Poulet (ultima medium maxi senior poulet) → composition illisible sur la seule fiche Maxi Zoo (7,5 kg), 2026-12-11
+- [x] Select Gold Complete Senior Maxi Poulet (select gold complete senior maxi poulet) → avis-select-gold-complete-senior-maxi-poulet
 - [ ] Nature's Variety Healthy Grains Mini Adulte (nature's variety healthy grains mini adulte)
 - [ ] Royal Canin Giant Chiot (royal canin giant chiot)
 - [ ] Pro Plan Adult Large Robust Everyday (pro plan adult large robust everyday)
