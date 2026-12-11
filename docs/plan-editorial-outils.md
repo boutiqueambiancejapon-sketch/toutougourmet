@@ -307,6 +307,7 @@ Demande du propriétaire (2026-11-03). Marque partenaire : Franklin Pet Food (li
 
 - [x] Calendrier de l'Avent pour chien : que contient-il et est-ce raisonnable (Franklin, 24 surprises) → calendrier-avent-chien
 - [x] Friandises Franklin : avis et composition (sticks, viande séchée, snacks, dressage) → friandises-franklin-avis-composition
+- [ ] Fromage à mâcher pour chien : bon ou pas ? (nouveauté Franklin du 11/12/2026, lait de vache, peu de lactose, 7 à 15 jours de mastication, tailles S, L, XL ; requête « fromage à mâcher chien » ; lien vers la fiche Franklin du scanner, allégation tartre attribuée à la marque) — prioritaire, validé par le propriétaire le 11/12/2026
 - [ ] Sticks dentaires pour chien : servent-ils vraiment (sticks menthe et sauge, fromage, beurre de cacahuète)
 - [ ] Friandises de dressage pour chien : lesquelles choisir et combien par séance
 - [ ] Viande séchée pour chien (foie de bœuf, canard, faisan) : bonne friandise ou trop riche
