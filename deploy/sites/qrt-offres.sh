@@ -21,13 +21,18 @@ git fetch -q origin "$BRANCH"
 git checkout -q -B offres "origin/$BRANCH"
 node scripts/offres-awin.mjs "$FEEDS/cdiscount.csv.gz" "$FEEDS/fnac.csv.gz"
 [[ -s "$FEEDS/multi.csv.gz" ]] && node scripts/offres-niche.mjs videoprojecteur "$FEEDS/multi.csv.gz" || echo "Relevé vidéoprojecteur en échec" >&2
+# Historique jour par jour des prix Fnac/Cdiscount du vidéoprojecteur : pages Promo et Black Friday (propriétaire, 11/12/2026).
+VP_HISTO=()
+if [[ -f scripts/gc/historique-niche.mjs ]]; then
+  node scripts/gc/historique-niche.mjs videoprojecteur && VP_HISTO=(niches/videoprojecteur/historique-prix.json) || echo "Historique vidéoprojecteur en échec" >&2
+fi
 rm -f "$FEEDS/cdiscount.csv.gz"  # 700 Mo, retéléchargé chaque semaine
 # Literie : flux Mon Lit Cabane, une fois par nuit (passage de minuit, heure de Paris ; propriétaire, 10/12/2026).
 LITERIE=(niches/literie/catalogue.json niches/literie/photos-produits.json public/images/literie/produits)
 if [[ "$(TZ=Europe/Paris date +%H)" == 00 || "${RELEVE_MLC:-}" == 1 ]] && [[ -x scripts/literie/releve-monlitcabane.sh ]]; then
   bash scripts/literie/releve-monlitcabane.sh || { echo "Relevé Mon Lit Cabane en échec, fichiers literie remis en l'état" >&2; git checkout -q -- "${LITERIE[@]}"; git clean -qfd -- public/images/literie/produits; }
 fi
-git add content/offres/offres.json niches/videoprojecteur/offres.json "${LITERIE[@]}"
+git add content/offres/offres.json niches/videoprojecteur/offres.json "${VP_HISTO[@]}" "${LITERIE[@]}"
 if git diff --cached --quiet; then echo "Prix inchangés."; exit 0; fi
 git commit -qm "chore(offres): Cdiscount and Fnac prices (twice a day), Mon Lit Cabane feed (nightly)
 
