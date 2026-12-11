@@ -19,7 +19,7 @@ SHA=$(git -C "$SRC" rev-parse --short=12 "origin/$BRANCH")
 CUR=$(basename "$(readlink -f "$ROOT/current" 2>/dev/null || echo none)")
 if [[ "$SHA" == "$CUR" && "$FORCE" != "--force" ]]; then echo "$NAME déjà à jour ($SHA)."; exit 0; fi
 # Moteur à plusieurs sites (dossier niches/) : si le changement ne touche que les dossiers d'AUTRES sites
-# (niches/<autre>/, public/images/<autre>/), ce site n'est pas reconstruit. Le 10/12/2026, une phrase corrigée sur la
+# (niches/<autre>/, public/images/<autre>/, components/<autre>/), ce site n'est pas reconstruit. Le 10/12/2026, une phrase corrigée sur la
 # literie reconstruisait aussi QRT, le robot aspirateur et le vidéoprojecteur (processeur saturé). Le prochain vrai
 # changement reprend l'écart depuis la version en ligne, rien n'est perdu.
 if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "$SRC" cat-file -e "$CUR^{commit}" 2>/dev/null; then
@@ -28,7 +28,7 @@ if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "
   SEUL_AUTRES=1
   while IFS= read -r f; do
     [[ -z "$f" ]] && continue
-    n=$(sed -nE 's#^(niches|public/images)/([^/]+)/.*#\2#p' <<<"$f")
+    n=$(sed -nE 's#^(niches|public/images|components)/([^/]+)/.*#\2#p' <<<"$f")
     if [[ -z "$n" ]] || ! grep -qxF "$n" <<<"$AUTRES"; then SEUL_AUTRES=0; break; fi
   done <<<"$CHANGES"
   if [[ -n "$CHANGES" && $SEUL_AUTRES == 1 ]]; then
