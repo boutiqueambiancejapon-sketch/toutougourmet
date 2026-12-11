@@ -87,7 +87,7 @@ export const brandRecipes: Record<string, BrandRecipe[]> = {
     { name: 'Dinde, Courge & Poire', description: '65 % de dinde, avec glucosamine et chondroïtine. Pour un chien senior.' },
     { name: 'Poulet, Saumon & Fenouil', description: '70 % de viande, 37,5 % de protéines, DHA. Pour un chiot.' },
     { name: 'Pâtée Canard & Valériane', description: 'Canard seul, sans céréales. En complément des croquettes.' },
-    { name: 'Fromage à mâcher', href: '/friandises/franklin-pet-food-fromage-a-macher', description: 'Friandise de lait de vache seul, 66,2 % de protéines, 0,7 % de lactose. À ronger plusieurs jours, en tailles S, L et XL.' },
+    { name: 'Fromage à mâcher', href: '/croquettes/franklin-pet-food-fromage-a-macher', description: 'Friandise de lait de vache seul, 66,2 % de protéines, 0,7 % de lactose. À ronger plusieurs jours, en tailles S, L et XL.' },
   ],
   elmut: [
     { name: 'Menu Poulet', description: '62 % de poulet (viande, foie, cœur), 53,7 % de protéines sur matière sèche.' },
