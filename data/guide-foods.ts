@@ -21,7 +21,7 @@ export const FOOD_FAMILY: Record<string, GuideFamily> = Object.fromEntries([
   ...fam('fruits', [
     'chien-peut-manger-abricots', 'chien-peut-manger-ananas', 'chien-peut-manger-avocat', 'chien-peut-manger-banane',
     'chien-peut-manger-cerises', 'chien-peut-manger-clementine-orange', 'chien-peut-manger-dattes', 'chien-peut-manger-figue', 'chien-peut-manger-fraises',
-    'chien-peut-manger-framboises', 'chien-peut-manger-kiwi', 'chien-peut-manger-litchi', 'chien-peut-manger-mangue', 'chien-peut-manger-melon',
+    'chien-peut-manger-framboises', 'chien-peut-manger-grenade', 'chien-peut-manger-kiwi', 'chien-peut-manger-litchi', 'chien-peut-manger-mangue', 'chien-peut-manger-melon',
     'chien-peut-manger-mures', 'chien-peut-manger-myrtilles', 'chien-peut-manger-noix-de-coco', 'chien-peut-manger-pasteque',
     'chien-peut-manger-peches', 'chien-peut-manger-poires', 'chien-peut-manger-pomme', 'chien-peut-manger-prunes',
     'chien-mange-raisin-urgence',

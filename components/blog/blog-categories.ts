@@ -163,6 +163,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'chien-mange-sel-urgence': 'art-chien-mange-sel-urgence',
   'avis-royal-canin-dermacomfort-mini': 'art-avis-royal-canin-dermacomfort-mini',
   'chien-peut-manger-dattes': 'art-chien-peut-manger-dattes',
+  'chien-peut-manger-grenade': 'art-chien-peut-manger-grenade',
   'repas-frais-chien-senior': 'art-repas-frais-chien-senior',
   'combien-coute-chien-par-an': 'art-combien-coute-chien-par-an',
   'chien-peut-manger-boudin': 'art-chien-peut-manger-boudin',

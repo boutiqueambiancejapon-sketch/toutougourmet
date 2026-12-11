@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-grenade',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Brittany spaniel (orange and white coat, freckled muzzle, short tail, soft amber eyes, floppy ears) lying relaxed on a light wooden floor in soft daylight next to a plain white ceramic plate holding a pomegranate cut in half showing bright red seeds, and a few loose red seeds on the plate. Looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, dog and plate filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the fruit or the plate. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-11 pour l'article chien-peut-manger-grenade.",
+  },
+  {
     id: 'art-avis-select-gold-complete-senior-maxi-poulet',
     group: 'articles',
     ratio: '3:2',
