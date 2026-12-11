@@ -921,5 +921,22 @@
    "phosphore": 1.0
   },
   "kcal100g": 373
+ },
+ {
+  "brand": "Franklin Pet Food",
+  "product": "Fromage à mâcher",
+  "url": "https://franklinpetfood.com/products/fromage-a-macher",
+  "type": "friandise",
+  "composition": "Lait de vache 99,9 %, acide lactique de qualité alimentaire 0,1 %",
+  "constituants": {
+   "proteines": 66.2,
+   "matieresGrasses": 17.0,
+   "cendres": 5.5,
+   "cellulose": null,
+   "humidite": 8.8,
+   "calcium": 0.17,
+   "phosphore": null
+  },
+  "kcal100g": 389
  }
 ]

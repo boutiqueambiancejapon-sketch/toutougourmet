@@ -38,6 +38,7 @@ import type { FoodAnalysis } from '@/db/schema'
 import { displayBrand } from '@/lib/scanner/rankings'
 import { nomRecette, type FicheIndexee } from '@/lib/scanner/fiches-indexees'
 import { FicheChien, FicheComparer, FichePlaceBlock, FicheQuestions } from './FicheRepere'
+import { FicheNoteMarque } from './FicheNoteMarque'
 
 // @cdc lot 6 — contenu d'une fiche produit. Friandise : barème à part, nombre par jour à la place de la matière
 // sèche. Sous 55/100 : marques partenaires en remplacement. Le texte calculé vient de FicheRepere.
@@ -105,6 +106,8 @@ export async function FicheView({ row, indexee, path }: { row: FoodAnalysis; ind
       </section>
 
       <FichePlaceBlock row={row} noun={noun} nom={nom} />
+
+      <FicheNoteMarque slug={row.slug} />
 
       {treat ? null : <FicheNutrition label={a.label} />}
 

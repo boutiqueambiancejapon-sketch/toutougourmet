@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Brand } from '@/data/brands'
 import type { BrandRecipe } from '@/data/brand-content'
 import { IconCheck, IconCross } from '@/components/icons'
@@ -60,7 +61,7 @@ export function BrandRecipes({ brand, recipes }: { brand: Brand; recipes: BrandR
       <dl className="m-0 grid border-t border-line md:grid-cols-2 md:gap-x-10">
         {recipes.map((r) => (
           <div key={r.name} className="flex flex-col gap-1 border-b border-line py-3">
-            <dt className="font-semibold text-ink">{r.name}</dt>
+            <dt className="font-semibold text-ink">{r.href ? <Link href={r.href} className="underline underline-offset-2">{r.name}</Link> : r.name}</dt>
             <dd className="m-0 text-sm leading-snug text-ink-2">{r.description}</dd>
           </div>
         ))}
