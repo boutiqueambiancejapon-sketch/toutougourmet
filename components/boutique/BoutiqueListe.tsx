@@ -10,7 +10,8 @@ import { BoutiquePanneau, type Choix, type Etat, type GroupeChoix } from './Bout
 // téléphone, nombre et tri au-dessus de la grille. Filtres sur la page seulement : aucune adresse indexable en plus.
 // Les 24 premières cartes sont rendues au serveur (HTML lisible sans JS) ; les suivantes au clic.
 
-export interface BoutiqueItem { recipe: RankedRecipe; kg: number | null; promo: boolean; tags: string[]; remise: string | null }
+export interface OffreAffichee { prix: number; ancien: number | null; kg: number | null }
+export interface BoutiqueItem { recipe: RankedRecipe; kg: number | null; promo: boolean; tags: string[]; remise: string | null; offre: OffreAffichee | null }
 type Tri = 'note' | 'kilo' | 'promo'
 const PAGE = 24
 const VIDE: Etat = { tags: [], marques: [], budget: null, promo: false }
@@ -70,7 +71,7 @@ export function BoutiqueListe({ items, groupes, nom }: { items: BoutiqueItem[]; 
           </label>
         </div>
         <ol role="list" className="m-0 grid list-none gap-3.5 p-0 sm:grid-cols-2 xl:grid-cols-3">
-          {liste.slice(0, n).map((i) => <BoutiqueCarte key={i.recipe.key} recipe={i.recipe} remisePartenaire={i.remise} />)}
+          {liste.slice(0, n).map((i) => <BoutiqueCarte key={i.recipe.key} recipe={i.recipe} remisePartenaire={i.remise} offre={i.offre} />)}
         </ol>
         {liste.length > n ? (
           <button type="button" onClick={() => setN(n + PAGE)} className="mt-2 min-h-11 self-center whitespace-nowrap rounded-control border-2 border-ink bg-paper px-5 font-semibold text-ink">

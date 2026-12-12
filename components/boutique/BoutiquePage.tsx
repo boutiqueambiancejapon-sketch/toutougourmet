@@ -3,6 +3,7 @@ import { FaqItem, FaqList } from '@/components/article/Faq'
 import Link from 'next/link'
 import { SEGMENTS, type SegmentSlug } from '@/lib/scanner/rankings'
 import { rankedRecipes, type RankedRecipe } from '@/lib/server/rankings'
+import { offresPartenaires, type OffrePartenaire } from '@/lib/server/partner-offer'
 import { compactDiscount, partnerSlugFromName } from '@/data/partner-discounts'
 import { BOUTIQUE_PATH, FACETTES, HUB, fill, type Facette } from '@/lib/boutique/facettes'
 import { frTypo } from '@/lib/utils'
@@ -27,20 +28,22 @@ export async function croquettesDe(f: Facette | null): Promise<RankedRecipe[]> {
   return list.sort((a, b) => b.score - a.score || a.brand.localeCompare(b.brand))
 }
 
-function item(r: RankedRecipe): BoutiqueItem {
+function item(r: RankedRecipe, offres: Map<string, OffrePartenaire>): BoutiqueItem {
   const p = r.buy?.prix ?? null
+  const o = offres.get(r.id) ?? null
   const partner = partnerSlugFromName(r.brand)
   return {
     recipe: { ...r, ingredients: r.ingredients.slice(0, 1) },
-    kg: kgDe(r),
-    promo: Boolean(p?.prixAncien && p.prixAncien > p.prix),
+    kg: kgDe(r) ?? o?.kg ?? null,
+    promo: Boolean((p?.prixAncien && p.prixAncien > p.prix) || o?.ancien),
+    offre: o && o.prix !== null ? { prix: o.prix, ancien: o.ancien, kg: o.kg } : null,
     tags: SEGS.filter((s) => s.match(r)).map((s) => s.slug),
     remise: partner ? compactDiscount(partner) : null,
   }
 }
 
 export async function BoutiquePage({ facette }: { facette: Facette | null }) {
-  const list = await croquettesDe(facette)
+  const [list, offres] = await Promise.all([croquettesDe(facette), offresPartenaires()])
   const n = list.length
   const conf = facette ?? HUB
   const faq = conf.faq
@@ -60,7 +63,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
           {FACETTES.filter((f) => f.slug !== facette.slug).map((f) => <Link key={f.slug} href={`${BOUTIQUE_PATH}/${f.slug}`} className="whitespace-nowrap rounded-pill border border-line bg-paper px-3.5 py-2 text-sm font-semibold !text-ink !no-underline">{f.label}</Link>)}
         </nav>
       ) : <Profils facettes={profils.filter((p) => p.n >= 8)} />}
-      <section aria-label={`Les ${n} croquettes`}><BoutiqueListe items={list.map(item)} groupes={groupes} nom="croquettes" /></section>
+      <section aria-label={`Les ${n} croquettes`}><BoutiqueListe items={list.map((r) => item(r, offres))} groupes={groupes} nom="croquettes" /></section>
       <Calculateur className="lg:hidden" />
       <Top5 list={list} titre={`Les 5 croquettes ${facette ? `pour ${facette.label.toLowerCase()} ` : ''}les mieux notées`} classement={conf.classement} />
       {facette ? null : <Criteres />}
