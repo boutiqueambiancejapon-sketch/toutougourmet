@@ -9,6 +9,7 @@ import { RankingJsonLd } from '../RankingJsonLd'
 import { RANKING_CONTENT } from '@/data/ranking-content'
 import { RankingArticle, RankingSources } from './RankingArticle'
 import { RankingBody, shownRecipes } from './RankingBody'
+import { Rayon } from './Rayon'
 
 // @cdc cluster scanner — page de classement : réponse d'abord, 20 recettes, appel au scanner, autres
 // classements, méthode. Tout en rendu serveur, pour Google et les moteurs IA.
@@ -34,6 +35,7 @@ export async function SegmentPage({ segment }: { segment: RankSegment }) {
           <span aria-hidden="true">→</span>
         </Link>
       )}
+      <Rayon segment={segment} />
       {content ? <RankingArticle content={content} /> : null}
       <section aria-labelledby="methode" className="flex flex-col gap-2">
         <h2 id="methode" className="m-0 font-display text-2xl font-black text-ink">{titleTypo('Comment ce classement est-il calculé ?')}</h2>
