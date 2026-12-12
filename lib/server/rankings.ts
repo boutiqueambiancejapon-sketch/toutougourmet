@@ -19,6 +19,8 @@ import { liensPartenaires } from '@/lib/server/partner-offer'
 // thérapeutiques et compléments. Plusieurs tailles d'une recette : une ligne, la note la plus basse, par prudence.
 
 export interface RankedRecipe extends RankRecipe {
+  /** Fiche (food_analysis) qui porte la note retenue */
+  id: string
   key: string
   slug: string
   /** Adresse de la recette : son avis, sa fiche indexée, sinon sa fiche. */
@@ -54,6 +56,7 @@ export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
     const seen = best.get(key)
     if (seen && seen.score <= score) continue
     best.set(key, {
+      id: r.id,
       key,
       slug: r.slug,
       href: recipeHref(key, r.slug, fiches),

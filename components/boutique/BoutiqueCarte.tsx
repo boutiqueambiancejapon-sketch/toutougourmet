@@ -12,9 +12,11 @@ import { IconDog } from '@/components/icons'
 // premier ingrédient, prix du jour et prix au kilo, bouton marchand, alerte prix et fiche. Aucun prix inventé.
 
 const OPTIMISE = /^https:\/\/images2\.productserve\.com\//
+/** Nom court sur le bouton, pour qu'il tienne sur une ligne dans une colonne de 260 px. */
+const court = (store: string) => store.replace(/ Pet Food$| Direct$/, '')
 const pct = (n: number) => `${String(n).replace('.', ',')} %`
 
-export function BoutiqueCarte({ recipe, remisePartenaire }: { recipe: RankedRecipe; remisePartenaire?: string | null }) {
+export function BoutiqueCarte({ recipe, remisePartenaire, offre }: { recipe: RankedRecipe; remisePartenaire?: string | null; offre?: { prix: number; ancien: number | null; kg: number | null } | null }) {
   const p = recipe.buy?.prix ?? null
   const r = p ? remise(p) : null
   const a = recipe.amazon
@@ -48,15 +50,22 @@ export function BoutiqueCarte({ recipe, remisePartenaire }: { recipe: RankedReci
               {r && p.prixAncien ? <s className="ml-1.5 text-sm text-ink-3">{euros(p.prixAncien)}</s> : null}
               <p className="m-0 text-[13px] text-ink-3">{`chez ${recipe.buy?.store ?? 'Maxi Zoo'}, relevé le ${dateReleve(p)}`}</p>
             </>
+          ) : offre ? (
+            <>
+              <span className="font-display text-2xl font-black text-ink">{euros(offre.prix)}</span>
+              {offre.kg ? <span className="ml-1.5 text-[15px] text-ink-2">{`${euros(offre.kg)}/kg`}</span> : null}
+              {offre.ancien ? <s className="ml-1.5 text-sm text-ink-3">{euros(offre.ancien)}</s> : null}
+              <p className="m-0 text-[13px] text-ink-3">{`chez ${court(recipe.buy?.store ?? '')}, prix du site relevé cette nuit`}</p>
+            </>
           ) : (
-            <p className="m-0 text-[15px] text-ink">{`Prix du jour sur le site ${recipe.buy?.store ?? 'du marchand'}`}</p>
+            <p className="m-0 text-[15px] text-ink">{`Prix du jour sur le site ${court(recipe.buy?.store ?? 'du marchand')}`}</p>
           )}
           {a?.prix != null && !recipe.buy?.amazon ? <p className="m-0 text-[13px] text-ink-3">{`Amazon : ${euros(a.prix)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}`}</p> : null}
         </div>
         <div className="mt-auto grid gap-2 pt-3">
           {recipe.buy ? (
             <a href={toGo(recipe.buy.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="boutique-produit" className="block whitespace-nowrap rounded-control bg-orange px-3 py-2.5 text-center font-bold !text-ink !no-underline shadow-[3px_3px_0_var(--ink)] hover:!underline">
-              {`Voir chez ${recipe.buy.store}`}
+              {`Voir chez ${court(recipe.buy.store)}`}
             </a>
           ) : null}
           <div className="grid grid-cols-2 gap-2">
