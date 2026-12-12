@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { fromGo } from '@/lib/go'
+import { versAmazonBelgique } from '@/lib/amazon-be'
+import { countryOf } from '@/lib/server/geo'
 
 // @cdc affiliation — /go/<jeton> : seul passage vers les marchands (lib/go.ts). Filtre avant le vrai lien :
 // robot déclaré, navigateur sans langue ou sans tête, préchargement, rafale de clics d'une même adresse (plus de 8 en
@@ -9,6 +11,9 @@ import { fromGo } from '@/lib/go'
 // passaient encore vers Amazon (ordinateurs au Brésil, aux États-Unis, en Chine), presque tous arrivés sans page d'origine.
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
+
+/** Visiteur en Belgique : Amazon France → Amazon Belgique avec le tag belge (sinon lien inchangé). */
+const cible = (to: string, ip: string): string => (countryOf(ip) === 'BE' ? versAmazonBelgique(to, process.env.AMAZON_TAG_BE) : null) ?? to
 
 const BOT = /bot|crawl|spider|slurp|curl|wget|python|httpclient|okhttp|go-http|java\/|headless|phantom|puppeteer|playwright|selenium|preview|facebookexternalhit|scrapy|axios|node-fetch|libwww|semrush|ahrefs|mj12|petal|bytespider|gptbot|claude|perplexity|ccbot/i
 const WINDOW = 10 * 60_000
@@ -45,7 +50,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ t: string }
     const mine = (hits.get(ip) ?? []).filter((x) => now - x < WINDOW)
     if (mine.length >= 8) return refuse(429)
     hits.set(ip, [...mine, now])
-    return NextResponse.redirect(to, { status: 302, headers: NO })
+    return NextResponse.redirect(cible(to, ip), { status: 302, headers: NO })
   }
   if (!ua || BOT.test(ua) || !h.get('accept-language')) return refuse(403)
   // Tous les navigateurs actuels envoient Sec-Fetch-Mode ; Chrome d'avant 2022 = robot.
@@ -67,5 +72,5 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ t: string }
   if (mine.length >= 8 || same.length >= 3) return refuse(429)
   hits.set(ip, [...mine, now]); hits.set(`${ip}|${t}`, [...same, now])
   if (hits.size > 20_000) for (const [k, v] of hits) if (now - (v[v.length - 1] ?? 0) > WINDOW) hits.delete(k)
-  return NextResponse.redirect(to, { status: 302, headers: NO })
+  return NextResponse.redirect(cible(to, ip), { status: 302, headers: NO })
 }
