@@ -6,6 +6,7 @@ import { formatFrDate, getPromoPage, promoPath } from '@/data/promo-codes'
 import { BreadcrumbNav } from '@/components/ui/BreadcrumbNav'
 import { FaqItem, FaqList } from '@/components/article/Faq'
 import { PromoOffer } from '@/components/promo/PromoOffer'
+import { RecettesPartenaire } from '@/components/promo/RecettesPartenaire'
 import { frTypo } from '@/lib/utils'
 import { titleTypo } from '@/lib/title-typo'
 import { BfMaxiZoo } from './BfMaxiZoo'
@@ -44,6 +45,7 @@ export function BfBrandView({ page }: { page: BfPage }) {
         </div>
 
         {page.slug === 'maxi-zoo' ? <BfMaxiZoo /> : null}
+        {brand ? <RecettesPartenaire brandName={brand.name} /> : null}
 
         <section aria-labelledby="quand" className="flex max-w-prose flex-col gap-3">
           <h2 id="quand" className={H2}>{titleTypo(`Faut-il attendre le Black Friday pour commander chez ${page.name} ?`)}</h2>
