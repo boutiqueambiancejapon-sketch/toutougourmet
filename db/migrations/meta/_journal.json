@@ -148,6 +148,13 @@
       "when": 1796931772681,
       "tag": "0020_partner_offer",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797118911201,
+      "tag": "0021_accessoire",
+      "breakpoints": true
     }
   ]
 }

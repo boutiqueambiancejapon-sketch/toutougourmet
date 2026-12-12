@@ -1,0 +1,10 @@
+# Chaque nuit après les offres Amazon des fiches : prix affichés de moins de 24 heures, comme l'exige Amazon.
+[Unit]
+Description=Toutou Gourmet - accessoires Amazon, chaque nuit
+
+[Timer]
+OnCalendar=*-*-* 04:40:00 Europe/Paris
+Persistent=false
+
+[Install]
+WantedBy=timers.target

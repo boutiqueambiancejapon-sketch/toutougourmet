@@ -1,0 +1,14 @@
+# Accessoires des repas de la boutique (boîtes, distributeurs, gamelles anti-glouton, pochettes) : API Amazon Creators, 12/12/2026.
+[Unit]
+Description=Toutou Gourmet - accessoires Amazon de la boutique
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=toutou
+WorkingDirectory=/srv/toutou/current
+EnvironmentFile=/srv/toutou/shared/.env
+Nice=15
+TimeoutStartSec=30min
+ExecStart=/usr/bin/flock -w 3600 /run/lock/amazon-api.lock /srv/toutou/current/node_modules/.bin/tsx scripts/accessoires-amazon.ts --max=15

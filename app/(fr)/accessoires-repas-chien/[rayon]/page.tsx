@@ -1,0 +1,33 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { AccessoiresRayon } from '@/components/boutique/AccessoiresPage'
+import { ACCESSOIRES_PATH, RAYONS_ACCESSOIRES, rayonAccessoire } from '@/lib/boutique/accessoires'
+import { fill } from '@/lib/boutique/facettes'
+import { accessoiresDe } from '@/lib/server/accessoires'
+
+// @cdc boutique — rayon d'accessoires (boîte, distributeur, gamelle, pochette). Non indexé avant validation du propriétaire.
+
+export const revalidate = 3600
+export const dynamicParams = false
+type Props = { params: Promise<{ rayon: string }> }
+
+export function generateStaticParams() {
+  return RAYONS_ACCESSOIRES.map((r) => ({ rayon: r.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = rayonAccessoire((await params).rayon)
+  if (!r) return {}
+  return {
+    title: { absolute: fill(r.title, (await accessoiresDe(r.slug)).length) },
+    description: r.description,
+    alternates: { canonical: `https://www.toutou-gourmet.com${ACCESSOIRES_PATH}/${r.slug}` },
+    robots: { index: false, follow: true },
+  }
+}
+
+export default async function Rayon({ params }: Props) {
+  const r = rayonAccessoire((await params).rayon)
+  if (!r) notFound()
+  return <AccessoiresRayon rayon={r} />
+}

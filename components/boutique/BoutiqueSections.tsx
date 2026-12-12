@@ -10,7 +10,7 @@ import { BOUTIQUE_PATH, RACES, type Facette } from '@/lib/boutique/facettes'
 const H2 = 'm-0 mb-3 font-display text-[clamp(1.45rem,3vw,1.9rem)] font-black leading-tight tracking-tight text-ink'
 const FONDS = ['bg-amber-bg', 'bg-green-bg', 'bg-blue-bg', 'bg-rose-bg']
 
-export function BoutiqueTete({ h1, chapo, n }: { h1: [string, string]; chapo: string; n: number }) {
+export function BoutiqueTete({ h1, chapo, n, unite = 'recettes notées · prix relevés chaque heure' }: { h1: [string, string]; chapo: string; n: number; unite?: string }) {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
       <div>
@@ -18,9 +18,9 @@ export function BoutiqueTete({ h1, chapo, n }: { h1: [string, string]; chapo: st
           {`${h1[0]} `}<span className="rounded-[12px] bg-rose px-[0.12em]">{h1[1]}</span>
         </h1>
         <p className="m-0 mb-2.5 max-w-[40rem] text-[17px] leading-relaxed text-ink-2">{chapo}</p>
-        <p className="m-0 inline-block rounded-pill border border-line bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink">{`${n} recettes notées · prix relevés chaque heure`}</p>
+        <p className="m-0 inline-block rounded-pill border border-line bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink">{`${n} ${unite}`}</p>
       </div>
-      <Calculateur className="hidden lg:block" />
+      {unite.startsWith('recettes') ? <Calculateur className="hidden lg:block" /> : null}
     </div>
   )
 }
