@@ -12,6 +12,7 @@ interface Props {
 }
 
 export const dynamicParams = false
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return PROMO_PAGES.map((p) => ({ slug: p.slug }))

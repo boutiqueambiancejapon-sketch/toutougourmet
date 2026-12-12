@@ -5,6 +5,7 @@ import { BreadcrumbNav } from '@/components/ui/BreadcrumbNav'
 import { FaqItem, FaqList } from '@/components/article/Faq'
 import { frTypo } from '@/lib/utils'
 import { PromoOffer } from './PromoOffer'
+import { RecettesPartenaire } from './RecettesPartenaire'
 import { titleTypo } from '@/lib/title-typo'
 
 // @cdc affiliation — page « code promo » d'un partenaire (/codes-promo/[slug]) : réponse directe,
@@ -46,6 +47,7 @@ export function PromoPageView({ page, brand }: { page: PromoPage; brand: Brand }
           </header>
           <PromoOffer brand={brand} slug={page.slug} code={page.code} />
         </div>
+        <RecettesPartenaire brandName={brand.name} />
 
         <section aria-labelledby="mode-emploi" className="flex max-w-prose flex-col gap-3">
           <h2 id="mode-emploi" className={H2}>{titleTypo(howTitle)}</h2>
