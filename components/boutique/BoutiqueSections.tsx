@@ -53,28 +53,29 @@ export function Profils({ facettes }: { facettes: { f: Facette; n: number }[] })
   )
 }
 
-export function Top5({ list, titre, classement }: { list: RankedRecipe[]; titre: string; classement: string }) {
+export function Top5({ list, titre, classement, aliments = true }: { list: RankedRecipe[]; titre: string; classement?: string; aliments?: boolean }) {
   if (list.length < 3) return null
+  const cols = aliments ? ['Recette', 'Note', '1er ingrédient', 'Protéines', 'Prix au kilo'] : ['Produit', 'Note', '1er ingrédient', 'Prix']
   return (
     <section aria-labelledby="top5">
       <h2 id="top5" className={H2}>{titleTypo(titre)}</h2>
       <div className="overflow-x-auto rounded-card border border-line bg-paper">
-        <table className="w-full min-w-[38rem] border-collapse text-[15px]">
-          <thead><tr className="bg-cream-2 text-left text-[13px] text-ink-3">{['Recette', 'Note', '1er ingrédient', 'Protéines', 'Prix au kilo'].map((h) => <th key={h} className="px-3.5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
+        <table className="w-full min-w-[34rem] border-collapse text-[15px]">
+          <thead><tr className="bg-cream-2 text-left text-[13px] text-ink-3">{cols.map((h) => <th key={h} className="px-3.5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>
             {list.slice(0, 5).map((r) => (
               <tr key={r.key} className="border-t border-line">
                 <td className="px-3.5 py-2.5"><Link href={r.href} className="font-semibold text-ink">{`${displayBrand(r.brand)} ${displayName(r.name)}`}</Link></td>
                 <td className="px-3.5 py-2.5">{`${r.score}/100`}</td>
                 <td className="px-3.5 py-2.5">{r.ingredients[0]?.replace(/\s*\(.*$/, '').toLowerCase() ?? '–'}</td>
-                <td className="px-3.5 py-2.5">{r.protein !== null ? `${String(r.protein).replace('.', ',')} %` : '–'}</td>
-                <td className="px-3.5 py-2.5">{r.buy?.prix?.prixKg ? `${euros(r.buy.prix.prixKg)}/kg` : 'sur le site'}</td>
+                {aliments ? <td className="px-3.5 py-2.5">{r.protein !== null ? `${String(r.protein).replace('.', ',')} %` : '–'}</td> : null}
+                <td className="px-3.5 py-2.5">{aliments ? (r.buy?.prix?.prixKg ? `${euros(r.buy.prix.prixKg)}/kg` : 'sur le site') : (r.buy?.prix ? euros(r.buy.prix.prix) : 'sur le site')}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="m-0 mt-2 text-sm text-ink-3">Le classement complet, recette par recette : <Link href={classement} className="font-semibold text-orange-ink underline">voir le classement</Link>.</p>
+      {classement ? <p className="m-0 mt-2 text-sm text-ink-3">Le classement complet, recette par recette : <Link href={classement} className="font-semibold text-orange-ink underline">voir le classement</Link>.</p> : null}
     </section>
   )
 }

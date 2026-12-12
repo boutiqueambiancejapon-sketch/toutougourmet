@@ -35,7 +35,12 @@ export interface RankedRecipe extends RankRecipe {
   updatedAt: Date
 }
 
-export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
+type Rayon = 'aliments' | 'complements'
+
+/** Compléments et huiles (barèmes propres) : rayon de la boutique, jamais dans les classements d'aliments. */
+const estComplement = (details: ScoreResult) => details.bareme?.type === 'complement' || details.bareme?.type === 'huile'
+
+async function recettes(rayon: Rayon): Promise<RankedRecipe[]> {
   const d = getDb()
   if (!d) return []
   const rows = await d
@@ -51,7 +56,8 @@ export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
     const label = r.extracted as ExtractedLabel
     // Interrupteur éteint : la note et le détail en base. Allumé : compléments, huiles, vétérinaire et fiches sans note fiable sortent.
     const { score, details } = noteCourante({ score: r.score, details: r.details as ScoreResult, extracted: label })
-    if (!r.brand || !r.product || score === null || isTherapeutic(r) || isSupplementName(r.product) || horsListes(details)) continue
+    if (!r.brand || !r.product || score === null || isTherapeutic(r)) continue
+    if (rayon === 'aliments' ? isSupplementName(r.product) || horsListes(details) : !estComplement(details)) continue
     const key = recipeKey(r.brand, r.product)
     const seen = best.get(key)
     if (seen && seen.score <= score) continue
@@ -74,7 +80,10 @@ export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => {
     })
   }
   return [...best.values()]
-})
+}
+
+export const rankedRecipes = cache(async (): Promise<RankedRecipe[]> => recettes('aliments'))
+export const complementsNotes = cache(async (): Promise<RankedRecipe[]> => recettes('complements'))
 
 export async function segmentRecipes(segment: RankSegment): Promise<RankedRecipe[]> {
   const all = await rankedRecipes().catch((err: unknown) => {
