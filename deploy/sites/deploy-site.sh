@@ -13,6 +13,16 @@ read -r _ REPO PORT BRANCH < <(awk -v n="$NAME" '$1==n' "$CONF")
 ROOT=/srv/sites/$NAME
 SRC=/home/administrator/sites-src/$NAME
 exec 9>"$ROOT/deploy.lock"; flock -n 9 || { echo "Déjà en cours."; exit 0; }
+# Priorité aux chantiers (13/12/2026) : une mise à jour automatique (relevé de prix, nouvel article) ne passe pas devant
+# le build d'un agent qui construit. Si un build qui n'est pas un déploiement (étiquette sans « -deploy ») tourne ou
+# attend dans la file de vps-build, on laisse passer ce tour : le minuteur horaire reprendra l'écart ensuite.
+if [[ "$FORCE" != "--force" ]]; then
+  for f in /run/safeguard/hold.* /run/safeguard/wait.*; do
+    [[ -e "$f" ]] || continue
+    lab=$(awk '{print $3}' "$f" 2>/dev/null)
+    if [[ -n "$lab" && "$lab" != *-deploy ]]; then echo "$NAME : un chantier ($lab) construit, mise à jour reportée au prochain tour."; exit 0; fi
+  done
+fi
 [[ -d "$SRC/.git" ]] || git clone -q "https://github.com/boutiqueambiancejapon-sketch/$REPO.git" "$SRC"
 git -C "$SRC" fetch -q origin "$BRANCH"
 SHA=$(git -C "$SRC" rev-parse --short=12 "origin/$BRANCH")
