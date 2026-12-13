@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-fromage-a-macher-chien',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Shiba Inu (red sesame coat, cream markings on the cheeks and chest, curled tail, small triangular ears) lying relaxed on a light wooden floor in soft daylight, holding between its front paws a single pale ivory hard cheese chew stick shaped like a small rough bar, gently gnawing one end, eyes half closed. No packaging, no logo, no brand name.',
+    composition:
+      'Full frame, subject edge to edge, dog and chew filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the chew. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-13 pour l'article fromage-a-macher-chien.",
+  },
+  {
     id: 'art-avis-royal-canin-giant-chiot',
     group: 'articles',
     ratio: '3:2',
