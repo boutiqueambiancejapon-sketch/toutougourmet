@@ -1290,6 +1290,19 @@ const ART_RECETTE_FRIANDISES_EDUCATION_CHIEN: ImageSlot = {
   notes: "Featured image auto-générée pour l'article recette-friandises-education-chien le 2026-07-13.",
 }
 
+const ART_FRIANDISES_RECOMPENSE_CHIEN: ImageSlot = {
+  id: 'art-friandises-recompense-chien',
+  group: 'articles',
+  ratio: '3:2',
+  tone: 'rose',
+  imageReady: true,
+  subject:
+    'Editorial mixed-media scene about rewarding a dog with treats during training: a happy medium-sized dog sitting attentively on a park path, looking up at a hand offering a tiny treat; treat pouch and a bowl of meat cubes, apple and courgette in the foreground.',
+  composition: 'Full-bleed, dog off-centre right, pouch and bowl lower-left, shallow depth of field.',
+  decorations: ['bone', 'sparkle'],
+  notes: "Couverture de l'article friandises-recompense-chien, 2026-12-13.",
+}
+
 const ART_PICA_CHIEN_CAUSES_SOLUTIONS: ImageSlot = {
   id: 'art-pica-chien-causes-solutions',
   group: 'articles',
@@ -1536,6 +1549,7 @@ export const imageSlots: readonly ImageSlot[] = [
   ART_RECETTE_BISCUITS_SARDINE_CHIEN,
   ART_NOURRITURE_AMERICAN_STAFFORDSHIRE_TERRIER,
   ART_RECETTE_FRIANDISES_EDUCATION_CHIEN,
+  ART_FRIANDISES_RECOMPENSE_CHIEN,
   ART_PICA_CHIEN_CAUSES_SOLUTIONS,
   ART_RECETTE_FRIANDISES_DENTAIRES_MAISON_CHIEN,
   ART_RECETTE_PATEE_MAISON_POISSON_CHIEN,
