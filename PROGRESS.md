@@ -460,3 +460,10 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `scripts/import-partner-fiches.ts` accepte `type: "friandise"` et `--seul=<adresse>` (importe une seule fiche sans réécrire les autres).
 - Encadrés écrits à la main sous une fiche : `data/fiche-notes.ts` + `FicheNoteMarque` (promesses de la marque en allégations, tailles et prix, sécurité). Recette ajoutée à la page marque Franklin (`brandRecipes`, champ `href` optionnel).
 - Bouton d'achat : flux Franklin en 429 le 11/12 au soir (déjà téléchargé dans la journée), le relevé de 1 h 48 rattachera la fiche par adresse (`/products/fromage-a-macher`). Entrée automatique dans `/meilleures-friandises/a-macher` (nom « à mâcher »).
+
+## 2026-12-12/13 : boutique, partenaires, Belgique (session principale)
+- Pages promo et Black Friday Franklin / Ultra Premium Direct : bloc « Quelles recettes … acheter avec la remise ? » (recettes notées, lien produit exact du flux).
+- Rayon dans les classements essayé puis retiré à la demande du propriétaire (pages classement sobres, comme avant).
+- Boutique (noindex tant que le propriétaire n'a pas validé) : `/croquettes-chien` + 8 pages filles (chiot, stérilisé, sans céréales, hypoallergéniques, senior, petit chien, grand chien, pas cher), `/complements-alimentaires-chien` (22 produits), `/accessoires-repas-chien` + 4 rayons Amazon (table `app.accessoire`, migration 0021, `scripts/accessoires-amazon.ts`, minuteur `toutou-accessoires` 04 h 40). Filtres sur la page seulement, cartes au format des facettes du moteur produits, prix partenaires depuis les flux, photos marchands via `/img/produit` (CSP img-src 'self').
+- Belgique : `/go/` envoie les visiteurs belges vers amazon.com.be avec le tag belge (`lib/amazon-be.ts`, `AMAZON_TAG_BE`).
+- À faire : valider la boutique puis l'ouvrir à Google et l'ajouter au menu ; accueil enrichi (préversion apercu/accueil-toutou) ; alerte prix Toutou ; pages filles compléments quand 8 produits par besoin.

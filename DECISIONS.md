@@ -443,3 +443,8 @@ Nouvelle architecture du tableau de bord : 7 écrans de pilotage (Aujourd'hui, G
 - Exception à la règle « jamais d'image en dur dans un frontmatter » : chaque actualité a SA propre image 16:9 (1200 × 675, `public/images/actualites/<slug>.webp`), générée dans la DA par `scripts/actu-image.mjs` (prompt système figé), 3 par jour au plus. Discover affiche l'image en grand : une couverture de catégorie partagée ne convient pas.
 - Liens d'achat directs vers les partenaires dans les actualités (BrandCTA, remises de `data/partner-discounts.ts`), pour limiter la friction ; jamais sur un rappel sanitaire grave ni une urgence.
 - `max-image-preview:large` déclaré sur tout le site (layout racine).
+
+## 2026-12-12 : boutique séparée des classements
+- Les pages `/meilleures-…` restent sobres et gardent l'intention « meilleures » ; la boutique (`/croquettes-chien`, compléments, accessoires) vise les recherches catalogue (« croquettes pour chiot »). Une requête, une page ; filtres sans adresse indexable.
+- Accessoires Amazon sans note de composition : comparés sur des critères publiés, jamais présentés comme testés.
+- Années jamais écrites en dur dans les titres de classements, « meilleur » et avis : calculées au rendu.
