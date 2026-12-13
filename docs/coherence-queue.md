@@ -1909,3 +1909,4 @@
 - [ ] `croquettes-chiot-petite-race` · nouvel article 2026-12-10
 - [ ] `avis-select-gold-complete-senior-maxi-poulet` · nouvel article 2026-12-11
 - [ ] `chien-peut-manger-grenade` · nouvel article 2026-12-11
+- [ ] `avis-royal-canin-giant-chiot` · nouvel article 2026-12-13

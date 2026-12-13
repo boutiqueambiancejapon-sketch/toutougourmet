@@ -94,8 +94,8 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Eukanuba Breed Specific Boxer (eukanuba breed specific boxer) → fiche indexée (eukanuba-breed-specific-boxer)
 - [~] Ultima Medium Maxi Senior Poulet (ultima medium maxi senior poulet) → composition illisible sur la seule fiche Maxi Zoo (7,5 kg), 2026-12-11
 - [x] Select Gold Complete Senior Maxi Poulet (select gold complete senior maxi poulet) → avis-select-gold-complete-senior-maxi-poulet
-- [ ] Nature's Variety Healthy Grains Mini Adulte (nature's variety healthy grains mini adulte)
-- [ ] Royal Canin Giant Chiot (royal canin giant chiot)
+- [~] Nature's Variety Healthy Grains Mini Adulte (nature's variety healthy grains mini adulte) → déjà couvert par avis-natures-variety-healthy-grains-mini
+- [x] Royal Canin Giant Chiot (royal canin giant chiot) → avis-royal-canin-giant-chiot
 - [ ] Pro Plan Adult Large Robust Everyday (pro plan adult large robust everyday)
 - [ ] Orijen Six Fish (orijen six fish)
 - [ ] Acana Puppy Large Breed (acana puppy large breed)
