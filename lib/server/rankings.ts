@@ -31,7 +31,7 @@ export interface RankedRecipe extends RankRecipe {
   protein: number | null
   buy: BuyLink | null
   /** Même produit chez Amazon (relevé de moins de 26 h ; prix affiché seulement s'il a moins de 70 minutes), affiché à côté de Maxi Zoo. */
-  amazon: { href: string; prix: number | null; prixKg: number | null; poidsKg: number | null } | null
+  amazon: { href: string; prix: number | null; prixKg: number | null; poidsKg: number | null; releve: string | null } | null
   updatedAt: Date
 }
 
@@ -44,7 +44,7 @@ async function recettes(rayon: Rayon): Promise<RankedRecipe[]> {
   const d = getDb()
   if (!d) return []
   const rows = await d
-    .select({ id: foodAnalysis.id, slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, image: foodAnalysis.imageUrl, buyUrl: foodAnalysis.buyUrl, prix: foodPrice.prix, prixKg: foodPrice.prixKg, prixAncien: foodPrice.prixAncien, majLe: foodPrice.majLe, extracted: foodAnalysis.extracted, details: foodAnalysis.details, updatedAt: foodAnalysis.updatedAt, amzAsin: foodAmazon.asin, amzPrix: foodAmazon.prix, amzPrixKg: foodAmazon.prixKg, amzPoids: foodAmazon.poidsKg, amzFrais: sql<boolean>`${foodAmazon.majLe} > now() - interval '70 minutes'` })
+    .select({ id: foodAnalysis.id, slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, image: foodAnalysis.imageUrl, buyUrl: foodAnalysis.buyUrl, prix: foodPrice.prix, prixKg: foodPrice.prixKg, prixAncien: foodPrice.prixAncien, majLe: foodPrice.majLe, extracted: foodAnalysis.extracted, details: foodAnalysis.details, updatedAt: foodAnalysis.updatedAt, amzAsin: foodAmazon.asin, amzPrix: foodAmazon.prix, amzPrixKg: foodAmazon.prixKg, amzPoids: foodAmazon.poidsKg, amzFrais: sql<boolean>`${foodAmazon.majLe} > now() - interval '60 minutes'`, amzMaj: foodAmazon.majLe })
     .from(foodAnalysis)
     .leftJoin(foodPrice, eq(foodPrice.foodAnalysisId, foodAnalysis.id))
     .leftJoin(foodAmazon, and(eq(foodAmazon.foodAnalysisId, foodAnalysis.id), eq(foodAmazon.dispo, true), sql`${foodAmazon.majLe} > now() - interval '26 hours'`))
@@ -75,7 +75,7 @@ async function recettes(rayon: Rayon): Promise<RankedRecipe[]> {
       score,
       image: r.image,
       buy: avecAmazon(buyLink({ ...r, partnerUrl: partenaires.get(r.id) ?? null, prix: r.prix === null ? null : { prix: r.prix, prixKg: r.prixKg, prixAncien: r.prixAncien, releve: r.majLe ? r.majLe.toISOString().slice(0, 10) : '' } }), r.amzAsin ? amazonUrl(r.amzAsin, AMAZON_TAG) : null),
-      amazon: r.amzAsin ? { href: amazonUrl(r.amzAsin, AMAZON_TAG), prix: r.amzFrais ? r.amzPrix : null, prixKg: r.amzFrais ? r.amzPrixKg : null, poidsKg: r.amzPoids } : null,
+      amazon: r.amzAsin ? { href: amazonUrl(r.amzAsin, AMAZON_TAG), prix: r.amzFrais ? r.amzPrix : null, prixKg: r.amzFrais ? r.amzPrixKg : null, poidsKg: r.amzPoids, releve: r.amzFrais && r.amzMaj ? new Date(r.amzMaj).toISOString() : null } : null,
       updatedAt: r.updatedAt,
     })
   }

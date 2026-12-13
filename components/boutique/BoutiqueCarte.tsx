@@ -8,6 +8,7 @@ import { toGo } from '@/lib/go'
 import { BAND_CLASSES } from '@/components/scanner/ScoreBadge'
 import { IconDog } from '@/components/icons'
 import { photoProduit } from '@/lib/image-produit'
+import { releveAmazon } from '@/lib/scanner/heure-amazon'
 
 // @cdc boutique — carte produit au format des facettes du moteur produits : grande photo, marque, note sur 100,
 // premier ingrédient, prix du jour et prix au kilo, bouton marchand, alerte prix et fiche. Aucun prix inventé.
@@ -60,7 +61,7 @@ export function BoutiqueCarte({ recipe, remisePartenaire, offre }: { recipe: Ran
           ) : (
             <p className="m-0 text-[15px] text-ink">{`Prix du jour sur le site ${court(recipe.buy?.store ?? 'du marchand')}`}</p>
           )}
-          {a?.prix != null && !recipe.buy?.amazon ? <p className="m-0 text-[13px] text-ink-3">{`Amazon : ${euros(a.prix)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}`}</p> : null}
+          {a?.prix != null && !recipe.buy?.amazon ? <p className="m-0 text-[13px] text-ink-3">{`Amazon : ${euros(a.prix)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}${a.releve ? `, ${releveAmazon(a.releve)}` : ''}`}</p> : null}
         </div>
         <div className="mt-auto grid gap-2 pt-3">
           {recipe.buy ? (

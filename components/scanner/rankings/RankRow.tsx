@@ -7,6 +7,7 @@ import type { RankedRecipe } from '@/lib/server/rankings'
 import { ProductPhoto } from '../ProductPhoto'
 import { ScoreBadge } from '../ScoreBadge'
 import { toGo } from '@/lib/go'
+import { releveAmazon } from '@/lib/scanner/heure-amazon'
 
 // @cdc cluster scanner — une ligne de classement : rang, photo, note, ce que dit l'étiquette, lien d'achat déclaré.
 
@@ -36,7 +37,7 @@ function RankAmazon({ recipe }: { recipe: RankedRecipe }) {
       <a href={toGo(a.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-produit-amazon" className="whitespace-nowrap font-semibold text-ink underline underline-offset-2">
         Voir sur Amazon
       </a>
-      {a.prix !== null ? <span>{`${euros(a.prix)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}`}</span> : null}
+      {a.prix !== null ? <span>{`${euros(a.prix)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}${a.releve ? `, ${releveAmazon(a.releve)}` : ''}`}</span> : null}
       {best === 'amazon' ? <span className="whitespace-nowrap rounded-pill bg-green-bg px-2 py-0.5 text-xs font-bold text-green-ink">Prix le plus bas</span> : null}
     </span>
   )
