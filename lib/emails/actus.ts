@@ -1,4 +1,4 @@
-// @cdc e-mails — mail des actus (propriétaire, 02/12/2026) : lundi, mercredi et vendredi à 8 h 30, liste Brevo
+// @cdc e-mails — mail des actus (propriétaire, 02/12/2026) : chaque vendredi à 8 h 30 depuis le 13/12/2026, liste Brevo
 // BREVO_ACTUS_LIST_ID (consentement propre à ce rythme). En vedette l'actu insolite la plus récente (tags
 // Insolite / Races / Chiffres), sinon la plus récente ; puis les autres en liens ; une offre partenaire qui tourne.
 import type { OfferSlug } from '@/lib/account-offers'
@@ -48,7 +48,7 @@ export function actusMail(actus: Actu[], day: string, sendIndex: number, unsubsc
     kicker: 'Les actus du chien',
     blocks,
     unsubscribeUrl,
-    reason: 'Tu reçois ce mail parce que tu t’es inscrit aux actus de toutou-gourmet.com : lundi, mercredi et vendredi, pas plus.',
+    reason: 'Tu reçois ce mail parce que tu t’es inscrit à la lettre ou aux actus de toutou-gourmet.com : une fois par semaine, le vendredi.',
   })
   return { ...r, previewText, featured: featured.slug, others: others.map((o) => o.slug), offer }
 }
