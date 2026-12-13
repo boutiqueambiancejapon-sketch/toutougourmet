@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
 import { BoutiquePage, croquettesDe } from '@/components/boutique/BoutiquePage'
 import { BOUTIQUE_PATH, HUB, fill } from '@/lib/boutique/facettes'
+import { rayonIndexable } from '@/lib/boutique/indexable'
 
-// @cdc boutique — rayon « Croquettes pour chien » (12/12/2026). Non indexé tant que le propriétaire n'a pas validé en ligne.
+// @cdc boutique — rayon « Croquettes pour chien » (12/12/2026), ouvert à Google le 13/12 (seuil lib/boutique/indexable.ts).
 
 export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
-  const n = (await croquettesDe(null)).length
+  const list = await croquettesDe(null)
+  const n = list.length
   return {
     title: { absolute: fill(HUB.title, n) },
     description: HUB.description,
     alternates: { canonical: `https://www.toutou-gourmet.com${BOUTIQUE_PATH}` },
-    robots: { index: false, follow: true },
+    robots: { index: rayonIndexable(list), follow: true },
   }
 }
 

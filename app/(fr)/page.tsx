@@ -4,6 +4,11 @@ import { HomeHero } from '@/components/home-v2/HomeHero'
 import { StartTiles } from '@/components/home-v2/StartTiles'
 import { HomeBreeds } from '@/components/home-v2/HomeBreeds'
 import { HomeBrands } from '@/components/home-v2/HomeBrands'
+import { HomeBoutique } from '@/components/home-v2/HomeBoutique'
+import { HomeClassements } from '@/components/home-v2/HomeClassements'
+import { HomePromos } from '@/components/home-v2/HomePromos'
+import { HomeScanner } from '@/components/home-v2/HomeScanner'
+import { HomeThemes } from '@/components/home-v2/HomeThemes'
 import { DidYouKnow } from '@/components/home-v2/DidYouKnow'
 import { ArticleTile } from '@/components/article/ArticleTile'
 import { GuideOffer } from '@/components/guide/GuideOffer'
@@ -25,6 +30,9 @@ export const metadata: Metadata = {
 // guide (objectif secondaire de l'accueil, à la place de la lettre seule : carte des conversions).
 // L'encart orange et la bande encre ne se suivent plus (audit design-CRO, §3 Accueil).
 // Textes indexables rendus côté serveur ; seuls l'outil et la recherche sont des îlots client.
+// Blocs boutique, classements, promos et scanner (13/12/2026) : chiffres du jour, page recalculée chaque heure.
+export const revalidate = 3600
+
 export default function HomePage() {
   const articles = getAllArticles()
   const foods = getFoodVerdicts()
@@ -37,6 +45,10 @@ export default function HomePage() {
       <div className="mx-auto flex w-full max-w-page flex-col gap-14 px-4 pt-6 md:px-8 md:pt-10">
         <HomeHero />
         <StartTiles foods={foods} />
+        <HomeBoutique />
+        <HomeClassements />
+        <HomePromos />
+        <HomeScanner />
         <section aria-labelledby="derniers-guides" className="flex flex-col gap-4">
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="derniers-guides" className="m-0 font-display text-2xl font-black text-ink">Tout juste publiés</h2>
@@ -50,6 +62,7 @@ export default function HomePage() {
             ))}
           </ul>
         </section>
+        <HomeThemes />
         <DidYouKnow />
         <HomeBreeds />
       </div>

@@ -4,8 +4,9 @@ import { AccessoiresRayon } from '@/components/boutique/AccessoiresPage'
 import { ACCESSOIRES_PATH, RAYONS_ACCESSOIRES, rayonAccessoire } from '@/lib/boutique/accessoires'
 import { fill } from '@/lib/boutique/facettes'
 import { accessoiresDe } from '@/lib/server/accessoires'
+import { rayonIndexable } from '@/lib/boutique/indexable'
 
-// @cdc boutique — rayon d'accessoires (boîte, distributeur, gamelle, pochette). Non indexé avant validation du propriétaire.
+// @cdc boutique — rayon d'accessoires (boîte, distributeur, gamelle, pochette). Indexé au-delà du seuil (lib/boutique/indexable.ts).
 
 export const revalidate = 3600
 export const dynamicParams = false
@@ -18,11 +19,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = rayonAccessoire((await params).rayon)
   if (!r) return {}
+  const list = await accessoiresDe(r.slug)
   return {
-    title: { absolute: fill(r.title, (await accessoiresDe(r.slug)).length) },
+    title: { absolute: fill(r.title, list.length) },
     description: r.description,
     alternates: { canonical: `https://www.toutou-gourmet.com${ACCESSOIRES_PATH}/${r.slug}` },
-    robots: { index: false, follow: true },
+    robots: { index: rayonIndexable(list), follow: true },
   }
 }
 

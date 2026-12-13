@@ -6,6 +6,13 @@ import { getAllArticles, getComparatif, type Article } from '@/lib/mdx'
 import { SEGMENTS } from '@/lib/scanner/rankings'
 import { rankedRecipes, segmentIndexable, segmentRecipes } from '@/lib/server/rankings'
 import { marquesPromo } from '@/lib/server/promos'
+import { BOUTIQUE_PATH, FACETTES } from '@/lib/boutique/facettes'
+import { COMPLEMENTS_PATH } from '@/lib/boutique/complements'
+import { ACCESSOIRES_PATH, RAYONS_ACCESSOIRES } from '@/lib/boutique/accessoires'
+import { rayonIndexable } from '@/lib/boutique/indexable'
+import { croquettesDe } from '@/components/boutique/BoutiquePage'
+import { complementsTries } from '@/components/boutique/ComplementsPage'
+import { accessoiresDe } from '@/lib/server/accessoires'
 import { ficheIndexeePath } from '@/lib/scanner/fiches-indexees'
 import { fichesIndexees } from '@/lib/server/fiches-indexees'
 import { sitemapTypeOf, type SitemapType } from './types'
@@ -106,6 +113,14 @@ async function croquettesEntries(): Promise<SitemapEntry[]> {
     const list = await segmentRecipes(segment)
     if (segmentIndexable(segment, list)) entries.push({ path: segment.path, lastmod: latest(list.map((r) => r.updatedAt)) })
   }
+  // Boutique (13/12/2026) : seules les pages au-delà du seuil d'indexation.
+  const now = new Date()
+  const hub = await croquettesDe(null)
+  if (rayonIndexable(hub)) entries.push({ path: BOUTIQUE_PATH, lastmod: now })
+  for (const f of FACETTES) if (rayonIndexable(await croquettesDe(f))) entries.push({ path: `${BOUTIQUE_PATH}/${f.slug}`, lastmod: now })
+  if (rayonIndexable(await complementsTries())) entries.push({ path: COMPLEMENTS_PATH, lastmod: now })
+  entries.push({ path: ACCESSOIRES_PATH, lastmod: now })
+  for (const r of RAYONS_ACCESSOIRES) if (rayonIndexable(await accessoiresDe(r.slug))) entries.push({ path: `${ACCESSOIRES_PATH}/${r.slug}`, lastmod: now })
   const recettes = await rankedRecipes().catch(() => [])
   for (const f of (await fichesIndexees()).filter((x) => x.actif)) {
     const r = recettes.find((x) => x.key === f.cle)
