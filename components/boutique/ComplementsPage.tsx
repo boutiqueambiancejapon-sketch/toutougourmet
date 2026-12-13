@@ -24,7 +24,8 @@ export async function ComplementsPage() {
     const p = r.buy?.prix ?? null
     const partner = partnerSlugFromName(r.brand)
     return {
-      recipe: { ...r, ingredients: r.ingredients.slice(0, 1) },
+      // Pas de prix au kilo pour un complément (dose et format trop différents).
+      recipe: { ...r, ingredients: r.ingredients.slice(0, 1), buy: r.buy?.prix ? { ...r.buy, prix: { ...r.buy.prix, prixKg: null } } : r.buy },
       kg: null,
       promo: Boolean((p?.prixAncien && p.prixAncien > p.prix) || o?.ancien),
       offre: o && o.prix !== null ? { prix: o.prix, ancien: o.ancien, kg: null } : null,
@@ -38,7 +39,7 @@ export async function ComplementsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <div className="flex flex-col gap-3">
         <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, { label: 'Compléments alimentaires' }]} />
-        <BoutiqueTete h1={COMPLEMENTS.h1} chapo={fill(COMPLEMENTS.chapo, n)} n={n} />
+        <BoutiqueTete h1={COMPLEMENTS.h1} chapo={fill(COMPLEMENTS.chapo, n)} n={n} unite="produits notés · prix relevés chaque heure" />
       </div>
       <section aria-label={`Les ${n} compléments`}>
         <BoutiqueListe items={items} groupes={[{ titre: 'Besoin', choix: BESOINS.map((b) => ({ id: b.id, label: b.label })) }]} nom="compléments" />

@@ -3,6 +3,7 @@ import { euros } from '@/lib/scanner/prix'
 import { toGo } from '@/lib/go'
 import { badges, contenance, titreCourt } from '@/lib/boutique/criteres-accessoire'
 import type { Accessoire } from '@/lib/server/accessoires'
+import { photoProduit } from '@/lib/image-produit'
 
 // @cdc boutique — carte d'un accessoire Amazon : photo, marque, titre court, critères lus dans la fiche Amazon, prix
 // Amazon de moins de 24 heures avec son heure, bouton Amazon. Pas de note : ce n'est pas un aliment.
@@ -15,7 +16,7 @@ export function AccessoireCarte({ a, tag }: { a: Accessoire; tag: string }) {
   return (
     <li className="flex flex-col overflow-hidden rounded-card border border-line bg-paper">
       <div className="grid aspect-[5/4] place-items-center bg-white">
-        {a.image ? <Image src={a.image} alt="" width={260} height={260} unoptimized className="h-[82%] w-[70%] object-contain" /> : null}
+        {a.image ? <Image src={photoProduit(a.image).src} alt="" width={260} height={260} unoptimized className="h-[82%] w-[70%] object-contain" /> : null}
       </div>
       <div className="flex grow flex-col gap-1 border-t border-line px-3.5 pt-3 pb-3.5">
         <span className="text-[13px] text-ink-3">{a.marque ?? 'Amazon'}{taille ? ` · ${taille}` : ''}</span>
@@ -27,7 +28,7 @@ export function AccessoireCarte({ a, tag }: { a: Accessoire; tag: string }) {
           {a.prix !== null ? (
             <>
               <span className="font-display text-2xl font-black text-ink">{euros(a.prix)}</span>
-              <p className="m-0 text-[13px] text-ink-3">{`sur Amazon, relevé le ${heure(a.releve)} h`}</p>
+              <p className="m-0 text-[13px] text-ink-3">{`sur Amazon, relevé le ${heure(a.releve)}`}</p>
             </>
           ) : <p className="m-0 text-[15px] text-ink">Prix du jour sur Amazon</p>}
         </div>

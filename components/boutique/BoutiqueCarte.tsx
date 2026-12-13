@@ -7,11 +7,11 @@ import type { RankedRecipe } from '@/lib/server/rankings'
 import { toGo } from '@/lib/go'
 import { BAND_CLASSES } from '@/components/scanner/ScoreBadge'
 import { IconDog } from '@/components/icons'
+import { photoProduit } from '@/lib/image-produit'
 
 // @cdc boutique — carte produit au format des facettes du moteur produits : grande photo, marque, note sur 100,
 // premier ingrédient, prix du jour et prix au kilo, bouton marchand, alerte prix et fiche. Aucun prix inventé.
 
-const OPTIMISE = /^https:\/\/images2\.productserve\.com\//
 /** Nom court sur le bouton, pour qu'il tienne sur une ligne dans une colonne de 260 px. */
 const court = (store: string) => store.replace(/ Pet Food$| Direct$/, '')
 const pct = (n: number) => `${String(n).replace('.', ',')} %`
@@ -21,14 +21,14 @@ export function BoutiqueCarte({ recipe, remisePartenaire, offre }: { recipe: Ran
   const r = p ? remise(p) : null
   const a = recipe.amazon
   const first = recipe.ingredients[0]?.replace(/\s*\(.*$/, '').toLowerCase()
-  const src = recipe.image?.replace('w=200&h=200', 'w=420&h=420') ?? null
+  const photo = recipe.image ? photoProduit(recipe.image.replace('w=200&h=200', 'w=420&h=420')) : null
   const pastille = r ? `−${r} % aujourd'hui` : remisePartenaire
   return (
     <li className="relative flex flex-col overflow-hidden rounded-card border border-line bg-paper">
       {pastille ? <span className={`absolute top-2.5 left-2.5 z-[1] rounded-pill px-2.5 py-0.5 text-xs font-bold ${r ? 'bg-rose text-rose-ink' : 'bg-amber text-amber-ink'}`}>{pastille}</span> : null}
       <div className="grid aspect-[5/4] place-items-center bg-cream-2">
-        {src ? (
-          <Image src={src} alt="" width={240} height={240} unoptimized={!OPTIMISE.test(src)} className="h-[84%] w-[58%] object-contain mix-blend-multiply" />
+        {photo ? (
+          <Image src={photo.src} alt="" width={240} height={240} unoptimized={!photo.optimise} className="h-[84%] w-[58%] object-contain mix-blend-multiply" />
         ) : (
           <IconDog className="size-14 text-line-2" />
         )}
