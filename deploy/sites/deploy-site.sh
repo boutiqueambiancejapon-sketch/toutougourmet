@@ -45,6 +45,13 @@ if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "
     echo "$NAME : seuls d'autres sites ont changé depuis $CUR, pas de reconstruction."; exit 0
   fi
 fi
+# Échec de mise en ligne (13/12/2026) : le 13/12, un test fragile a bloqué QRT, vidéoprojecteur et literie pendant 2 h
+# sans que personne le voie. Désormais chaque échec crée tout de suite une remontée pour le chef du site dans le cockpit
+# (Nina pour le moteur produits, Marco pour le reste), une seule par site et par version.
+remonter() {
+  local chef=24; [[ -d "$SRC/niches" ]] && chef=5
+  sqlite3 -cmd '.timeout 10000' /var/lib/controle/controle.db "INSERT OR IGNORE INTO remontees (key, ts, kind, site, title, detail, chef_id, status) VALUES ('deploy-$NAME-$SHA', $(date +%s)000, 'panne', '$NAME', 'Mise en ligne bloquée : $NAME', '$1 Version $SHA. Journal : journalctl -u site-deploy@$NAME. Le site en ligne garde sa version précédente ; corriger la cause, jamais relancer en boucle.', $chef, 'a_trier')" 2>/dev/null || true
+}
 DEST=$ROOT/releases/$SHA
 rm -rf "$DEST"; mkdir -p "$DEST"
 git -C "$SRC" archive "origin/$BRANCH" | tar -x -C "$DEST"
@@ -63,9 +70,9 @@ set -a; [[ -f "$ROOT/shared/.env" ]] && . "$ROOT/shared/.env"; set +a
 # bloque la mise en ligne en cas d'échec. Urgence seulement : SKIP_CHECKS=1.
 if [[ -f "$DEST/scripts/usine/pre-deploy.sh" && "${SKIP_CHECKS:-0}" != 1 ]]; then
   echo "Contrôles avant mise en ligne ($NAME)"
-  (cd "$DEST" && bash -euo pipefail scripts/usine/pre-deploy.sh "$NAME") || { echo "✗ contrôles en échec : rien n'est mis en ligne ($NAME)"; exit 1; }
+  (cd "$DEST" && bash -euo pipefail scripts/usine/pre-deploy.sh "$NAME") || { echo "✗ contrôles en échec : rien n'est mis en ligne ($NAME)"; remonter "Contrôles avant mise en ligne en échec (tests)."; exit 1; }
 fi
-(cd "$DEST" && NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 vps-build --name "$NAME-deploy" -- npx next build ${NEXT_BUILD_FLAGS:-})
+(cd "$DEST" && NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 vps-build --name "$NAME-deploy" -- npx next build ${NEXT_BUILD_FLAGS:-}) || { remonter "Construction en échec (build)."; exit 1; }
 chgrp -R sites "$DEST/.next" && chmod -R g+w "$DEST/.next"
 ln -sfn "$DEST" "$ROOT/current.new" && mv -T "$ROOT/current.new" "$ROOT/current"
 sudo systemctl restart "site@$NAME"
