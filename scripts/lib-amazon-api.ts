@@ -58,3 +58,30 @@ export async function getItems(asins: string[]): Promise<Map<string, { prix: num
   }
   return out
 }
+
+/** Fiche Amazon détaillée (accessoires de la boutique) : titre, marque, photo, caractéristiques, prix. */
+export interface ItemDetaille { asin: string; titre: string; marque: string | null; image: string | null; caracteristiques: string[]; prix: number | null; dispo: boolean }
+type ItemComplet = Item & { images?: { primary?: { large?: { url?: string } } }; itemInfo?: { title?: { displayValue?: string }; byLineInfo?: { brand?: { displayValue?: string } }; features?: { displayValues?: string[] } } }
+
+export async function searchDetaille(keywords: string, itemCount = 10): Promise<ItemDetaille[]> {
+  const r = await fetch(SEARCH_URL, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${await bearer()}`, 'content-type': 'application/json', 'x-marketplace': 'www.amazon.fr' },
+    body: JSON.stringify({ keywords, marketplace: 'www.amazon.fr', partnerTag: process.env.AMAZON_PARTNER_TAG, itemCount, resources: ['itemInfo.title', 'itemInfo.byLineInfo', 'itemInfo.features', 'images.primary.large', 'offersV2.listings.price', 'offersV2.listings.availability'] }),
+  })
+  if (r.status === 429) throw new Error('quota Amazon atteint')
+  const j = (await r.json().catch(() => ({}))) as { searchResult?: { items?: ItemComplet[] } }
+  return (j.searchResult?.items ?? []).map((it) => {
+    const l = it.offersV2?.listings?.[0]
+    const type = l?.availability?.type ?? ''
+    return {
+      asin: it.asin,
+      titre: it.itemInfo?.title?.displayValue ?? '',
+      marque: it.itemInfo?.byLineInfo?.brand?.displayValue ?? null,
+      image: it.images?.primary?.large?.url ?? null,
+      caracteristiques: it.itemInfo?.features?.displayValues ?? [],
+      prix: l?.price?.money?.amount ?? null,
+      dispo: type === 'IN_STOCK' || type === 'IN_STOCK_SCARCE',
+    }
+  })
+}
