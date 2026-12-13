@@ -84,6 +84,8 @@ export async function removeFromList(email: string): Promise<void> {
 }
 
 export interface CampaignDraft {
+  /** Listes en plus de listId (envoi unique par contact, Brevo dédoublonne) */
+  extraListIds?: number[]
   name: string
   subject: string
   previewText: string
@@ -107,7 +109,7 @@ export async function createCampaign(d: CampaignDraft): Promise<number> {
       previewText: d.previewText,
       sender: { name: MILO_SENDER, email: senderEmail },
       htmlContent: d.htmlContent,
-      recipients: { listIds: [id] },
+      recipients: { listIds: [...new Set([id, ...(d.extraListIds ?? [])])] },
       scheduledAt: d.scheduledAt,
       inlineImageActivation: false,
     },
