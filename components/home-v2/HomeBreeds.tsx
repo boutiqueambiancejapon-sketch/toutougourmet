@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { Illustration } from '@/components/ui/Illustration'
 import { getArticleSlot } from '@/components/blog/blog-categories'
 import { getBreedBySlug, type Breed } from '@/data/breeds'
+import { RACES } from '@/lib/boutique/facettes'
 
-// @cdc 04-pages — « Par race » (prototype) : 6 races parmi les plus recherchées, vers leurs pages.
+// @cdc 04-pages — « Par race » (prototype) : 6 races en image, puis les autres races les plus cherchées en pastilles (13/12/2026).
 const FEATURED = ['labrador-retriever', 'golden-retriever', 'berger-australien', 'bouledogue-francais', 'border-collie', 'berger-belge-malinois']
 
 export function HomeBreeds() {
@@ -24,6 +25,11 @@ export function HomeBreeds() {
               <span className="text-sm font-semibold">{b.name}</span>
             </Link>
           </li>
+        ))}
+      </ul>
+      <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {RACES.filter(([, slug]) => !FEATURED.includes(slug)).map(([label, slug]) => (
+          <li key={slug}><Link href={`/chien/race/nourriture-${slug}`} className="inline-block whitespace-nowrap rounded-pill border border-line bg-paper px-3.5 py-2 text-sm font-semibold text-ink no-underline hover:underline">{label}</Link></li>
         ))}
       </ul>
     </section>

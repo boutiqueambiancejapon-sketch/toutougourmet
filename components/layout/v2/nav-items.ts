@@ -5,7 +5,7 @@
 import type { ComponentType } from 'react'
 import { IconBook, IconBowl, IconDog, IconHome, IconScan, type IconProps } from '@/components/icons'
 
-export type NavMatch = 'home' | 'guides' | 'races' | 'tools' | 'brands' | 'quiz' | 'scanner' | 'rankings'
+export type NavMatch = 'home' | 'guides' | 'races' | 'tools' | 'brands' | 'quiz' | 'scanner' | 'rankings' | 'shop'
 
 export interface NavItem {
   href: string
@@ -18,6 +18,7 @@ export interface NavItem {
 export const DESKTOP_NAV: NavItem[] = [
   { href: '/scanner', label: 'Scanner', match: 'scanner', icon: IconScan },
   { href: '/meilleures-croquettes', label: 'Classements', match: 'rankings' },
+  { href: '/croquettes-chien', label: 'Boutique', match: 'shop' },
   { href: '/chien', label: 'Guides', match: 'guides' },
   { href: '/chien/race', label: 'Races', match: 'races' },
   { href: '/outils', label: 'Outils', match: 'tools' },
@@ -37,6 +38,7 @@ export const TAB_NAV: NavItem[] = [
 export function matchSection(pathname: string): NavMatch | null {
   if (pathname === '/') return 'home'
   if (pathname.startsWith('/meilleures-')) return 'rankings'
+  if (pathname.startsWith('/croquettes-chien') || pathname.startsWith('/complements-alimentaires-chien') || pathname.startsWith('/accessoires-repas-chien')) return 'shop'
   if (pathname.startsWith('/chien/race')) return 'races'
   if (pathname.startsWith('/chien/marque') || pathname.startsWith('/comparateur') || pathname.startsWith('/comparatifs')) return 'brands'
   if (pathname.startsWith('/chien') || pathname.startsWith('/blog')) return 'guides'
