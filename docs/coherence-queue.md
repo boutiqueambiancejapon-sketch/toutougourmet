@@ -1911,3 +1911,4 @@
 - [ ] `chien-peut-manger-grenade` · nouvel article 2026-12-11
 - [ ] `avis-royal-canin-giant-chiot` · nouvel article 2026-12-13
 - [ ] `fromage-a-macher-chien` · nouvel article 2026-12-13
+- [ ] `complement-alimentaire-chien-senior` · nouvel article 2026-12-14

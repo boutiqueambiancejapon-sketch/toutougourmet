@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-complement-alimentaire-chien-senior',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm senior Beagle (tricolour coat with a greying white muzzle and grey around the eyes, long soft ears, gentle brown eyes) lying relaxed on a light wooden kitchen floor in soft morning daylight, chin resting next to a simple ceramic food bowl of kibble, a small plain glass dropper bottle of golden fish oil with no label beside the bowl, a few golden oil drops glistening on the kibble. No packaging, no logo, no brand name, no text.",
+    composition:
+      "Full frame, subject edge to edge, dog, bowl and bottle filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the bowl or the bottle. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-14 pour l'article complement-alimentaire-chien-senior.",
+  },
+  {
     id: 'art-fromage-a-macher-chien',
     group: 'articles',
     ratio: '3:2',
