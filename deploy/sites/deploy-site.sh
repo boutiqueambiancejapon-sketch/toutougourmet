@@ -80,3 +80,5 @@ ln -sfn "$DEST" "$ROOT/current.new" && mv -T "$ROOT/current.new" "$ROOT/current"
 sudo systemctl restart "site@$NAME"
 ls -1dt "$ROOT"/releases/* | tail -n +3 | xargs -r sudo rm -rf  # cache écrit par l utilisateur sites
 echo "✓ $NAME en ligne : $SHA (port $PORT)"
+# Mise en ligne réussie : les alertes « Mise en ligne bloquée » de ce site sont réglées, on les ferme (14/12/2026).
+sqlite3 -cmd '.timeout 10000' /var/lib/controle/controle.db "UPDATE remontees SET status = 'fermee', closed = $(date +%s)000, reason = 'Réglé : site remis en ligne ($SHA).' WHERE key LIKE 'deploy-$NAME-%' AND status = 'a_trier'" 2>/dev/null || true
