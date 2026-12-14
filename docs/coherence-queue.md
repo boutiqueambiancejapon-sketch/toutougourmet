@@ -1912,3 +1912,4 @@
 - [ ] `avis-royal-canin-giant-chiot` · nouvel article 2026-12-13
 - [ ] `fromage-a-macher-chien` · nouvel article 2026-12-13
 - [ ] `complement-alimentaire-chien-senior` · nouvel article 2026-12-14
+- [ ] `chien-peut-manger-pois-chiches` · nouvel article 2026-12-14

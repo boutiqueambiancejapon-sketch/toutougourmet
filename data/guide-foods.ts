@@ -31,7 +31,7 @@ export const FOOD_FAMILY: Record<string, GuideFamily> = Object.fromEntries([
     'chien-peut-manger-butternut-potiron', 'chien-peut-manger-carottes', 'chien-peut-manger-celeri', 'chien-peut-manger-champignons',
     'chien-peut-manger-chou-fleur', 'chien-peut-manger-choux-de-bruxelles', 'chien-peut-manger-concombre', 'chien-peut-manger-cornichons', 'chien-peut-manger-courgette',
     'chien-peut-manger-endives', 'chien-peut-manger-epinards', 'chien-peut-manger-fenouil', 'chien-peut-manger-haricots-verts',
-    'chien-peut-manger-lentilles', 'chien-peut-manger-navet', 'chien-peut-manger-olives', 'chien-peut-manger-petits-pois',
+    'chien-peut-manger-lentilles', 'chien-peut-manger-navet', 'chien-peut-manger-olives', 'chien-peut-manger-petits-pois', 'chien-peut-manger-pois-chiches',
     'chien-peut-manger-pissenlits', 'chien-peut-manger-poivron', 'chien-peut-manger-radis', 'chien-peut-manger-salade',
     'chien-peut-manger-tomate', 'chien-peut-manger-oignons', 'chien-mange-ail-oignon-urgence', 'chien-mange-poireau-urgence',
     'chien-peut-manger-piment',
