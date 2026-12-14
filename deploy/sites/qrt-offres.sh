@@ -32,7 +32,15 @@ LITERIE=(niches/literie/catalogue.json niches/literie/photos-produits.json publi
 if [[ "$(TZ=Europe/Paris date +%H)" == 00 || "${RELEVE_MLC:-}" == 1 ]] && [[ -x scripts/literie/releve-monlitcabane.sh ]]; then
   bash scripts/literie/releve-monlitcabane.sh || { echo "Relevé Mon Lit Cabane en échec, fichiers literie remis en l'état" >&2; git checkout -q -- "${LITERIE[@]}"; git clean -qfd -- public/images/literie/produits; }
 fi
-git add content/offres/offres.json niches/videoprojecteur/offres.json "${VP_HISTO[@]}" "${LITERIE[@]}"
+# TV Belgique : flux Awin Coolblue BE + Vanden Borre BE, à chaque passage (14/12/2026 : les prix restaient ceux du 13/12).
+# Adresse privée dans ~/.config/toutou/awin-tv-feed.url (jamais affichée).
+TV=()
+if [[ -f scripts/tv-be/flux-awin.py && -s /home/administrator/.config/toutou/awin-tv-feed.url ]]; then
+  if curl -sf --max-time 900 -o "$FEEDS/tv-be.csv.gz.new" "$(cat /home/administrator/.config/toutou/awin-tv-feed.url)" && mv "$FEEDS/tv-be.csv.gz.new" "$FEEDS/tv-be.csv.gz" \
+     && python3 -I scripts/tv-be/flux-awin.py "$FEEDS/tv-be.csv.gz" "$(date +%F)"; then TV=(niches/tv-be/catalogue.json niches/tv-be/offres.json)
+  else echo "Relevé TV Belgique en échec, fichiers TV remis en l'état" >&2; git checkout -q -- niches/tv-be/catalogue.json niches/tv-be/offres.json; fi
+fi
+git add content/offres/offres.json niches/videoprojecteur/offres.json "${VP_HISTO[@]}" "${LITERIE[@]}" "${TV[@]}"
 if git diff --cached --quiet; then echo "Prix inchangés."; exit 0; fi
 git commit -qm "chore(offres): Cdiscount and Fnac prices (twice a day), Mon Lit Cabane feed (nightly)
 
