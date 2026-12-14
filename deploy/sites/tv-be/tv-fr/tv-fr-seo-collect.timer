@@ -1,0 +1,10 @@
+# Créneau calculé par lancer-site.sh : à 15 minutes au moins des autres tâches de nuit planifiées le 2026-12-14.
+[Unit]
+Description=Quelle TV choisir - SEO dashboard collectors, every night
+
+[Timer]
+OnCalendar=*-*-* 03:52:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

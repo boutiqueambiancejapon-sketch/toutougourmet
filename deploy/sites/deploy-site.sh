@@ -34,7 +34,9 @@ if [[ "$SHA" == "$CUR" && "$FORCE" != "--force" ]]; then echo "$NAME déjà à j
 # changement reprend l'écart depuis la version en ligne, rien n'est perdu.
 if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "$SRC" cat-file -e "$CUR^{commit}" 2>/dev/null; then
   CHANGES=$(git -C "$SRC" diff --name-only "$CUR" "origin/$BRANCH")
-  AUTRES=$(git -C "$SRC" ls-tree -d --name-only "origin/$BRANCH" niches/ | sed 's#^niches/##' | grep -vxF -e "$NAME" -e _modele || true)
+  # Niche du site : NEXT_PUBLIC_SITE de son .env (tv-fr et tv-nl partagent la niche tv-be), sinon le nom du site.
+  NICHE=$(grep -m1 '^NEXT_PUBLIC_SITE=' "$ROOT/shared/.env" 2>/dev/null | cut -d= -f2- || true); NICHE=${NICHE:-$NAME}
+  AUTRES=$(git -C "$SRC" ls-tree -d --name-only "origin/$BRANCH" niches/ | sed 's#^niches/##' | grep -vxF -e "$NICHE" -e _modele || true)
   SEUL_AUTRES=1
   while IFS= read -r f; do
     [[ -z "$f" ]] && continue

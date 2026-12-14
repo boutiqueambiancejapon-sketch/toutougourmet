@@ -1,0 +1,15 @@
+# Quelle TV choisir (quelle-tv-choisir.be) : collecte de nuit du tableau de bord SEO (Search Console, notes, audit, inspection).
+# Généré par scripts/usine/lancer-site.sh le 2026-12-14. Compte administrator (clé Search Console, droits SEO de la base).
+[Unit]
+Description=Quelle TV choisir - SEO dashboard collectors
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=administrator
+WorkingDirectory=/srv/sites/tv-fr/current
+EnvironmentFile=/srv/sites/tv-fr/shared/.env
+Nice=15
+TimeoutStartSec=2h
+ExecStart=/usr/bin/bash /srv/sites/tv-fr/current/deploy/seo-collect.sh

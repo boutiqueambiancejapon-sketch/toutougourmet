@@ -1,0 +1,20 @@
+# Welke tv kiezen (welke-tv-kiezen.be) : relevé des visites pour le tableau de bord. Généré par scripts/usine/lancer-site.sh le 2026-12-14.
+[Unit]
+Description=Welke tv kiezen - Caddy log ingestion (dashboard)
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=sites
+Group=sites
+WorkingDirectory=/srv/sites/tv-nl/current
+Environment=INGEST_HOSTS=welke-tv-kiezen.be,www.welke-tv-kiezen.be
+Environment=DATABASE_URL=postgresql:///tvnl?host=/var/run/postgresql
+ExecStartPre=+/bin/sh -c 'test /var/lib/qrt-geo/dbip-country-lite.mmdb -nt /var/lib/toutou-geo/dbip-country-lite.mmdb || install -D -m 0644 /var/lib/toutou-geo/dbip-country-lite.mmdb /var/lib/qrt-geo/dbip-country-lite.mmdb'
+ExecStart=/usr/bin/node scripts/ingest-caddy-logs.mjs
+Nice=10
+SupplementaryGroups=systemd-journal
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
