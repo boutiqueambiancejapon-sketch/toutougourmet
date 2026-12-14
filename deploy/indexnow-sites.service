@@ -1,0 +1,12 @@
+[Unit]
+Description=IndexNow des sites du serveur (hors Toutou) : pages nouvelles ou modifiées
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=administrator
+WorkingDirectory=/home/administrator/Toutou
+ExecStart=/usr/bin/node scripts/indexnow-sites.mjs
+Nice=15
+TimeoutStartSec=20min

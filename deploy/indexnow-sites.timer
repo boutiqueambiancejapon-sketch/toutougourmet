@@ -1,0 +1,9 @@
+[Unit]
+Description=IndexNow des sites du serveur, deux fois par jour (après les mises en ligne)
+
+[Timer]
+OnCalendar=*-*-* 07:20,19:20 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target
