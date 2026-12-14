@@ -37,14 +37,31 @@ if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "
   # Niche du site : NEXT_PUBLIC_SITE de son .env (tv-fr et tv-nl partagent la niche tv-be), sinon le nom du site.
   NICHE=$(grep -m1 '^NEXT_PUBLIC_SITE=' "$ROOT/shared/.env" 2>/dev/null | cut -d= -f2- || true); NICHE=${NICHE:-$NAME}
   AUTRES=$(git -C "$SRC" ls-tree -d --name-only "origin/$BRANCH" niches/ | sed 's#^niches/##' | grep -vxF -e "$NICHE" -e _modele || true)
+  # Prix lus au rendu (14/12/2026, docs/usine/prix-au-rendu.md du moteur) : scripts/usine/donnees.conf liste les fichiers
+  # de relevé et leur niche. « rendu » : fichier de CE site lu au moment de servir, recopié dans la version en ligne sans
+  # reconstruction. Fichier de relevé d'une AUTRE niche (« rendu » ou « build ») : ignoré par ce site.
+  DONNEES=$(git -C "$SRC" show "origin/$BRANCH:scripts/usine/donnees.conf" 2>/dev/null | grep -vE '^\s*(#|$)' || true)
   SEUL_AUTRES=1
+  A_COPIER=()
   while IFS= read -r f; do
     [[ -z "$f" ]] && continue
+    d=$(awk -v f="$f" '$2==f {print $1, $3; exit}' <<<"$DONNEES")
+    if [[ -n "$d" ]]; then
+      if [[ "${d% *}" != "$NICHE" ]]; then continue; fi
+      if [[ "${d#* }" == rendu ]]; then A_COPIER+=("$f"); continue; fi
+      SEUL_AUTRES=0; break
+    fi
     n=$(sed -nE 's#^(niches|public/images|components)/([^/]+)/.*#\2#p' <<<"$f")
     if [[ -z "$n" ]] || ! grep -qxF "$n" <<<"$AUTRES"; then SEUL_AUTRES=0; break; fi
   done <<<"$CHANGES"
   if [[ -n "$CHANGES" && $SEUL_AUTRES == 1 ]]; then
-    echo "$NAME : seuls d'autres sites ont changé depuis $CUR, pas de reconstruction."; exit 0
+    for f in "${A_COPIER[@]}"; do
+      # Écriture dans un fichier voisin puis renommage : le site ne lit jamais un relevé à moitié écrit.
+      git -C "$SRC" show "origin/$BRANCH:$f" >"$ROOT/current/$f.nouveau" && chmod 644 "$ROOT/current/$f.nouveau"
+      if cmp -s "$ROOT/current/$f.nouveau" "$ROOT/current/$f"; then rm -f "$ROOT/current/$f.nouveau"
+      else mv -f "$ROOT/current/$f.nouveau" "$ROOT/current/$f" && echo "$NAME : relevé recopié sans reconstruction ($f)"; fi
+    done
+    echo "$NAME : seuls des relevés ou d'autres sites ont changé depuis $CUR, pas de reconstruction."; exit 0
   fi
 fi
 # Échec de mise en ligne (13/12/2026) : le 13/12, un test fragile a bloqué QRT, vidéoprojecteur et literie pendant 2 h
