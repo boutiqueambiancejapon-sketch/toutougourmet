@@ -41,11 +41,29 @@ if [[ "$FORCE" != "--force" && -d "$SRC/niches" && "$CUR" != none ]] && git -C "
   # de relevé et leur niche. « rendu » : fichier de CE site lu au moment de servir, recopié dans la version en ligne sans
   # reconstruction. Fichier de relevé d'une AUTRE niche (« rendu » ou « build ») : ignoré par ce site.
   DONNEES=$(git -C "$SRC" show "origin/$BRANCH:scripts/usine/donnees.conf" 2>/dev/null | grep -vE '^\s*(#|$)' || true)
+  # Lot 3 (15/12/2026) : un chemin finissant par « / » vaut pour tout le dossier, « /* » pour les fichiers posés
+  # directement dedans (public/images/* : couvertures de QRT, pas public/images/<niche>/). Mode « seul » : texte ou image
+  # d'un seul site, qui reconstruit ce site et jamais les autres (comme « build »).
+  ligne_donnees() {
+    local niche chemin mode
+    while read -r niche chemin mode _; do
+      [[ -z "$chemin" ]] && continue
+      if [[ "$chemin" == */\* ]]; then
+        local dossier=${chemin%\*}
+        [[ "$1" == "$dossier"* && "${1#"$dossier"}" != */* ]] || continue
+      elif [[ "$chemin" == */ ]]; then
+        [[ "$1" == "$chemin"* ]] || continue
+      else
+        [[ "$1" == "$chemin" ]] || continue
+      fi
+      echo "$niche $mode"; return
+    done <<<"$DONNEES"
+  }
   SEUL_AUTRES=1
   A_COPIER=()
   while IFS= read -r f; do
     [[ -z "$f" ]] && continue
-    d=$(awk -v f="$f" '$2==f {print $1, $3; exit}' <<<"$DONNEES")
+    d=$(ligne_donnees "$f")
     if [[ -n "$d" ]]; then
       if [[ "${d% *}" != "$NICHE" ]]; then continue; fi
       if [[ "${d#* }" == rendu ]]; then A_COPIER+=("$f"); continue; fi
