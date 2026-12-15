@@ -96,15 +96,15 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Select Gold Complete Senior Maxi Poulet (select gold complete senior maxi poulet) → avis-select-gold-complete-senior-maxi-poulet
 - [~] Nature's Variety Healthy Grains Mini Adulte (nature's variety healthy grains mini adulte) → déjà couvert par avis-natures-variety-healthy-grains-mini
 - [x] Royal Canin Giant Chiot (royal canin giant chiot) → avis-royal-canin-giant-chiot
-- [ ] Pro Plan Adult Large Robust Everyday (pro plan adult large robust everyday)
-- [ ] Orijen Six Fish (orijen six fish)
-- [ ] Acana Puppy Large Breed (acana puppy large breed)
-- [ ] Hill's Mature Adult Mini (hill's mature adult mini)
-- [ ] Real Nature Wilderness Adulte Pure Chicken (real nature wilderness adulte pure chicken)
-- [ ] Eukanuba Breed Specific Golden Retriever (eukanuba breed specific golden retriever)
-- [ ] Ultima Petit Adulte Poulet (ultima petit adulte poulet)
-- [ ] Select Gold Light Mini Adulte Poulet (select gold light mini adulte poulet)
-- [ ] Nature's Variety No Grain Mini Adulte (nature's variety no grain mini adulte)
+- [~] Pro Plan Adult Large Robust Everyday (pro plan adult large robust everyday) → fiche indexée (pro-plan-adult-large-robust-everyday-nutrition-poulet-et-riz)
+- [~] Orijen Six Fish (orijen six fish) → fiche indexée (orijen-six-fish)
+- [~] Acana Puppy Large Breed (acana puppy large breed) → fiche indexée (acana-puppy-large-breed)
+- [~] Hill's Mature Adult Mini (hill's mature adult mini) → fiche indexée (hills-science-plan-small-mini-mature-adult-au-poulet)
+- [~] Real Nature Wilderness Adulte Pure Chicken (real nature wilderness adulte pure chicken) → fiche indexée (real-nature-wilderness-chien-adulte-pure-chicken)
+- [~] Eukanuba Breed Specific Golden Retriever (eukanuba breed specific golden retriever) → fiche indexée (eukanuba-breed-specific-golden-retriever)
+- [~] Ultima Petit Adulte Poulet (ultima petit adulte poulet) → composition illisible sur la seule fiche Maxi Zoo (1,35 kg), 2026-12-15
+- [~] Select Gold Light Mini Adulte Poulet (select gold light mini adulte poulet) → fiche indexée (select-gold-light-mini-adulte-poulet)
+- [x] Nature's Variety No Grain Mini Adulte (nature's variety no grain mini adulte) → avis-natures-variety-no-grain-mini
 - [ ] Royal Canin Giant Junior (royal canin giant junior)
 - [ ] Pro Plan Adult Medium Sensitive Digestion (pro plan adult medium sensitive digestion)
 - [ ] Orijen Small Breed (orijen small breed)
