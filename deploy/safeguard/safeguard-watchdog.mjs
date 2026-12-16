@@ -14,7 +14,7 @@ const STATE = '/var/lib/safeguard/watchdog.json';
 const LOG = '/var/log/safeguard/safeguard.log';
 const BUILDS = '/var/log/safeguard/builds.log';
 const ALERTS_ENV = '/home/administrator/.config/toutou/alerts.env';
-const T = { mem: 85, memMin: 5, swap: 50, loadX: 2, loadMin: 10, disk: 85, waitMin: 30, holdMin: 45 };
+const T = { mem: 85, memMin: 5, swap: 80, loadX: 2, loadMin: 10, disk: 85, waitMin: 30, holdMin: 45 };
 const now = Date.now();
 const MIN = 60_000;
 
@@ -86,7 +86,9 @@ function held(key, cond, minutes) {
 const mins = (key) => Math.round((now - state.since[key]) / MIN);
 
 if (held('mem', mem.pct > T.mem, T.memMin)) add('memoire', 'urgent', `Mémoire à ${pct(mem.pct)} %`, `Depuis ${mins('mem')} min. Le plus gros : ${topProcess()}.${holders.length ? ` Build en cours : ${holders[0].label}.` : ''}`);
-if (swap.pct > T.swap) add('swap', 'urgent', `Mémoire de secours à ${pct(swap.pct)} %`, `Le serveur manque de mémoire vive (${pct(mem.pct)} % utilisés). Le plus gros : ${topProcess()}.`);
+// Swap plein seul = pages anciennes rangées, pas un manque (16/12/2026 : 23 alertes en 24 h avec 6 Go libres) :
+// alerte seulement si la mémoire vive manque aussi, 10 min de suite.
+if (held('swap', swap.pct > T.swap && mem.pct > 90, 10)) add('swap', 'urgent', `Mémoire de secours à ${pct(swap.pct)} %`, `Le serveur manque de mémoire vive (${pct(mem.pct)} % utilisés). Le plus gros : ${topProcess()}.`);
 if (held('load', load > T.loadX * cpus, T.loadMin)) add('charge', 'veille', 'Processeur saturé', `Charge ${load.toFixed(1).replace('.', ',')} pour ${cpus} cœurs depuis ${mins('load')} min.`);
 if (disk.pct > T.disk) add('disque', 'urgent', `Disque plein à ${pct(disk.pct)} %`, 'Il faut faire de la place.');
 
