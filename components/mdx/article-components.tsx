@@ -13,6 +13,7 @@ import { BrandCTA } from '@/components/marques/BrandCTA'
 import { BreedBrandCompare, BrandGroup, BrandRow } from '@/components/race/BreedBrandCompare'
 import { ArticleSignupInvite } from '@/components/cro/ArticleSignupInvite'
 import { ToolCta } from '@/components/article/ToolCta'
+import { SourceCitable } from '@/components/article/SourceCitable'
 import { HealthPicks } from '@/components/article/HealthPicks'
 import { ProductPicks, ProductPick } from '@/components/article/ProductPicks'
 import { MeilleuresAlternatives } from '@/components/article/MeilleuresAlternatives'
@@ -42,6 +43,7 @@ export const articleMdxComponents = {
   BodyImage,
   ArticleSignupInvite,
   ToolCta,
+  SourceCitable,
   GuideTop,
   SitterSheetCta,
   ArticleFormula,
