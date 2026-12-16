@@ -315,6 +315,7 @@ Sur la branche de production, ces composants n'existent pas encore : la tâche q
 ```
 
 - `SizeTable` rend un vrai tableau (légende, en-têtes) ; sur mobile, chaque ligne devient une carte. `frequency` et `detail` sont facultatifs : la colonne n'apparaît que si une ligne la remplit. `amountLabel`, `frequencyLabel` et `detailLabel` changent les en-têtes.
+- `SourceCitable` (16/12/2026) : bloc « source citable » autour d'un tableau ou d'un graphique de nos propres données (notes, prix relevés, rations). Au moins un par nouvel article. Attributs : `id`, `title`, `description`, `path` (adresse de la page), `updated` (date du relevé, AAAA-MM-JJ). Il affiche « Données relevées le … », les boutons Copier le tableau / Intégrer / Citer et un JSON-LD Dataset sous licence CC BY 4.0.
 - `Step urgent` met l'étape d'appel en avant. Le titre d'une étape est une action à l'impératif.
 - `PoisonCenters` affiche le CNITV et le CAPAE-Ouest en liens `tel:` (données : `data/poison-centers.ts`).
 - La FAQ reste `<FaqList>` / `<FaqItem question="…">` : le JSON-LD FAQPage est généré à partir de ces balises (liens et gras retirés du texte).
