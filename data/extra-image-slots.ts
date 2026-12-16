@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-pro-plan-vs-hills',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Bernese Mountain Dog (tricolor coat: black body, rust markings on cheeks and legs, white chest blaze and white muzzle, thick glossy fur) lying relaxed on a light wooden floor in soft daylight, between two plain white ceramic bowls filled with small round brown dry kibbles, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no bag, no box, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and the two bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-16 pour l'article pro-plan-vs-hills.",
+  },
+  {
     id: 'art-chien-mange-nougat',
     group: 'articles',
     ratio: '3:2',
