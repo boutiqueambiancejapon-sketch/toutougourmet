@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-maigrit-perte-de-poids',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'green',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Border Collie (black and white medium-length coat, white blaze and white chest, soft brown eyes, semi-erect ears) standing calmly on a flat grey veterinary floor scale with a blank screen, in a bright clean room with soft daylight, looking at the viewer with a gentle closed-mouth expression. Mouth closed. No humans, no packaging, no logo, no brand name, no writing, no numbers on the scale.',
+    composition:
+      'Full frame, subject edge to edge, dog and scale filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the scale. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-16 pour l'article chien-maigrit-perte-de-poids.",
+  },
+  {
     id: 'art-pro-plan-vs-hills',
     group: 'articles',
     ratio: '3:2',

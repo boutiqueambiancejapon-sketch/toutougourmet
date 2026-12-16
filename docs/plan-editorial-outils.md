@@ -360,18 +360,18 @@ Validé par le propriétaire (2026-11-07) : un client Dog Chef rapporte 50 €, 
 ## Ration (`ration`)
 
 - [x] Combien de croquettes pour un chien de 10 kg (puis 5, 20, 30 kg : un article par poids si la demande existe) → combien-croquettes-chien-10-kg
-- [ ] Combien de repas par jour pour un chien adulte
-- [ ] Mon chien a toujours faim : ration trop faible ou habitude
-- [ ] Ration d'un chien stérilisé : de combien baisser
-- [ ] Mélanger croquettes et pâtée : comment calculer la ration
-- [ ] Ration d'un chien sportif ou de travail en saison
-- [ ] Ration d'une chienne gestante ou allaitante
+- [~] Combien de repas par jour pour un chien adulte → combien-fois-par-jour-donner-manger-chien
+- [~] Mon chien a toujours faim : ration trop faible ou habitude → chien-toujours-faim-causes-solutions
+- [~] Ration d'un chien stérilisé : de combien baisser → croquettes-chien-sterilise (section quantité)
+- [~] Mélanger croquettes et pâtée : comment calculer la ration → quelle-quantite-patee-chien-par-jour (section ration mixte)
+- [~] Ration d'un chien sportif ou de travail en saison → alimentation-chien-sportif-avant-apres-effort
+- [~] Ration d'une chienne gestante ou allaitante → alimentation-chienne-gestante-allaitante
 
 ## Poids idéal (`poids`)
 
 - [x] Poids idéal d'un chien : comment savoir s'il est trop gros (note d'état corporel) → comment-savoir-si-chien-trop-gros
-- [ ] Mon chien a grossi après la stérilisation
-- [ ] Perte de poids soudaine chez le chien : quand s'inquiéter
+- [~] Mon chien a grossi après la stérilisation → croquettes-chien-sterilise (section prise de poids)
+- [x] Perte de poids soudaine chez le chien : quand s'inquiéter → chien-maigrit-perte-de-poids
 - [ ] Faire grossir un chien trop maigre sans le rendre malade
 - [ ] Courbe de croissance du chiot : poids adulte selon la race
 - [ ] Peser son chien à la maison sans balance pour animaux
