@@ -158,11 +158,13 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'chien-mange-nougat': 'art-chien-mange-nougat',
   'avis-natures-variety-no-grain-mini': 'art-avis-natures-variety-no-grain-mini',
   'fromage-a-macher-chien': 'art-fromage-a-macher-chien',
   'avis-royal-canin-giant-chiot': 'art-avis-royal-canin-giant-chiot',
   'croquettes-chiot-petite-race': 'art-croquettes-chiot-petite-race',
   'royal-canin-vs-hills': 'art-royal-canin-vs-hills',
+  'pro-plan-vs-hills': 'art-pro-plan-vs-hills',
   'chien-mange-sel-urgence': 'art-chien-mange-sel-urgence',
   'avis-royal-canin-dermacomfort-mini': 'art-avis-royal-canin-dermacomfort-mini',
   'chien-peut-manger-dattes': 'art-chien-peut-manger-dattes',

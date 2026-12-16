@@ -1914,3 +1914,5 @@
 - [ ] `complement-alimentaire-chien-senior` · nouvel article 2026-12-14
 - [ ] `chien-peut-manger-pois-chiches` · nouvel article 2026-12-14
 - [ ] `avis-natures-variety-no-grain-mini` · nouvel article 2026-12-15
+- [ ] `chien-mange-nougat` · nouvel article 2026-12-15
+- [ ] `pro-plan-vs-hills` · nouvel article 2026-12-16

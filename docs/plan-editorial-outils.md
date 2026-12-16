@@ -264,7 +264,7 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Quelles croquettes choisir chez Maxi Zoo (croquettes maxi zoo chien) → quelles-croquettes-choisir-maxi-zoo
 - [x] Orijen ou Acana : quelles différences (orijen ou acana) → orijen-vs-acana
 - [x] Royal Canin ou Hill's : lequel choisir (royal canin ou hills) → royal-canin-vs-hills
-- [ ] Pro Plan ou Hill's : lequel choisir (hill's ou proplan)
+- [x] Pro Plan ou Hill's : lequel choisir (hill's ou proplan) → pro-plan-vs-hills
 - [ ] Select Gold, Real Nature, Premiere : quelles différences entre les marques de Maxi Zoo (croquettes maxi zoo select gold, wilderness)
 - [ ] Eukanuba ou Pro Plan : lequel choisir (eukanuba ou proplan)
 - [ ] Edgard & Cooper ou Royal Canin : lequel choisir (edgard cooper vs royal canin)

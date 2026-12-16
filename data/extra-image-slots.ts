@@ -16,6 +16,34 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-pro-plan-vs-hills',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      'A calm, healthy adult Bernese Mountain Dog (tricolor coat: black body, rust markings on cheeks and legs, white chest blaze and white muzzle, thick glossy fur) lying relaxed on a light wooden floor in soft daylight, between two plain white ceramic bowls filled with small round brown dry kibbles, looking at the viewer with a gentle closed-mouth expression. Mouth closed, not eating. No humans, no packaging, no bag, no box, no logo, no brand name, no writing, no numbers.',
+    composition:
+      'Full frame, subject edge to edge, dog and the two bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.',
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-16 pour l'article pro-plan-vs-hills.",
+  },
+  {
+    id: 'art-chien-mange-nougat',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Cavalier King Charles Spaniel (Blenheim coat: chestnut and white, long silky feathered ears, large dark round eyes) lying relaxed on a light wooden floor in soft winter daylight, next to a small plain wooden board holding a few cut pieces of white French nougat studded with whole almonds and green pistachios. Mouth closed, not eating, looking at the viewer with a gentle expression. No humans, no packaging, no wrapper, no box, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, dog and board filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the nougat or the board. Exactly 8 small confetti and one small orange star, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti', 'sparkle'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-15 pour l'article chien-mange-nougat.",
+  },
+  {
     id: 'art-avis-natures-variety-no-grain-mini',
     group: 'articles',
     ratio: '3:2',
