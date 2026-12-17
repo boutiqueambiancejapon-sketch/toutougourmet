@@ -1917,3 +1917,4 @@
 - [ ] `chien-mange-nougat` · nouvel article 2026-12-15
 - [ ] `pro-plan-vs-hills` · nouvel article 2026-12-16
 - [ ] `chien-maigrit-perte-de-poids` · nouvel article 2026-12-16
+- [ ] `avis-royal-canin-giant-junior` · nouvel article 2026-12-17

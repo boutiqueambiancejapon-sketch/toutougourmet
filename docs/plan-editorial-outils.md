@@ -105,7 +105,7 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Ultima Petit Adulte Poulet (ultima petit adulte poulet) → composition illisible sur la seule fiche Maxi Zoo (1,35 kg), 2026-12-15
 - [~] Select Gold Light Mini Adulte Poulet (select gold light mini adulte poulet) → fiche indexée (select-gold-light-mini-adulte-poulet)
 - [x] Nature's Variety No Grain Mini Adulte (nature's variety no grain mini adulte) → avis-natures-variety-no-grain-mini
-- [ ] Royal Canin Giant Junior (royal canin giant junior)
+- [x] Royal Canin Giant Junior (royal canin giant junior) → avis-royal-canin-giant-junior
 - [ ] Pro Plan Adult Medium Sensitive Digestion (pro plan adult medium sensitive digestion)
 - [ ] Orijen Small Breed (orijen small breed)
 - [ ] Acana Senior (acana senior)

@@ -163,6 +163,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'avis-natures-variety-no-grain-mini': 'art-avis-natures-variety-no-grain-mini',
   'fromage-a-macher-chien': 'art-fromage-a-macher-chien',
   'avis-royal-canin-giant-chiot': 'art-avis-royal-canin-giant-chiot',
+  'avis-royal-canin-giant-junior': 'art-avis-royal-canin-giant-junior',
   'croquettes-chiot-petite-race': 'art-croquettes-chiot-petite-race',
   'royal-canin-vs-hills': 'art-royal-canin-vs-hills',
   'pro-plan-vs-hills': 'art-pro-plan-vs-hills',

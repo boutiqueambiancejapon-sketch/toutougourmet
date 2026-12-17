@@ -14,6 +14,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   'real nature|croquettes country selection pour chien adulte scandinavia saumon et renne': '/chien/avis-marques/avis-real-nature-country-selection-scandinavia',
   'royal canin|dermacomfort mini': '/chien/avis-marques/avis-royal-canin-dermacomfort-mini',
   'royal canin|giant chiot croquettes chien': '/chien/avis-marques/avis-royal-canin-giant-chiot',
+  'royal canin|giant junior croquettes chien': '/chien/avis-marques/avis-royal-canin-giant-junior',
   'royal canin|chihuahua puppy': '/chien/avis-marques/avis-royal-canin-chihuahua-puppy',
   'select gold|complete croquettes chien adulte medium poulet': '/chien/avis-marques/avis-select-gold-complete-adulte-medium-poulet',
   'select gold|complete croquettes chien senior maxi poulet': '/chien/avis-marques/avis-select-gold-complete-senior-maxi-poulet',
