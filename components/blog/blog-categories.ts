@@ -167,6 +167,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'avis-royal-canin-giant-junior': 'art-avis-royal-canin-giant-junior',
   'croquettes-chiot-petite-race': 'art-croquettes-chiot-petite-race',
   'royal-canin-vs-hills': 'art-royal-canin-vs-hills',
+  'eukanuba-vs-pro-plan': 'art-eukanuba-vs-pro-plan',
   'pro-plan-vs-hills': 'art-pro-plan-vs-hills',
   'chien-mange-sel-urgence': 'art-chien-mange-sel-urgence',
   'avis-royal-canin-dermacomfort-mini': 'art-avis-royal-canin-dermacomfort-mini',

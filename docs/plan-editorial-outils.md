@@ -265,8 +265,8 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Orijen ou Acana : quelles différences (orijen ou acana) → orijen-vs-acana
 - [x] Royal Canin ou Hill's : lequel choisir (royal canin ou hills) → royal-canin-vs-hills
 - [x] Pro Plan ou Hill's : lequel choisir (hill's ou proplan) → pro-plan-vs-hills
-- [ ] Select Gold, Real Nature, Premiere : quelles différences entre les marques de Maxi Zoo (croquettes maxi zoo select gold, wilderness)
-- [ ] Eukanuba ou Pro Plan : lequel choisir (eukanuba ou proplan)
+- [~] Select Gold, Real Nature, Premiere : quelles différences entre les marques de Maxi Zoo (croquettes maxi zoo select gold, wilderness) → quelles-croquettes-choisir-maxi-zoo (déjà couvert : tableau des marques maison et liens vers leurs avis)
+- [x] Eukanuba ou Pro Plan : lequel choisir (eukanuba ou proplan) → eukanuba-vs-pro-plan
 - [ ] Edgard & Cooper ou Royal Canin : lequel choisir (edgard cooper vs royal canin)
 - [ ] Croquettes hypoallergéniques pour chien : avis et lecture de l'étiquette (croquettes hypoallergéniques chien avis)
 - [ ] Eukanuba ou Hill's : lequel choisir (eukanuba ou hill's)

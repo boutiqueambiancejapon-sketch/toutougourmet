@@ -1919,3 +1919,4 @@
 - [ ] `chien-maigrit-perte-de-poids` · nouvel article 2026-12-16
 - [ ] `avis-royal-canin-giant-junior` · nouvel article 2026-12-17
 - [ ] `chien-peut-manger-moules` · nouvel article 2026-12-17
+- [ ] `eukanuba-vs-pro-plan` · nouvel article 2026-12-18
