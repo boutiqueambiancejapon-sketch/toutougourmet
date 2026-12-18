@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-saucisson',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Beagle (tricolour short coat, white muzzle and chest, long soft brown ears, dark brown eyes) sitting calmly on a light wooden floor next to a low wooden coffee table holding a small wooden cutting board with a whole dry French saucisson sausage (white bloom on the skin) and a few thin round slices, looking at the viewer with a gentle closed-mouth expression, in a bright cosy living room with soft daylight. Mouth closed. No humans, no packaging, no logo, no brand name, no writing, no knife.",
+    composition:
+      "Full frame, subject edge to edge, dog and cutting board filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the sausage or the board. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-18 pour l'article chien-peut-manger-saucisson.",
+  },
+  {
     id: 'art-eukanuba-vs-pro-plan',
     group: 'articles',
     ratio: '3:2',
