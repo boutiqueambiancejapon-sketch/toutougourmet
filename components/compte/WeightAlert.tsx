@@ -14,7 +14,7 @@ import { OfferCard, PARTNER_NOTICE } from './OfferCard'
 const pct = (v: number) => `${v > 0 ? '+' : '−'}${String(Math.abs(v)).replace('.', ',')} %`
 
 export function WeightAlert({ dog, trend }: { dog: Dog; trend: WeightTrend }) {
-  const facts = `${pct(trend.pct)} en ${trend.days} jours, de ${formatKg(trend.from.weightKg)} à ${formatKg(trend.to.weightKg)}.`
+  const facts = `${pct(trend.pct)} en ${trend.days} jour${trend.days > 1 ? 's' : ''}, de ${formatKg(trend.from.weightKg)} à ${formatKg(trend.to.weightKg)}.`
   if (trend.kind === 'loss') {
     return (
       <section aria-labelledby="alerte-poids" className="flex flex-col gap-2 rounded-card border-2 border-ink bg-amber-bg p-4">
