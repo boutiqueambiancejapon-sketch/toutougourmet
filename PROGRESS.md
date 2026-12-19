@@ -563,3 +563,10 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `/carnet-de-sante-chien` : pastille « Bientôt » retirée des rappels, comparatif « oui ». Carnet partagé et famille gardent la pastille.
 - Compte de capture fictif (chien « Pixel ») : capture-jules@toutou-gourmet.com, mot de passe dans /tmp/jules-cap/pw.txt (hors dépôt, régénérable).
 - Reste : morceau 4 (carnet partagé), morceau 5 (famille et maîtres). Tests : `scripts/test-rappels.ts`.
+
+## 2026-12-19 : accueil du chien fidèle à la maquette (Jules, dev)
+- Demande du propriétaire : `/compte/chien/<id>` refait comme toutou-v3/compte.html#accueil. Espace compte élargi à 1 400 px ; fiche du chien à gauche (290 px), grille 2 × 2 à droite (Quêtes de la semaine, Rappels, « Ce que mange [chien] », Poids avec courbe et pesée en tiroir), bandeau « Le guide du mois » (même choix que la lettre mensuelle), rangée de 3 graphiques. Sous 1 180 px la fiche passe au-dessus, en largeur.
+- Graphiques en données réelles seulement : coût par jour sur 30 jours (prix Maxi Zoo relevés × ration, `lib/server/cost-history.ts`), scans par semaine, points par semaine. La maquette montrait « friandises par semaine » : non suivi en base, remplacé par les scans.
+- Photo du chien : plus jamais la mascotte. Initiale sur fond crème + « Ajouter sa photo » ; envoi réduit dans le navigateur puis recadré en 640 px WebP (`app.dog_photo`, migration 0024, route `/api/compte/chien/<id>/photo` réservée au maître).
+- Barre latérale dans l'ordre de la maquette (Accueil, Ration, Scanner, Rappels et soins, Poids, Carnet partagé, Famille et maîtres, Garde, Milo) ; carnet et famille sans lien, marqués « bientôt ». « Mon compte » plus petit en bas. Gamelle vide : un seul bouton « Scanner son paquet ».
+- Non touché : alerte de poids sous 7 jours, niveau 1 « Débutant ». Reste du lot 3 : morceau 4 (carnet partagé), morceau 5 (famille et maîtres).
