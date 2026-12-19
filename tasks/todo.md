@@ -278,3 +278,39 @@ Modulaire pour 10minlanguages et QRT : `lib/seo-dash/config.ts` (propre au site)
 - [x] Fiche : bouton « Voir sur Amazon » (page exacte du produit, plus la recherche) à côté de Maxi Zoo, prix et prix au kilo datés ; « Prix le plus bas » sur le moins cher au kilo, seulement si les deux prix au kilo sont connus. Mention Partenaire Amazon et date/heure du prix.
 - [x] Liens Amazon des articles (`data/health-picks.ts`, `os-poulet-chien-danger`) : page exacte du produit.
 - 28/11 : en ligne. Relevé `toutou-amazon.timer` à 3 h 20 ; Amazon limite le débit des comptes à peu de ventes, le relevé attend et reprend (les fiches jamais relevées d'abord). Badge « Prix le plus bas » seulement pour deux sacs de même poids ; pas de prix au kilo pour un lot ou un poids douteux. Articles santé : 4 liens exacts (Renal, k/d, Cardiac, Gastrointestinal Low Fat) ; h/d et NeuroCare restent en recherche (introuvable ou indisponible).
+
+## Chantier V3 : Toutou devient le carnet du chien (plan unique, 19/12/2026)
+
+Objectif : plus de comptes actifs (16 comptes, 11 chiens aujourd'hui), plus de ventes Dog Chef (2-3/mois pour 24 clics), plus de revenu par 100 visites.
+Chiffres de départ (30 j) : 6 567 pages vues, 160 clics marchands, 31 clics sur l'invitation compte pour 5 964 affichages, 21 scans sur 31 « introuvable ».
+
+### Ce qu'on change partout (gabarit)
+- Ordinateur : colonne de droite fixe sur toutes les pages publiques (profil du chien, scanner, alerte prix, Dog Chef quand le sujet s'y prête). Fini les pages centrées qui font « mobile ».
+- Une seule FAQ par page, en bas. Pages plus courtes : réponse en haut, un bloc visuel par section.
+- Chaque outil et chaque fonction du compte a sa page publique qui vise une recherche Google et s'utilise sans compte ; le compte sert à enregistrer.
+- Dog Chef montré au bon moment : résultat du test, chien difficile, digestion, page « Dog Chef ou croquettes » par race, colonne de droite des pages croquettes.
+
+### Écrans à valider (une seule validation, puis construction par lots)
+| Écran | Maquette | État |
+|---|---|---|
+| Home réorganisée + mise en avant du compte et de Dog Chef | toutou-v3/da-home.html | à refaire avec le CRO compte |
+| Page publique « compte gratuit » (ce que fait le compte) | à faire | à faire |
+| Scanner en cascade (page publique + résultat, ordinateur) | toutou-v3/index.html#scanner | à refaire en vraie page |
+| Boutique (rayon croquettes) | à faire | à faire |
+| Fiche produit Maxi Zoo / Amazon + alerte prix | toutou-v3/index.html#fiche | à valider |
+| Gabarits article, outil, hub de race, noms, promos, pas cher | toutou-v3/public.html | à valider |
+| Espace compte (barre à gauche, carnet, famille, copains, garde, rappels, anniversaire, carte) | toutou-v3/compte.html | à valider |
+| Guide PDF du mois | toutou-v3/guide-shiba-hiver.pdf | à valider |
+| Secret santa canin, bibliothèque | toutou-v3/index.html | à valider |
+
+### Ordre de construction après validation
+1. Gabarit avec colonne de droite + home + page compte gratuit.
+2. Scanner en cascade + alertes prix Maxi Zoo / Amazon.
+3. Espace compte (profil, carnet, famille, rappels) et e-mails de rappel.
+4. Pages publiques des outils, hubs de race, boutique.
+5. Secret santa, anniversaire, copains, bibliothèque et guide du mois.
+Plus tard : Premium (vers 300 comptes actifs, CGV d'abord), espace vétérinaire en pilote gratuit.
+
+### Déjà fait le 19/12
+- Menu ordinateur sans « Marques », chevauchement grand écran corrigé.
+- Titres Google de la boutique sans compteur (question + prix réel au kilo).
