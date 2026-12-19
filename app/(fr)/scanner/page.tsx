@@ -5,7 +5,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbNav } from '@/components/ui/BreadcrumbNav'
-import { FaqItem, FaqList } from '@/components/article/Faq'
 import { OtherTools } from '@/components/outils/OtherTools'
 import { CarbsSection } from '@/components/scanner/CarbsSection'
 import { CompositionGuide } from '@/components/scanner/CompositionGuide'
@@ -72,7 +71,13 @@ export default function ScannerPage() {
 
         <RankingLinks />
 
-        <div className="flex flex-col gap-3">
+        <TopRated />
+
+        <section aria-labelledby="faq" className="flex flex-col gap-3">
+          {/* Une seule FAQ sur la page (propriétaire, 19/12/2026) : méthode et questions générales dans le même bloc. */}
+          <h2 id="faq" className="m-0 font-display text-2xl font-black text-ink">
+            Questions fréquentes sur le scanner
+          </h2>
           <p className="m-0 text-[15px] leading-relaxed text-ink-2">1. Tu scannes. 2. On lit la composition. 3. Tu as la note et ce qu&apos;elle veut dire.</p>
           <MethodDetails id="comment" title={'Comment analyser les croquettes, la pâtée ou les friandises de ton chien ?'}>
             <HowItWorks />
@@ -101,20 +106,14 @@ export default function ScannerPage() {
           <MethodDetails id="patee-friandise" title={'Comment juger la composition d’une pâtée ou d’une friandise ?'}>
             <ScannerGuides />
           </MethodDetails>
-          <TopRated />
-        </div>
+          {faq.map((item, i) => (
+            <MethodDetails key={item.question} id={`faq-${i + 1}`} title={item.question}>
+              <p className="m-0">{item.answer}</p>
+            </MethodDetails>
+          ))}
+        </section>
 
-        <section aria-labelledby="faq" className="flex flex-col">
-          <h2 id="faq" className="m-0 font-display text-2xl font-black text-ink">
-            Questions fréquentes sur le scanner
-          </h2>
-          <FaqList>
-            {faq.map((item) => (
-              <FaqItem key={item.question} question={item.question}>
-                <p className="m-0">{item.answer}</p>
-              </FaqItem>
-            ))}
-          </FaqList>
+        <div className="flex flex-col">
           <p className="m-0 text-sm leading-relaxed text-ink-2">
             {'Yuka ne note pas les aliments pour animaux : '}
             <Link href="/scanner/alternative-yuka-animaux" className="font-semibold text-orange-ink underline underline-offset-2">
@@ -126,7 +125,7 @@ export default function ScannerPage() {
             </Link>
             .
           </p>
-        </section>
+        </div>
 
         <OtherTools current="scanner" />
       </div>
