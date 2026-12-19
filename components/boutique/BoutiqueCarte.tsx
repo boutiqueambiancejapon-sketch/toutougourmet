@@ -45,7 +45,7 @@ export function BoutiqueCarte({ recipe, remisePartenaire, offre, jour }: Props) 
         <span className="text-[13px] text-ink-3">{displayBrand(recipe.brand)}</span>
         <h3 className="m-0 text-[14.5px] font-bold leading-snug text-ink sm:text-base">{displayName(recipe.name)}</h3>
         <p className="m-0 hidden text-[13.5px] text-ink-2 sm:block">{[first ? `1er ingrédient : ${first}` : null, recipe.protein !== null ? `${pct(recipe.protein)} de protéines` : null].filter(Boolean).join(' · ')}</p>
-        {jour ? <span className="hidden self-start rounded-lg bg-cream-2 px-2 py-1 text-[13px] text-ink-2 sm:inline-block">{`${euros(jour)} par jour pour un chien de 10 kg`}</span> : null}
+        {jour ? <span className="hidden self-start whitespace-nowrap rounded-lg bg-cream-2 px-2 py-1 text-[13px] text-ink-2 sm:inline-block">{`${euros(jour)} par jour pour 10 kg`}</span> : null}
         <div className="mt-auto border-t border-line pt-2">
           {prix ? (
             <>
@@ -60,15 +60,15 @@ export function BoutiqueCarte({ recipe, remisePartenaire, offre, jour }: Props) 
             <p className="m-0 text-[15px] text-ink">{`Prix du jour sur le site ${court(recipe.buy?.store ?? 'du marchand')}`}</p>
           )}
           {a && amazonAPart ? (
-            <a href={toGo(a.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="boutique-produit-amazon" className="text-[12.5px] !text-ink-3 underline">
-              {`Amazon : ${euros(a.prix!)}${a.prixKg !== null ? ` · ${euros(a.prixKg)}/kg` : ''}${a.releve ? `, ${releveAmazon(a.releve)}` : ''}`}
+            <a href={toGo(a.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="boutique-produit-amazon" className="block text-[12.5px] leading-snug !text-ink-3 !no-underline hover:!underline">
+              {`Amazon : ${euros(a.prix!)}`}{a.prixKg !== null ? <span className="hidden sm:inline">{` · ${euros(a.prixKg)}/kg`}</span> : null}{a.releve ? `, ${releveAmazon(a.releve)}` : ''}
             </a>
           ) : null}
         </div>
-        <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+        <div className="mt-1.5 flex flex-col gap-2">
           {recipe.buy ? (
-            <a href={toGo(recipe.buy.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="boutique-produit" className="min-w-0 flex-1 truncate whitespace-nowrap rounded-control bg-orange px-2 py-2.5 text-center text-[13.5px] font-bold !text-ink !no-underline shadow-[2px_2px_0_var(--ink)] hover:!underline sm:text-sm">
-              {`Voir chez ${court(recipe.buy.store)}`}
+            <a href={toGo(recipe.buy.href)} rel="sponsored nofollow noopener" target="_blank" data-cta="boutique-produit" className="truncate whitespace-nowrap rounded-control bg-orange px-2 py-2.5 text-center text-[13.5px] font-bold !text-ink !no-underline shadow-[2px_2px_0_var(--ink)] hover:!underline sm:text-sm">
+              {court(recipe.buy.store).length > 10 ? <><span className="sm:hidden">Voir l&apos;offre</span><span className="hidden sm:inline">{`Voir chez ${court(recipe.buy.store)}`}</span></> : `Voir chez ${court(recipe.buy.store)}`}
             </a>
           ) : null}
           <Link href={recipe.href} className="whitespace-nowrap rounded-control border border-ink bg-paper px-2.5 py-2 text-center text-[13.5px] font-semibold !text-ink !no-underline hover:!underline sm:text-sm">Fiche et note</Link>

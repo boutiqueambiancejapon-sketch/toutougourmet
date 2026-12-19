@@ -72,7 +72,7 @@ export function BoutiquePanneau({ etat, set, groupes, marques, marchands, avecKg
   return (
     <div className="flex flex-col gap-4">
       {avecPromo ? (
-        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-box bg-amber-bg px-3 font-bold text-ink">
+        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-box bg-amber-bg px-3 text-[15px] font-bold whitespace-nowrap text-ink">
           En promo aujourd&apos;hui
           <input type="checkbox" checked={etat.promo} onChange={() => set({ ...etat, promo: !etat.promo })} className={CASE} />
         </label>
