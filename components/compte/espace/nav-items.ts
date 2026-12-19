@@ -10,6 +10,7 @@ import {
   IconScan,
   IconHeart,
   IconNotebook,
+  IconPaw,
   IconTag,
   IconUsers,
   type IconProps,
@@ -79,6 +80,7 @@ export const ACCOUNT_ITEMS: AccountNavItem[] = [
   { href: '/compte', label: "Vue d'ensemble", short: 'Compte', Icon: IconHome, match: (p) => p === '/compte' },
   { href: '/compte/chiens', label: 'Mes chiens', short: 'Chiens', Icon: IconDog, match: (p) => p === '/compte/chiens' || p === '/compte/chien/nouveau' },
   { href: '/compte/scans', label: 'Mes scans', short: 'Scans', Icon: IconScan, match: (p) => p.startsWith('/compte/scans') },
+  { href: '/compte/secret-santa', label: 'Secret santa', short: 'Santa', Icon: IconPaw, match: (p) => p.startsWith('/compte/secret-santa') },
   { href: '/compte/offres', label: 'Offres', short: 'Offres', Icon: IconTag, match: (p) => p.startsWith('/compte/offres') },
   { href: '/compte/reglages', label: 'Réglages', short: 'Réglages', Icon: IconGear, match: (p) => p.startsWith('/compte/reglages') || p.startsWith('/compte/supprimer') },
 ]

@@ -1,9 +1,9 @@
-import { IconBars, IconBowl, IconCake, IconCalendar, IconTag, IconClipboard, IconCoins, IconHeart, IconScale, IconScan, IconTarget, type IconProps } from '@/components/icons'
+import { IconBars, IconBowl, IconCake, IconCalendar, IconTag, IconClipboard, IconCoins, IconHeart, IconPaw, IconScale, IconScan, IconTarget, type IconProps } from '@/components/icons'
 
 // @cdc 04-pages — liste des outils, partagée par le hub /outils et la rubrique « Autres outils »
 // en bas de chaque page outil. Chaque outil est présenté par la question à laquelle il répond.
 
-export type ToolSlug = 'ration' | 'age' | 'poids' | 'budget' | 'cout' | 'bien-nourri' | 'scanner' | 'quiz' | 'fiche-de-garde' | 'noms' | 'vaccins'
+export type ToolSlug = 'ration' | 'age' | 'poids' | 'budget' | 'cout' | 'bien-nourri' | 'scanner' | 'quiz' | 'fiche-de-garde' | 'noms' | 'vaccins' | 'secret-santa'
 
 export interface ToolEntry {
   slug: ToolSlug
@@ -70,6 +70,14 @@ export const TOOLS: ToolEntry[] = [
     name: 'Noms de chien',
     detail: 'Des idées par sexe, style, race et lettre du LOF.',
     Icon: IconTag,
+  },
+  {
+    slug: 'secret-santa',
+    href: '/outils/secret-santa-chien',
+    question: 'Qui offre un cadeau à qui\u00a0?',
+    name: 'Secret santa des chiens',
+    detail: 'Tirage au sort entre 3 chiens ou plus, un lien secret par maître.',
+    Icon: IconPaw,
   },
   {
     slug: 'age',
