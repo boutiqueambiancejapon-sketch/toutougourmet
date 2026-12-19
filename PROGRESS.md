@@ -599,3 +599,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - Vérifié en ligne (release 8d69b78e) : invitation créée, acceptée par un second compte fictif (capture-jules2@toutou-gourmet.com, chien « Biscotte »), carte visible chez Pixel, captures 1440 et 390 px, boutons sur une ligne. Le secret santa (lot 5a) est aussi en ligne : /outils/secret-santa-chien répond 200.
 - Écart à la maquette : pas de lien « liste d'envies » ni « livre d'or » sur le prochain anniversaire (viendront avec le morceau anniversaire) ; l'usage « Anniversaires » ne promet pas encore d'e-mail.
 - Reste du lot 5 : anniversaire `/k/<prenom>` + e-mail J-7, carte d'identité story, bibliothèque + guide PDF.
+
+## 2026-12-19 — Accueil du chien fidèle à la maquette
+- Page `/compte/chien/<id>` comparée à `compte.html#accueil` à 1440 et 390 px. Titres des 3 graphiques en DM Sans (la classe `font-sans` n'existe pas dans la charte : police système), blocs d'une même rangée à la même hauteur. Fusion 8e36c057.

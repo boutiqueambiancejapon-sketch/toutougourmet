@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-19 23 h 50 — Jules (dev)
+- Accueil du chien comparé à la maquette (compte.html#accueil) à 1440 et 390 px : fiche à gauche, grille 2 × 2, guide du mois, 3 graphiques, « Ajouter sa photo », barre dans l'ordre de la maquette, un seul bouton « Scanner son paquet » : déjà en ligne.
+- Corrigé (65a7a062, fusion 8e36c057) : titres des graphiques en police système (`font-sans` absent de la charte, remplacé par `font-body`) ; blocs d'une même rangée à la même hauteur, comme la maquette.
+- Captures : /tmp/jules-cap/acc/ (live et maquette). Étiquette : sauvegarde-2026-12-19-compte-accueil-fidele.
+- Reste (Jules) : anniversaire, carte d'identité story, bibliothèque. `font-sans` reste dans CarnetSections, HomeBandeaux, DogChefBandeau.
+
 ## 2026-12-19 22 h 15 — Jules (dev)
 - V3 lot 5, morceau 2 (copains du chien) en ligne : `/compte/chien/<id>/copains`, invitation WhatsApp `/copains/<jeton>` qui crée le profil du chien de l'invité. Migration 0028 passée, release 8d69b78e.
 - Vérifié en ligne : invitation, acceptation par un second compte fictif, captures 1440 et 390 px, noindex et robots, aucun bouton sur 2 lignes. Le secret santa est en ligne aussi (200).
