@@ -32,7 +32,7 @@ export interface Quest {
 }
 
 export const LEVEL_STEP = 100
-const TITLES = ['Chiot', 'Curieux', 'Gourmand', 'Gourmet', 'Fin gourmet', 'Chef de meute']
+const TITLES = ['Débutant', 'Curieux', 'Gourmand', 'Gourmet', 'Fin gourmet', 'Chef de meute']
 
 export const POINTS = { profile: 20, complete: 30, weighWeek: 20, scan: 10, food: 20 } as const
 const MAX_SCANS = 30
