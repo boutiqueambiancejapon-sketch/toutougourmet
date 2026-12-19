@@ -24,8 +24,8 @@ export function HomeToolbox({ tabs }: { tabs: ToolTab[] }) {
         width={1100}
         height={469}
         priority
-        sizes="(max-width: 1024px) 92vw, 470px"
-        className="tg-trio pointer-events-none absolute bottom-[calc(100%-6px)] left-[4%] h-auto w-[92%]"
+        sizes="(max-width: 1024px) min(92vw, 440px), 440px"
+        className="tg-trio pointer-events-none absolute bottom-[calc(100%-6px)] right-[4%] h-auto w-[92%] max-w-[440px]"
       />
       <div role="tablist" aria-label="Outils" className="mb-4 flex gap-1.5 rounded-[14px] bg-cream-2 p-1.5">
         {tabs.map((t, i) => (
