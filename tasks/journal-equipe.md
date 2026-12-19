@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-19 20 h — Jules (dev)
+- Page du chien `/compte/chien/<id>` comparée à la maquette (ref-compte-accueil-1440.png) à 1440 et 390 px : fiche à gauche, grille 2 × 2, guide du mois, 3 graphiques, photo « Ajouter sa photo », barre dans l'ordre de la maquette : tout est en ligne.
+- Retouche : graphique « Coût par jour » vide, le lien souligné dans la phrase devient un bouton « Scanner son paquet ».
+- Pas de déploiement lancé (consigne du propriétaire) : part avec le déploiement groupé.
+- `tasks/equipe.md` absent du dépôt : tableau non mis à jour. Prochain dev : lot 5 (secret santa, anniversaire, copains, guide du mois).
+
 ## 2026-12-19 nuit — Jules (dev)
 - Reprise après la limite : carnet et famille déjà dans v2, mission V3 lot 3 (morceaux 4 et 5) passée en fait.
 - 4 retouches envoyées : boutons verts lisibles (vert foncé au lieu du vert pâle), barre de ration orange comme la maquette, mention « lien pas encore ouvert » retirée.
