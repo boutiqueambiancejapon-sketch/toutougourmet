@@ -38,9 +38,10 @@ export function ProductSearch({ onPhoto }: { onPhoto: () => void }) {
 
   const items = found && found.query === q && q.length >= 2 ? found.items : null
   return (
-    <div className="flex min-w-0 flex-col gap-2 border-t border-cream/25 pt-3">
-      <label htmlFor={id} className="text-sm font-semibold">
-        Ou cherche un produit par son nom
+    <div className="flex min-w-0 flex-col gap-2 border-t border-cream/15 pt-3.5">
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5">
+      <label htmlFor={id} className="whitespace-nowrap text-sm font-bold">
+        Ou cherche par son nom
       </label>
       <input
         id={id}
@@ -50,8 +51,9 @@ export function ProductSearch({ onPhoto }: { onPhoto: () => void }) {
         autoComplete="off"
         maxLength={80}
         placeholder="ex. Edgard Cooper poulet"
-        className="h-12 w-full min-w-0 rounded-control border-2 border-ink bg-paper px-4 text-base text-ink outline-none focus-visible:ring-4 focus-visible:ring-orange"
+        className="h-11 w-full min-w-0 flex-1 rounded-control border-0 bg-paper px-3 text-[15px] text-ink outline-none focus-visible:ring-4 focus-visible:ring-orange"
       />
+      </div>
       {items && items.length > 0 ? (
         <ul role="list" aria-label="Produits trouvés" className="m-0 flex list-none flex-col divide-y divide-line rounded-box bg-paper p-0 px-3 text-ink">
           {items.map((f) => (
