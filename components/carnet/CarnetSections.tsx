@@ -45,12 +45,12 @@ export function Fonctions() {
   )
 }
 
-export function EcranDetail({ titre, texte, points, src, alt, inverse = false }: { titre: string; texte: string; points: string[]; src: string; alt: string; inverse?: boolean }) {
+export function EcranDetail({ titre, texte, points, src, alt, inverse = false, bientot = false }: { titre: string; texte: string; points: string[]; src: string; alt: string; inverse?: boolean; bientot?: boolean }) {
   return (
     <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
       <div className={inverse ? 'lg:order-2' : ''}><Ecran src={src} alt={alt} /></div>
       <div className="flex flex-col gap-3">
-        <h2 className="m-0 font-display text-[clamp(1.8rem,3.4vw,2.5rem)] font-black leading-[1.05] text-ink">{titre}<Bientot /></h2>
+        <h2 className="m-0 font-display text-[clamp(1.8rem,3.4vw,2.5rem)] font-black leading-[1.05] text-ink">{titre}{bientot ? <Bientot /> : null}</h2>
         <p className="m-0 text-lg leading-relaxed text-ink-2">{texte}</p>
         <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
           {points.map((p) => (

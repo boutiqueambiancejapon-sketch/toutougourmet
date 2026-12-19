@@ -1,0 +1,25 @@
+// Tests du carnet partagé (créneaux, reste de la ration, déjà donné). Lancer : npx tsx scripts/test-carnet.ts
+import assert from 'node:assert/strict'
+import { alreadyGiven, mealSlots, parseLog, rationLeft, type LogEntry } from '../lib/compte/carnet'
+
+const e = (o: Partial<LogEntry>): LogEntry => ({ id: 'x', userId: 'u', authorName: 'Léa', kind: 'repas', slot: 'matin', grams: 115, minutes: null, label: null, time: '7 h 40', ...o })
+assert.deepEqual(mealSlots(2), ['matin', 'soir'])
+assert.deepEqual(mealSlots(3), ['matin', 'midi', 'soir'])
+assert.deepEqual(mealSlots(null), ['matin', 'soir'])
+const day = [e({}), e({ id: 'y', kind: 'friandise', slot: null, grams: 12, authorName: 'Hugo' }), e({ id: 'z', kind: 'promenade', slot: null, grams: null, minutes: 45 })]
+const r = rationLeft(235, mealSlots(2), day)
+assert.equal(r.left, 108)
+assert.deepEqual(r.todo, ['soir'])
+assert.equal(r.perMeal, 108)
+assert.equal(alreadyGiven(day, 'matin')?.authorName, 'Léa')
+assert.equal(alreadyGiven(day, 'soir'), null)
+assert.equal(rationLeft(100, ['matin', 'soir'], [e({ grams: 150 })]).left, 0)
+assert.equal(rationLeft(null, ['matin', 'soir'], day).left, null)
+const f = (o: Record<string, string>) => { const fd = new FormData(); for (const [k, v] of Object.entries(o)) fd.set(k, v); return fd }
+assert.equal(parseLog(f({ kind: 'repas', slot: 'midi' }), 2).errors.slot, 'Choisis le repas.')
+assert.equal(parseLog(f({ kind: 'repas', slot: 'soir', grams: '110' }), 2).input?.grams, 110)
+assert.ok(parseLog(f({ kind: 'promenade' }), 2).errors.minutes)
+assert.equal(parseLog(f({ kind: 'promenade', minutes: '30', grams: '50' }), 2).input?.grams, null)
+assert.ok(parseLog(f({ kind: 'soin' }), 2).errors.label)
+assert.ok(parseLog(f({ kind: 'bidon' }), 2).errors.kind)
+console.log('ok - carnet')

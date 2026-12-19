@@ -176,6 +176,13 @@
       "when": 1797699174949,
       "tag": "0024_dog_photo",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797703080986,
+      "tag": "0025_dog_log",
+      "breakpoints": true
     }
   ]
 }
