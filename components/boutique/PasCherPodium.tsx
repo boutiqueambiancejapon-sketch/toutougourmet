@@ -14,7 +14,7 @@ const NOTE_MIN = 60
 const court = (s: string) => s.replace(/ Pet Food$| Direct$/, '')
 const Note = ({ s }: { s: number }) => <span className={`inline-grid size-9 place-items-center rounded-full font-display text-sm font-black ${BAND_CLASSES[bandFor(s)]}`} aria-label={`Note : ${s} sur 100`}>{s}</span>
 
-export function PasCherPodium({ items, grammes }: { items: BoutiqueItem[]; grammes: number }) {
+export function PasCherPodium({ items, grammes, premium }: { items: BoutiqueItem[]; grammes: number; premium?: BoutiqueItem | null }) {
   const l = items.filter((i) => i.recipe.score >= NOTE_MIN && i.kg !== null && i.jour).sort((a, b) => b.recipe.score - a.recipe.score || (a.kg ?? 0) - (b.kg ?? 0)).slice(0, 10)
   if (l.length < 3) return null
   const nom = (i: BoutiqueItem) => `${displayBrand(i.recipe.brand)} ${displayName(i.recipe.name)}`
@@ -52,6 +52,33 @@ export function PasCherPodium({ items, grammes }: { items: BoutiqueItem[]; gramm
         </table>
       </div>
       <p className="m-0 text-[13.5px] text-ink-3">{`Coût par jour pour ${grammes} g de croquettes, la ration d'un adulte de 10 kg à activité normale (calculateur de ration).`}</p>
+      <Mois l={[...l.slice(0, 3), ...(premium && premium.recipe.score > l[0].recipe.score ? [premium] : [])]} nom={nom} />
     </section>
+  )
+}
+
+/** « Pas cher ou premium : quelle différence par mois ? » : coût sur 30 jours pour un chien de 10 kg, barres à l'échelle. */
+function Mois({ l, nom }: { l: BoutiqueItem[]; nom: (i: BoutiqueItem) => string }) {
+  if (l.length < 2) return null
+  const mois = (i: BoutiqueItem) => (i.jour ?? 0) * 30
+  const max = Math.max(...l.map(mois))
+  const [a, b] = [l[0], l[l.length - 1]]
+  return (
+    <div className="mt-5 flex flex-col gap-3">
+      <h2 className="m-0 font-display text-[clamp(1.45rem,3vw,1.9rem)] font-black leading-tight tracking-tight text-ink">Pas cher ou premium : quelle différence par mois ?</h2>
+      <p className="m-0 text-[15px] text-ink-2">Pour un chien de 10 kg, sur 30 jours.</p>
+      <ul role="list" className="m-0 flex list-none flex-col gap-2.5 rounded-card border border-line bg-paper p-4">
+        {l.map((i, k) => (
+          <li key={i.recipe.key} className="grid grid-cols-[minmax(0,11rem)_1fr_3.5rem] items-center gap-3 text-sm md:grid-cols-[minmax(0,16rem)_1fr_4rem]">
+            <span className="truncate text-ink">{`${nom(i)}, ${i.recipe.score}`}</span>
+            <span className={`h-3 rounded-pill ${k === l.length - 1 && l.length > 3 ? 'bg-orange' : 'bg-line-2'}`} style={{ width: `${Math.max(8, (mois(i) / max) * 100)}%` }} />
+            <b className="text-right text-ink">{`${Math.round(mois(i))} €`}</b>
+          </li>
+        ))}
+      </ul>
+      {b !== a && b.recipe.score > a.recipe.score ? (
+        <p className="m-0 text-[15px] text-ink-2">{`Passer de ${a.recipe.score} à ${b.recipe.score} points de note coûte ici ${Math.round(Math.abs(mois(b) - mois(a)))} € ${mois(b) >= mois(a) ? 'de plus' : 'de moins'} par mois.`}</p>
+      ) : null}
+    </div>
   )
 }

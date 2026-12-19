@@ -5,6 +5,7 @@ import { FaqItem, FaqList } from '@/components/article/Faq'
 import { AlertePrix } from '@/components/alertes/AlertePrix'
 import { PromoDeals } from '@/components/promos/PromoDeals'
 import { WithRail } from '@/components/rail/PageRail'
+import { RailCodes } from '@/components/promos/RailCodes'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { dealsDuJour } from '@/lib/server/deals'
 import { marquesPromo, NOTE_MIN_PROMO } from '@/lib/server/promos'
@@ -40,7 +41,7 @@ export default async function PromosPage() {
   return (
     <div className="v2 mx-auto max-w-page px-4 pt-4 pb-16 md:px-8 md:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <WithRail options={{ titre: 'Les promos de ses croquettes', texte: "Avec son profil, tu retrouves l'aliment de ton chien et son prix du jour en un clic.", prix: false }}>
+      <WithRail options={{ titre: 'Les promos de ses croquettes', texte: "Avec son profil, tu retrouves l'aliment de ton chien et son prix du jour en un clic.", prix: false }} top={<RailCodes />}>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, { label: 'Croquettes', href: '/croquettes-chien' }, { label: 'Promo croquettes chien' }]} />

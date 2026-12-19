@@ -82,7 +82,7 @@ export function ToolPage({ slug, path, crumb, title, lead, children, methodTitle
             <h1 className="m-0 font-display text-[clamp(1.75rem,4.2vw,2.5rem)] font-black leading-[1.08] tracking-tight text-ink">
               {titleTypo(title)}
             </h1>
-            <div className="m-0 text-base leading-relaxed text-ink-2 md:text-lg [&_p]:m-0">{lead}</div>
+            <div className="m-0 rounded-card border border-line bg-paper p-4 text-base leading-relaxed text-ink-2 md:text-lg [&_p]:m-0">{lead}</div>
           </header>
           {children}
         </div>
