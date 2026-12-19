@@ -546,3 +546,8 @@ h3 {
   @keyframes tg-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-1.2deg); } 75% { transform: rotate(1.2deg); } }
   .tg-wiggle:hover img { animation: tg-wiggle 600ms ease-in-out; }
 }
+
+/* Barres de défilement grises bannies dans les blocs qui défilent (filtres, listes, tableaux) : propriétaire, 19/12/2026.
+   La barre de la page elle-même reste celle du navigateur. */
+body * { scrollbar-width: none; }
+body *::-webkit-scrollbar { display: none; }
