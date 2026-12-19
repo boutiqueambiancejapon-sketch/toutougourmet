@@ -310,7 +310,7 @@ Tout validé (« tout le reste ça va ») avec deux corrections faites le jour m
 - Barres de défilement grises bannies partout.
 
 ### Ordre de construction après validation
-1. Gabarit avec colonne de droite + home + page compte gratuit.
+1. Gabarit avec colonne de droite + home + page compte gratuit. **En ligne le 19/12** (voir PROGRESS) ; reste : carte « Alerte prix » par e-mail (lot 2), hub de race refait (lot 4), retirer les pastilles « Bientôt » de /carnet-de-sante-chien quand le lot 3 ouvre rappels et carnet partagé.
 2. Scanner en cascade + alertes prix Maxi Zoo / Amazon.
 3. Espace compte (profil, carnet, famille, rappels) et e-mails de rappel.
 4. Pages publiques des outils, hubs de race, boutique.
