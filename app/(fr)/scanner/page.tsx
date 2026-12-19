@@ -20,6 +20,7 @@ import { ScannerGuides } from '@/components/scanner/ScannerGuides'
 import { ScannerMethod } from '@/components/scanner/ScannerMethod'
 import { BaremeSections } from '@/components/scanner/ScannerMethodBaremes'
 import { ScannerTool } from '@/components/scanner/ScannerTool'
+import { ScanCascade } from '@/components/scanner/ScanCascade'
 import { TopRated } from '@/components/scanner/TopRated'
 import { RankingLinks } from '@/components/scanner/rankings/RankingLinks'
 import { scannerFaq } from '@/components/scanner/scanner-faq'
@@ -66,6 +67,8 @@ export default function ScannerPage() {
           <BrowseCards />
           <LatestFiches />
         </div>
+
+        <ScanCascade />
 
         <RankingLinks />
 

@@ -311,7 +311,7 @@ Tout validé (« tout le reste ça va ») avec deux corrections faites le jour m
 
 ### Ordre de construction après validation
 1. Gabarit avec colonne de droite + home + page compte gratuit. **En ligne le 19/12** (voir PROGRESS) ; reste : carte « Alerte prix » par e-mail (lot 2), hub de race refait (lot 4), retirer les pastilles « Bientôt » de /carnet-de-sante-chien quand le lot 3 ouvre rappels et carnet partagé.
-2. Scanner en cascade + alertes prix Maxi Zoo / Amazon.
+2. Scanner en cascade + alertes prix Maxi Zoo / Amazon. **En ligne le 19/12** (voir PROGRESS) ; reste : envoi réel des alertes (accord du propriétaire), e-mail hebdo « promos », compte sans mot de passe (lien magique) avec le lot 3, remesure des « not_found » le 19/01.
 3. Espace compte (profil, carnet, famille, rappels) et e-mails de rappel.
 4. Pages publiques des outils, hubs de race, boutique.
 5. Secret santa, anniversaire, copains, bibliothèque et guide du mois.

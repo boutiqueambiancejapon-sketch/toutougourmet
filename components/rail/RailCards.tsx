@@ -3,10 +3,11 @@ import { IconScan } from '@/components/icons'
 import { getBrandBySlug } from '@/data/brands'
 import { CONFIRMED_DISCOUNTS } from '@/data/partner-discounts'
 import { toGo } from '@/lib/go'
+import { AlertePrix } from '@/components/alertes/AlertePrix'
 import { RAIL_BTN, RAIL_CARD } from './rail-links'
 
 // @cdc V3 — cartes serveur de la colonne de droite : scanner, prix du jour, Dog Chef (quand le sujet s'y prête).
-// L'alerte prix par e-mail arrive avec le lot 2 : en attendant, la carte mène aux baisses relevées le jour même.
+// Carte prix : les baisses du jour, et depuis le lot 2 l'alerte promos par e-mail (double confirmation).
 
 export function RailScanner() {
   return (
@@ -29,6 +30,7 @@ export function RailPrix() {
       <p className="m-0 font-semibold text-ink">Prix des croquettes</p>
       <p className="m-0 text-sm leading-relaxed text-ink-2">Les prix bougent chaque jour chez Maxi Zoo et Amazon. Les baisses sur les recettes notées sont relevées chaque matin.</p>
       <Link href="/promo-croquettes-chien" data-cta="rail-prix" className={`${RAIL_BTN} bg-orange text-ink hover:underline`}>Voir les baisses du jour</Link>
+      <AlertePrix cible="promos" source="rail" label="Être prévenu des promos" className="w-full" />
     </div>
   )
 }

@@ -6,7 +6,7 @@ const STEPS = [
   {
     art: <BarcodeArt />,
     title: 'Le code-barres',
-    text: 'La caméra lit le code du paquet. Produit déjà connu de notre base ou d\'Open Pet Food Facts : la note s\'affiche aussitôt, sans compte.',
+    text: 'La caméra lit le code du paquet. Produit connu de notre base, du catalogue Maxi Zoo ou d\'Open Pet Food Facts : la note s\'affiche aussitôt, sans compte.',
   },
   {
     art: <IngredientsArt />,

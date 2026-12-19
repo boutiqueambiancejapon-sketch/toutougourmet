@@ -7,7 +7,7 @@ import { SourceNotice } from '../SourceNotice'
 import { LabelData } from '../LabelData'
 import { FicheAlternatives } from './FicheAlternatives'
 import { FichePartenaires } from './FichePartenaires'
-import { FicheBuy } from './FicheBuy'
+import { FicheAchat } from './FicheAchat'
 import { avecAmazon, buyLink } from '@/lib/scanner/buy-link'
 import { amazonDe } from '@/lib/server/amazon'
 import { prixDe } from '@/lib/server/prix'
@@ -120,7 +120,7 @@ export async function FicheView({ row, indexee, path }: { row: FoodAnalysis; ind
         </div>
       </FicheVerdict>
 
-      <FicheBuy link={buy} amazon={amz} />
+      <FicheAchat row={row} buy={buy} amazon={amz} nom={nom} mot={noun === 'patee' ? 'pâtées' : 'croquettes'} />
       <FicheComparer row={row} noun={noun} nom={nom} />
       <FicheAlternatives better={better} category={CATEGORY_PHRASE[noun]} alternatives={[]} />
       {treat || isTherapeutic({ brand: a.brand, product: a.product }) ? null : <FichePartenaires score={a.score} brand={a.brand} croquettes={noun === 'croquettes'} notes={await notesPartenaires()} />}
