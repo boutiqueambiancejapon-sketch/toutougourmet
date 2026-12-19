@@ -1,5 +1,5 @@
-import { asc, eq, inArray } from 'drizzle-orm'
-import { foodAnalysis, membership, scanHistory, scanReport, session, sitterSheet, user, weightLog } from '@/db/schema'
+import { asc, eq, inArray, or } from 'drizzle-orm'
+import { dogLog, dogMember, foodAnalysis, membership, scanHistory, scanReport, session, sitterSheet, user, weightLog } from '@/db/schema'
 import type { SheetData } from '@/lib/garde/sheet'
 import { listDogs } from './dogs'
 import { getDb } from './drizzle'
@@ -37,6 +37,10 @@ export interface AccountExport {
   membership: { plan: string; source: string; activatedAt: string | null; createdAt: string } | null
   /** Fiches de garde : contenu, dates et lien privé (le jeton fait partie des données du compte) */
   sitterSheets: { dogId: string; startsOn: string; endsOn: string; createdAt: string; expiresAt: string; link: string; content: SheetData }[]
+  /** Carnet partagé (V3 lot 3) : gestes notés pour ses chiens ou par ce compte */
+  carnet: { dogId: string; day: string; kind: string; slot: string | null; grams: number | null; minutes: number | null; label: string | null; author: string; createdAt: string }[]
+  /** Famille et maîtres : personnes rattachées à ses chiens, et chiens confiés à ce compte */
+  family: { dogId: string; name: string; role: string; startsOn: string | null; endsOn: string | null; place: string | null; placeNote: string | null; linkedToThisAccount: boolean; revokedAt: string | null }[]
 }
 
 export async function exportAccountData(userId: string): Promise<AccountExport | null> {
@@ -77,6 +81,20 @@ export async function exportAccountData(userId: string): Promise<AccountExport |
     .orderBy(asc(scanReport.createdAt))
   const [plan] = await db.select().from(membership).where(eq(membership.userId, userId)).limit(1)
   const sheets = await db.select().from(sitterSheet).where(eq(sitterSheet.userId, userId)).orderBy(asc(sitterSheet.createdAt))
+  const dogIds = dogs.map((d) => d.id)
+  // Tables du lot 3 (migrations 0025 et 0026) : absentes, l'export reste complet pour le reste.
+  const carnet = await db
+    .select()
+    .from(dogLog)
+    .where(dogIds.length ? or(inArray(dogLog.dogId, dogIds), eq(dogLog.userId, userId)) : eq(dogLog.userId, userId))
+    .orderBy(asc(dogLog.createdAt))
+    .catch(() => [])
+  const family = await db
+    .select()
+    .from(dogMember)
+    .where(dogIds.length ? or(inArray(dogMember.dogId, dogIds), eq(dogMember.userId, userId)) : eq(dogMember.userId, userId))
+    .orderBy(asc(dogMember.createdAt))
+    .catch(() => [])
   return {
     format: 'toutou-gourmet-compte',
     version: 1,
@@ -124,6 +142,8 @@ export async function exportAccountData(userId: string): Promise<AccountExport |
       link: `https://www.toutou-gourmet.com/garde/${s.token}`,
       content: s.data,
     })),
+    carnet: carnet.map((c) => ({ dogId: c.dogId, day: c.day, kind: c.kind, slot: c.slot, grams: c.grams, minutes: c.minutes, label: c.label, author: c.authorName, createdAt: c.createdAt.toISOString() })),
+    family: family.map((m) => ({ dogId: m.dogId, name: m.name, role: m.role, startsOn: m.startsOn, endsOn: m.endsOn, place: m.place, placeNote: m.placeNote, linkedToThisAccount: m.userId === userId, revokedAt: m.revokedAt?.toISOString() ?? null })),
   }
 }
 

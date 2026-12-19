@@ -37,6 +37,8 @@ export interface AccountDog {
   name: string
   /** Nom de la race, lisible (null si inconnue) */
   breed: string | null
+  /** Chien confié par un autre maître (famille, co-propriétaire, dog sitter) : carnet et famille seulement */
+  shared?: boolean
 }
 
 /** Chien courant : celui de l'adresse /compte/chien/<id>, sinon le premier du compte. */
@@ -51,6 +53,15 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     return [{ href: '/compte/chien/nouveau', label: 'Ajouter mon chien', short: 'Mon chien', Icon: IconDog, tab: 1, match: (p) => p === '/compte/chien/nouveau' }]
   }
   const base = `/compte/chien/${dog.id}`
+  const famille: AccountNavItem = { href: `${base}/famille`, label: 'Famille et maîtres', short: 'Famille', Icon: IconUsers, match: (p) => p.startsWith(`${base}/famille`) }
+  if (dog.shared) {
+    return [
+      { href: `${base}/carnet`, label: `Carnet de ${dog.name}`, short: dog.name, Icon: IconNotebook, tab: 1, match: (p) => p.startsWith(`${base}/carnet`) },
+      { ...famille, tab: 2 },
+      { href: '/scanner', label: 'Scanner', short: 'Scanner', Icon: IconScan, tab: 3, match: (p) => p.startsWith('/scanner') },
+      { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
+    ]
+  }
   return [
     { href: base, label: `Accueil de ${dog.name}`, short: dog.name, Icon: IconHome, tab: 1, match: (p) => p === base },
     { href: `${base}#gamelle`, label: 'Ration', short: 'Ration', Icon: IconBowl, match: () => false },
@@ -58,7 +69,7 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     { href: `${base}/rappels`, label: 'Rappels et soins', short: 'Rappels', Icon: IconCalendar, tab: 3, match: (p) => p.startsWith(`${base}/rappels`) },
     { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, match: () => false },
     { href: `${base}/carnet`, label: 'Carnet partagé', short: 'Carnet', Icon: IconNotebook, match: (p) => p.startsWith(`${base}/carnet`) },
-    { href: `${base}#famille`, label: 'Famille et maîtres', short: 'Famille', Icon: IconUsers, soon: true, match: () => false },
+    famille,
     { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconHeart, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
   ]

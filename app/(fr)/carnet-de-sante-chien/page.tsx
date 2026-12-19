@@ -79,12 +79,11 @@ export default function CarnetPage() {
       />
       <EcranDetail
         titre="Plusieurs maîtres, plusieurs adresses"
-        texte="Garde alternée, grands-parents, dog sitter pendant les vacances : chacun a son rôle, et les rappels vont à la personne qui a le chien ce jour-là."
-        points={['Chez qui est le chien cette semaine', 'Des droits par personne, et un accès du dog sitter qui s’arrête seul']}
+        texte="Garde alternée, grands-parents, dog sitter pendant les vacances : chacun a son rôle et note au même carnet, invité par un lien WhatsApp ou e-mail, sans mot de passe."
+        points={['Chez qui est le chien cette semaine', 'Des droits par personne, et un accès du dog sitter qui s’arrête seul', 'Les adresses restent entre maîtres']}
         src="/images/compte/ecran-famille.webp"
         alt="Exemple d'écran famille : planning de garde de la semaine et maîtres du chien"
         inverse
-        bientot
       />
       <Comparatif />
       <Etapes />

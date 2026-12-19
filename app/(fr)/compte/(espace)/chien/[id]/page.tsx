@@ -20,6 +20,7 @@ import { todayIso } from '@/lib/server/dog-form'
 import { costHistory } from '@/lib/server/cost-history'
 import { photoStamp } from '@/lib/server/dog-photo'
 import { getDog, listWeights } from '@/lib/server/dogs'
+import { dogAccess } from '@/lib/server/dog-access'
 import { dailyRation, getGamelle } from '@/lib/server/gamelle'
 import { listUserScans } from '@/lib/server/scanner'
 import { listReminders } from '@/lib/server/rappels'
@@ -41,7 +42,11 @@ export default async function DogPage({
   const user = await getSessionUser()
   if (!user) redirect(`/compte/connexion?retour=/compte/chien/${encodeURIComponent(id)}`)
   const dog = await getDog(user.id, id)
-  if (!dog) notFound()
+  if (!dog) {
+    // Chien confié par un autre maître : son espace commence au carnet partagé.
+    if (await dogAccess(user.id, id)) redirect(`/compte/chien/${id}/carnet`)
+    notFound()
+  }
   const [weights, query, plan, gamelle, scans, reminders, photo] = await Promise.all([
     listWeights(dog.id),
     searchParams,
