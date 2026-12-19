@@ -570,3 +570,9 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - Photo du chien : plus jamais la mascotte. Initiale sur fond crème + « Ajouter sa photo » ; envoi réduit dans le navigateur puis recadré en 640 px WebP (`app.dog_photo`, migration 0024, route `/api/compte/chien/<id>/photo` réservée au maître).
 - Barre latérale dans l'ordre de la maquette (Accueil, Ration, Scanner, Rappels et soins, Poids, Carnet partagé, Famille et maîtres, Garde, Milo) ; carnet et famille sans lien, marqués « bientôt ». « Mon compte » plus petit en bas. Gamelle vide : un seul bouton « Scanner son paquet ».
 - Non touché : alerte de poids sous 7 jours, niveau 1 « Débutant ». Reste du lot 3 : morceau 4 (carnet partagé), morceau 5 (famille et maîtres).
+
+## 2026-12-19 : chantier V3, lot 4 (pages outils publiques)
+- `/outils/noms-de-chien` (220 noms écrits à la main, sexe, style, race par pays d'origine, lettre LOF choisie de A à Z, favoris gardés sur l'appareil, invitation au compte au premier cœur) et `/outils/calendrier-vaccins-chien` (repères 8, 12, 16 semaines, 1 an, rappel annuel, « à confirmer avec ton vétérinaire », bouton vers `/carnet-de-sante-chien`). Ajoutés à `/outils`, au pied de page et au plan du site. Tableau des prix des vaccins de la maquette écarté : chiffres sans source.
+- `/promo-croquettes-chien` refaite comme public.html#promo (titre et H1 gardés) : colonne de droite avec carte « Codes promo en cours », pastilles de filtre, cartes de baisse (prix barré, prix au kilo avant et après, marchand, note), alerte promos, bloc codes, une FAQ. Baisses Maxi Zoo et flux partenaires seulement : Amazon ne donne pas d'ancien prix.
+- `/croquettes-pas-cheres` redirige vers `/croquettes-chien/pas-cher`, enrichie : podium, tableau note / prix au kg / coût par jour pour 10 kg / où l'acheter, méthode en deux lignes, barres « par mois ».
+- Le chapô des pages outils (`ToolPage`) passe dans un cadre blanc, comme la maquette.
