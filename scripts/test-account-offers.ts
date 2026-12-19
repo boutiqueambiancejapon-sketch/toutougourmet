@@ -96,6 +96,8 @@ test('alerte de poids', () => {
   assert.equal(weightTrend([{ date: '2026-09-01', weightKg: 20 }, { date: '2026-10-01', weightKg: 21 }]), null)
   // plus de 2 mois entre les deux pesées : pas d'alerte
   assert.equal(weightTrend([{ date: '2026-07-01', weightKg: 20 }, { date: '2026-10-01', weightKg: 23 }]), null)
+  // deux pesées à 1 jour d'écart (correction de saisie) : pas d'alerte
+  assert.equal(weightTrend([{ date: '2026-12-18', weightKg: 17 }, { date: '2026-12-19', weightKg: 16 }]), null)
   // ordre d'entrée indifférent, perte détectée
   assert.equal(weightTrend([{ date: '2026-10-20', weightKg: 18 }, { date: '2026-10-01', weightKg: 20 }])?.kind, 'loss')
 })
