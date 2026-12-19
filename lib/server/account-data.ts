@@ -1,5 +1,5 @@
 import { asc, eq, inArray, or } from 'drizzle-orm'
-import { dogFriend, dogLog, dogMember, foodAnalysis, membership, scanHistory, scanReport, session, sitterSheet, user, weightLog } from '@/db/schema'
+import { birthdayMessage, dogBirthday, dogFriend, dogLog, dogMember, foodAnalysis, membership, scanHistory, scanReport, session, sitterSheet, user, weightLog } from '@/db/schema'
 import type { SheetData } from '@/lib/garde/sheet'
 import { listDogs } from './dogs'
 import { getDb } from './drizzle'
@@ -43,6 +43,8 @@ export interface AccountExport {
   family: { dogId: string; name: string; role: string; startsOn: string | null; endsOn: string | null; place: string | null; placeNote: string | null; linkedToThisAccount: boolean; revokedAt: string | null }[]
   /** Copains (V3 lot 5) : liens entre ses chiens et ceux des copains, invitations en attente */
   friends: { dogId: string; friendDogId: string | null; invitedName: string | null; createdAt: string; acceptedAt: string | null }[]
+  /** Anniversaire (V3 lot 5) : page de ses chiens et mots reçus dans leur livre d'or */
+  birthdays: { dogId: string; link: string; party: string | null; wishes: string[]; email: boolean; messages: { fromDog: string; fromOwner: string | null; body: string; createdAt: string }[] }[]
 }
 
 export async function exportAccountData(userId: string): Promise<AccountExport | null> {
@@ -105,6 +107,8 @@ export async function exportAccountData(userId: string): Promise<AccountExport |
         .orderBy(asc(dogFriend.createdAt))
         .catch(() => [])
     : []
+  const pages = dogIds.length ? await db.select().from(dogBirthday).where(inArray(dogBirthday.dogId, dogIds)).catch(() => []) : []
+  const notes = dogIds.length ? await db.select().from(birthdayMessage).where(inArray(birthdayMessage.dogId, dogIds)).orderBy(asc(birthdayMessage.createdAt)).catch(() => []) : []
   return {
     format: 'toutou-gourmet-compte',
     version: 1,
@@ -155,6 +159,14 @@ export async function exportAccountData(userId: string): Promise<AccountExport |
     carnet: carnet.map((c) => ({ dogId: c.dogId, day: c.day, kind: c.kind, slot: c.slot, grams: c.grams, minutes: c.minutes, label: c.label, author: c.authorName, createdAt: c.createdAt.toISOString() })),
     family: family.map((m) => ({ dogId: m.dogId, name: m.name, role: m.role, startsOn: m.startsOn, endsOn: m.endsOn, place: m.place, placeNote: m.placeNote, linkedToThisAccount: m.userId === userId, revokedAt: m.revokedAt?.toISOString() ?? null })),
     friends: friends.map((f) => ({ dogId: f.dogId, friendDogId: f.friendDogId, invitedName: f.invitedName, createdAt: f.createdAt.toISOString(), acceptedAt: f.acceptedAt?.toISOString() ?? null })),
+    birthdays: pages.map((b) => ({
+      dogId: b.dogId,
+      link: `https://www.toutou-gourmet.com/k/${b.slug}`,
+      party: b.party,
+      wishes: b.wishes,
+      email: b.email,
+      messages: notes.filter((n) => n.dogId === b.dogId).map((n) => ({ fromDog: n.fromDog, fromOwner: n.fromOwner, body: n.body, createdAt: n.createdAt.toISOString() })),
+    })),
   }
 }
 
