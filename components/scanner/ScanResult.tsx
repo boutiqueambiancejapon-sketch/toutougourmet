@@ -16,6 +16,7 @@ import { ShareButton } from './ShareButton'
 import { SourceNotice } from './SourceNotice'
 import { VerifyFields } from './VerifyFields'
 import { DownloadLink } from './DownloadLink'
+import { ScanDogChef } from './ScanDogChef'
 
 // @cdc lot 6 — résultat d'un scan : produit, provenance (cache, Open Pet Food Facts, photos),
 // note et détail (recalculés dans le navigateur si un chiffre est corrigé), lecture de
@@ -36,9 +37,11 @@ interface ScanResultProps {
   quota: ScanQuota | null
   signedIn: boolean
   onRestart: () => void
+  /** Meilleure note Dog Chef à notre barème (alternative sous 55/100), null si inconnue */
+  dogChefNote?: number | null
 }
 
-export function ScanResult({ analysis, origin, quota, signedIn, onRestart }: ScanResultProps) {
+export function ScanResult({ analysis, origin, quota, signedIn, onRestart, dogChefNote = null }: ScanResultProps) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [])
   const [corrected, setCorrected] = useState(analysis.label)
@@ -71,6 +74,7 @@ export function ScanResult({ analysis, origin, quota, signedIn, onRestart }: Sca
       ) : null}
       <ProductPhoto src={analysis.imageUrl} size="lg" />
       <ScoreDetail details={details} />
+      <ScanDogChef score={details.score} note={dogChefNote} brand={analysis.brand} />
       {doubtful ? null : verify}
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <div className="flex gap-2">
