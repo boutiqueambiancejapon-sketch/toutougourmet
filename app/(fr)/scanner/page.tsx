@@ -27,6 +27,7 @@ import { RankingLinks } from '@/components/scanner/rankings/RankingLinks'
 import { scannerFaq } from '@/components/scanner/scanner-faq'
 import { FREE_MONTHLY_SCANS } from '@/lib/scanner/config'
 import { ratedFoodCount } from '@/lib/server/scanner-stats'
+import { notesPartenaires } from '@/lib/server/scanner-catalog'
 
 export const revalidate = 60
 
@@ -56,6 +57,7 @@ export default async function ScannerPage() {
   const raw = scannerFaq(FREE_MONTHLY_SCANS)
   const faq = [...FIRST.flatMap((s) => raw.filter((q) => q.question.startsWith(s))), ...raw.filter((q) => !FIRST.some((s) => q.question.startsWith(s)))]
   const count = await ratedFoodCount()
+  const dogChefNote = (await notesPartenaires())['dog-chef']
   const rankingQuestion = raw.find((q) => q.question.startsWith('Où voir'))?.question
   return (
     <>
@@ -73,7 +75,7 @@ export default async function ScannerPage() {
                 kilo quand Maxi Zoo ou Amazon le vend. Croquettes, pâtées et friandises. Sans compte, sans application à installer.
               </p>
             </header>
-            <ScannerTool monthlyLimit={FREE_MONTHLY_SCANS} ratedCount={count} />
+            <ScannerTool monthlyLimit={FREE_MONTHLY_SCANS} ratedCount={count} dogChefNote={dogChefNote} />
           </div>
 
           <ScanCascade count={count} />

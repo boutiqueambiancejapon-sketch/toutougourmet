@@ -8,8 +8,8 @@ import { ToolResult } from './ToolResult'
 
 // Résultat de /outils/ration : les grammes pour l'aliment choisi, les kcal, l'équivalent dans
 // l'autre aliment et la répartition en repas. Offre partenaire calculée sur ces grammes
-// (lib/ration-offer.ts) : Franklin pour les croquettes, Dog Chef pour le repas frais, sous la
-// carte compte (carte des conversions : compte d'abord, partenaire ensuite).
+// (lib/ration-offer.ts) : Dog Chef, sur la ration en repas frais, que le chien mange des croquettes
+// ou du frais (décision du propriétaire, 19/12/2026), sous la carte compte.
 
 interface RationForm {
   animal: 'chien'
@@ -34,9 +34,9 @@ function steps(form: RationForm): NextStep[] {
   ]
 }
 
-function partner(grams: number, form: RationForm, dogName?: string | null): Partner | null {
+function partner(result: RationValues, form: RationForm, dogName?: string | null): Partner | null {
   if (form.food === 'barf') return null
-  const offer = rationOffer({ grams, fresh: form.food === 'frais', dogName })
+  const offer = rationOffer({ grams: result.gFresh, fresh: true, dogName })
   if (!offer) return null
   return { ...offer, label: `Voir l'offre ${offer.brand}` }
 }
@@ -53,7 +53,7 @@ export function RationResult({ result, form, dogName }: { result: RationValues; 
       tool="ration"
       summary={summary}
       steps={steps(form)}
-      partner={partner(grams, form, dogName)}
+      partner={partner(result, form, dogName)}
       dogName={dogName}
     >
       <BigResult value={`${grams} g`} unit={what}>

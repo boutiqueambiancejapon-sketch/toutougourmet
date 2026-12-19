@@ -34,7 +34,7 @@ type Step =
 const noop = () => () => {}
 const EMPTY: Prefill = { ean: null, brand: null, product: null }
 
-export function ScannerTool({ monthlyLimit, ratedCount }: { monthlyLimit: number; ratedCount: number | null }) {
+export function ScannerTool({ monthlyLimit, ratedCount, dogChefNote = null }: { monthlyLimit: number; ratedCount: number | null; dogChefNote?: number | null }) {
   const signedIn = useSyncExternalStore(noop, hasSessionHint, () => false)
   const [step, setStep] = useState<Step>({ name: 'idle' })
   const [quota, setQuota] = useState<ScanQuota | null>(null)
@@ -103,7 +103,7 @@ export function ScannerTool({ monthlyLimit, ratedCount }: { monthlyLimit: number
           )}
         </>
       ) : null}
-      {step.name === 'result' ? <ScanResult analysis={step.analysis} origin={step.origin} quota={quota} signedIn={signedIn} onRestart={restart} /> : null}
+      {step.name === 'result' ? <ScanResult analysis={step.analysis} origin={step.origin} quota={quota} signedIn={signedIn} onRestart={restart} dogChefNote={dogChefNote} /> : null}
       {/* CRO compte (maquette 2A) : résultat par code-barres sans compte → garder l'historique. */}
       {step.name === 'result' && !signedIn ? <ToolSignupCard tool="scanner" retour="/scanner" /> : null}
     </div>
