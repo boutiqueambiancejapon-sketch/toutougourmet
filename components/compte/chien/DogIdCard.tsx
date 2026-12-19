@@ -31,8 +31,8 @@ export function DogIdCard({ dog, facts, progress, photo }: DogIdCardProps) {
             </div>
           </>
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-3 p-4 text-center">
-            <span aria-hidden="true" className="grid size-24 place-items-center rounded-pill bg-amber font-display text-5xl font-black text-ink">
+          <div className="flex size-full flex-col items-center justify-center gap-2 p-3 pb-12 text-center md:gap-3 md:pb-4">
+            <span aria-hidden="true" className="grid size-16 place-items-center rounded-pill bg-amber font-display text-3xl md:size-24 md:text-5xl font-black text-ink">
               {initial}
             </span>
             <DogPhotoButton dogId={dog.id} hasPhoto={false} className={pill} />
@@ -58,9 +58,9 @@ export function DogIdCard({ dog, facts, progress, photo }: DogIdCardProps) {
             <div className="h-full rounded-pill bg-orange" style={{ width: `${Math.max(progress.pct, 4)}%` }} />
           </div>
         </div>
-        <ul role="list" aria-label="Badges" className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
+        <ul role="list" aria-label="Badges" className="m-0 mt-3 flex list-none flex-wrap gap-1 p-0">
           {progress.badges.map((b) => (
-            <li key={b.key} className="m-0 flex w-[60px] flex-col items-center text-center text-[11px] leading-tight text-ink-2">
+            <li key={b.key} className="m-0 flex w-[58px] flex-col items-center text-center text-[11px] leading-tight text-ink-2">
               <span
                 aria-hidden="true"
                 className={`mb-1 grid size-11 place-items-center rounded-pill border-2 font-display text-[17px] font-black ${

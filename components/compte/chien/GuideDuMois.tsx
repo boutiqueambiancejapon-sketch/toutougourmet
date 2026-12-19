@@ -17,7 +17,7 @@ export function GuideDuMois() {
   const href = articlePath(featured)
   return (
     <section aria-labelledby="guide-mois" className="flex flex-col gap-4 rounded-card bg-amber-bg p-[18px] sm:flex-row sm:items-center">
-      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden rounded-box sm:w-40">
+      <div className="relative hidden aspect-[3/2] w-40 shrink-0 overflow-hidden rounded-box sm:block">
         <Illustration slot={getArticleSlot(featured.slug, featured.frontmatter.category)} alt="" fill sizes="(max-width: 640px) 92vw, 160px" className="!rounded-none" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
