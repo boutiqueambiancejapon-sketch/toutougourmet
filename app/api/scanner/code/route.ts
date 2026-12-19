@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { getSessionUser } from '@/lib/server/auth'
 import { getDb } from '@/lib/server/drizzle'
+import { amazonParEan } from '@/lib/server/amazon-ean'
+import { completerFicheMaxiZoo, maxiZooParEan } from '@/lib/server/maxizoo-scan'
 import { fetchOpffProduct } from '@/lib/server/opff'
 import { clientIp, overLimit } from '@/lib/server/rate-window'
 import { findByEan, recordScan, saveAnalysis } from '@/lib/server/scanner'
@@ -14,10 +16,12 @@ import type { ScannerErrorCode } from '@/lib/scanner/types'
 
 // @cdc lot 6 — résultat par code-barres, accessible sans compte, jamais décompté, sans IA :
 // 1. EAN déjà connu dans food_analysis (dont les fiches pré-notées par l'import) → immédiat ;
+// 1 bis (V3 lot 2). Code-barres du fichier Maxi Zoo : page produit lue sans IA, notée, enregistrée avec image, lien et prix ;
 // 2. sinon fiche Open Pet Food Facts (copie locale hebdomadaire, puis API), à défaut Open Food
 //    Facts (lib/server/opff.ts) : si la fiche est exploitable, NOTRE barème la note (friandise :
 //    barème friandise, la composition suffit) et elle est enregistrée (source openpetfoodfacts ou openfoodfacts) ;
-// 3. sinon « not_found » avec marque et produit pour préremplir l'analyse par photos.
+// 3. sinon « not_found » avec marque et produit pour préremplir l'analyse par photos ; à défaut de nom, le titre Amazon
+//    du code-barres (V3 lot 2). Le navigateur passe seul à la photo de l'étiquette : jamais d'écran « introuvable ».
 // Seul le code-barres est envoyé à ces bases. Limite de débit par adresse IP.
 // Chaque issue après le contrôle de débit laisse une ligne dans analytics.scanner_events, sans
 // retarder la réponse (lib/server/scanner-events.ts). Avant ce contrôle, rien n'est écrit : la route
@@ -56,12 +60,23 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       log('found', cached.id)
       return reply(cached, 'cache')
     }
+    const mz = await maxiZooParEan(ean).catch(() => ({ status: 'absent' as const }))
+    if (mz.status === 'ok') {
+      const row = await saveAnalysis(mz.label, ean, 'maxizoo', 'maxizoo')
+      await completerFicheMaxiZoo(row.id, mz.item).catch(() => {})
+      await recordScan(user?.id ?? null, row.id, false)
+      log('found', row.id)
+      return reply(row, row.source === 'maxizoo' ? 'maxizoo' : 'cache')
+    }
+    const nomAmazon = async () => (mz.status === 'illisible' ? null : await amazonParEan(ean))
     const lookup = await fetchOpffProduct(ean)
     if (lookup.status === 'error') console.warn(`[scanner] open pet food facts indisponible (${lookup.reason})`)
     if (lookup.status !== 'found') {
       // Base injoignable : le visiteur lit « introuvable », le tableau de bord voit la panne.
-      log(lookup.status === 'error' ? 'lookup_error' : 'not_found')
-      return fail('not_found', { ean, brand: null, product: null })
+      const amz = await nomAmazon()
+      const nom = mz.status === 'illisible' ? `${mz.brand} ${mz.product}` : (amz?.titre ?? null)
+      log(lookup.status === 'error' ? 'lookup_error' : 'not_found', null, nom)
+      return fail('not_found', { ean, brand: mz.status === 'illisible' ? mz.brand : null, product: mz.status === 'illisible' ? mz.product : (amz?.titre ?? null) })
     }
     const verdict = opffToLabel(lookup.product, ean)
     if (verdict.kind === 'incomplete') {

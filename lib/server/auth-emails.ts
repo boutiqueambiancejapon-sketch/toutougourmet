@@ -11,7 +11,7 @@ const CONTACT_LINE = 'Pour nous écrire, passe par le formulaire de contact du s
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-function layout(paragraphs: string[], cta: { label: string; url: string } | null, footer: string): string {
+export function layout(paragraphs: string[], cta: { label: string; url: string } | null, footer: string): string {
   const body = paragraphs.map((p) => `<p style="margin:0 0 16px">${escape(p)}</p>`).join('')
   const button = cta
     ? `<p style="margin:0 0 24px"><a href="${escape(cta.url)}" style="display:inline-block;background:#2b2118;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold">${escape(cta.label)}</a></p>`
@@ -25,7 +25,7 @@ function layout(paragraphs: string[], cta: { label: string; url: string } | null
 }
 
 /** Version texte : paragraphes, lien éventuel, mention de fin, renvoi au formulaire de contact. */
-function plain(paragraphs: string[], url: string | null, footer: string): string {
+export function plain(paragraphs: string[], url: string | null, footer: string): string {
   return [...paragraphs, ...(url ? [url] : []), footer, `${CONTACT_LINE} ${CONTACT_URL}`].join('\n\n')
 }
 

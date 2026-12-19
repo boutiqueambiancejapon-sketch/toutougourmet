@@ -25,6 +25,7 @@ export const SIGNUP_PLACES = {
   'barre-mobile': 'Barre du bas (mobile)',
   'home-profil': 'Accueil : profil du chien',
   'page-carnet': 'Page carnet de santé',
+  'alerte-prix': 'Après une alerte prix',
 } as const
 
 export type SignupPlace = keyof typeof SIGNUP_PLACES

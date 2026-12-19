@@ -81,7 +81,7 @@ export const ERROR_MESSAGES: Record<ScannerErrorCode, string> = {
   recheck: 'Reprends une photo du tableau.',
   blurry: 'Le texte est trop flou pour être lu. Rapproche-toi à 15 ou 20 cm, coupe le flash pour éviter le reflet et cadre seulement le texte. Analyse non décomptée.',
   cat_food: 'Cet aliment est destiné au chat. Notre barème note les aliments pour chien : les besoins du chat ne sont pas les mêmes (FEDIAF : 25 g de protéines pour 100 g de matière sèche chez le chat adulte, 18 g chez le chien). Analyse non décomptée.',
-  not_found: 'Ce code-barres n\'est pas encore dans notre base. Prends l\'étiquette en photo pour l\'analyser.',
+  not_found: 'Ce paquet n\'est encore dans aucune de nos sources. Prends son étiquette en photo : notre barème le note et il entre dans la base.',
   timeout: 'La lecture a pris trop de temps. Réessaie : l\'analyse ne t\'a pas été décomptée.',
   provider_error: 'La lecture de l\'étiquette a échoué. Réessaie dans un instant : l\'analyse ne t\'a pas été décomptée.',
   unavailable: 'Le scanner est indisponible pour le moment. Réessaie plus tard.',

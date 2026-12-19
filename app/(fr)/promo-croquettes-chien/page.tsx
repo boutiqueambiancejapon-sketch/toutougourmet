@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbNav } from '@/components/ui/BreadcrumbNav'
+import { AlertePrix } from '@/components/alertes/AlertePrix'
 import { RankRow } from '@/components/scanner/rankings/RankRow'
 import { remise } from '@/lib/scanner/prix'
 import type { FoodNoun } from '@/lib/scanner/food-noun'
@@ -62,6 +63,11 @@ export default async function PromosPage() {
           <Link href="/black-friday-croquettes-chien" className="font-semibold text-orange-ink underline underline-offset-2">les offres Black Friday pour chien</Link>.
         </p>
       </header>
+      {/* @cdc V3 lot 2 — « Être prévenu des promos » (règle de l'usine du 11/12/2026), double confirmation par e-mail. */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-box bg-amber-bg p-4">
+        <p className="m-0 text-[15px] leading-relaxed text-ink">Un e-mail quand une croquette bien notée passe en promotion, une fois par semaine au plus.</p>
+        <AlertePrix cible="promos" source="promo-croquettes" label="Être prévenu des promos" />
+      </div>
       {liste.length === 0 ? <p className="m-0 text-base text-ink-2">Aucun produit bien noté n&apos;est en promotion aujourd&apos;hui. Repasse demain : la liste est mise à jour chaque nuit.</p> : null}
       {GROUPES.map((g) => {
         const l = liste.filter((r) => r.noun === g.noun)

@@ -155,6 +155,13 @@
       "when": 1797118911201,
       "tag": "0021_accessoire",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797690275382,
+      "tag": "0022_price_alert",
+      "breakpoints": true
     }
   ]
 }

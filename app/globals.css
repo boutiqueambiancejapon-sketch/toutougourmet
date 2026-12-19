@@ -580,3 +580,26 @@ body *::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tg-barre-bas { transition: none; }
 }
+
+/* V3 lot 2 — fenêtre d'alerte prix : feuille qui monte du bas sur téléphone, petite fenêtre centrée sur ordinateur. */
+dialog.feuille {
+  width: 100%;
+  max-width: 100%;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+dialog.feuille::backdrop { background: rgb(0 0 0 / 0.45); }
+@media (min-width: 640px) {
+  dialog.feuille { max-width: 28rem; margin: auto; border-radius: var(--radius-card); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.feuille[open] { animation: feuille-monte 0.22s ease-out; }
+}
+@keyframes feuille-monte { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cascade-etage { animation: feuille-monte 0.4s ease-out both; }
+}
