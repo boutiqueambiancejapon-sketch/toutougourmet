@@ -6,7 +6,7 @@ export function ShareLinks({ text, subject, url }: { text: string; subject: stri
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-2">
-        <a href={waHref(text)} target="_blank" rel="noopener noreferrer" className={`${btn} bg-green text-paper`}>
+        <a href={waHref(text)} target="_blank" rel="noopener noreferrer" className={`${btn} bg-green-ink text-paper`}>
           Envoyer sur WhatsApp
         </a>
         <a href={mailHref(subject, text)} className={`${btn} border-2 border-ink bg-paper text-ink`}>

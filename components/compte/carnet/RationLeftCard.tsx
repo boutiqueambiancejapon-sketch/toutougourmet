@@ -31,7 +31,7 @@ export function RationLeftCard({ r, dogId, canEdit }: { r: RationLeft; dogId: st
             </span>
           </div>
           <div className="h-3 overflow-hidden rounded-pill bg-cream-2" role="img" aria-label={`${pct} % de la ration déjà donnée`}>
-            <i className="block h-full rounded-pill bg-green" style={{ width: `${pct}%` }} />
+            <i className="block h-full rounded-pill bg-orange" style={{ width: `${pct}%` }} />
           </div>
           <p className="m-0 text-sm text-ink-2">
             {given ? `Déjà donné : ${r.meals} g de repas et ${r.treats} g de friandises.` : "Rien de donné pour l'instant."}

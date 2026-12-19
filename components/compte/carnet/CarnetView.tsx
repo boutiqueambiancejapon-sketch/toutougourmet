@@ -33,7 +33,7 @@ export function CarnetView({ d, dogId, canEdit, give, remove, add, membersFooter
           perMeal={d.left.perMeal}
           giveNow={(slot) => (
             <form action={give(slot, d.left.perMeal)}>
-              <button type="submit" className="inline-flex min-h-10 items-center whitespace-nowrap rounded-control bg-green px-3.5 text-[15px] font-semibold text-paper hover:underline">
+              <button type="submit" className="inline-flex min-h-10 items-center whitespace-nowrap rounded-control bg-green-ink px-3.5 text-[15px] font-semibold text-paper hover:underline">
                 Je le donne maintenant
               </button>
             </form>
