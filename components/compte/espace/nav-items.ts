@@ -3,19 +3,21 @@ import {
   IconBowl,
   IconCalendar,
   IconChat,
-  IconClipboard,
   IconDog,
   IconGear,
   IconHome,
   IconScale,
   IconScan,
+  IconHeart,
+  IconNotebook,
   IconTag,
+  IconUsers,
   type IconProps,
 } from '@/components/icons'
 
 // @cdc compte V3 — entrées de l'espace compte, communes à la barre de gauche (ordinateur) et à la
-// barre du bas + feuille « Plus » (téléphone). Une entrée n'apparaît que si sa page est en ligne :
-// carnet partagé et famille s'ajoutent ici quand leur lot ouvre.
+// barre du bas + feuille « Plus » (téléphone). Ordre de la maquette. Carnet partagé et famille :
+// visibles dans la barre de gauche, sans lien, marqués « bientôt » jusqu'à l'ouverture de leur page.
 
 export interface AccountNavItem {
   href: string
@@ -26,6 +28,8 @@ export interface AccountNavItem {
   /** Place dans la barre du bas (4 au plus, dans l'ordre) */
   tab?: number
   match: (path: string, hash?: string) => boolean
+  /** Page pas encore en ligne : entrée affichée sans lien, marquée « bientôt » (barre de gauche seulement) */
+  soon?: boolean
 }
 
 export interface AccountDog {
@@ -48,12 +52,14 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
   }
   const base = `/compte/chien/${dog.id}`
   return [
-    { href: base, label: `Accueil de ${dog.name}`, short: dog.name, Icon: IconDog, tab: 1, match: (p) => p === base },
+    { href: base, label: `Accueil de ${dog.name}`, short: dog.name, Icon: IconHome, tab: 1, match: (p) => p === base },
     { href: `${base}#gamelle`, label: 'Ration', short: 'Ration', Icon: IconBowl, match: () => false },
     { href: '/scanner', label: 'Scanner', short: 'Scanner', Icon: IconScan, tab: 2, match: (p) => p.startsWith('/scanner') },
-    { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, tab: 3, match: () => false },
-    { href: `${base}/rappels`, label: 'Rappels et soins', short: 'Rappels', Icon: IconCalendar, match: (p) => p.startsWith(`${base}/rappels`) },
-    { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconClipboard, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
+    { href: `${base}/rappels`, label: 'Rappels et soins', short: 'Rappels', Icon: IconCalendar, tab: 3, match: (p) => p.startsWith(`${base}/rappels`) },
+    { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, match: () => false },
+    { href: `${base}#carnet`, label: 'Carnet partagé', short: 'Carnet', Icon: IconNotebook, soon: true, match: () => false },
+    { href: `${base}#famille`, label: 'Famille et maîtres', short: 'Famille', Icon: IconUsers, soon: true, match: () => false },
+    { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconHeart, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
   ]
 }
