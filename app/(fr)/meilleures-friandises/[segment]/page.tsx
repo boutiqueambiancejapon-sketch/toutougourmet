@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SegmentPage } from '@/components/scanner/rankings/SegmentPage'
+import { ClassementPage } from '@/components/classement/ClassementPage'
 import { TREAT_SEGMENTS } from '@/lib/scanner/rankings'
 import { segmentMetadata } from '../../meilleures-croquettes/segment-meta'
 
@@ -23,5 +23,5 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Page({ params }: Params) {
   const segment = find((await params).segment)
   if (!segment) notFound()
-  return <SegmentPage segment={segment} />
+  return <ClassementPage segment={segment} />
 }
