@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { BoutiquePage, croquettesDe } from '@/components/boutique/BoutiquePage'
+import { BoutiquePage, croquettesDe, prixDes } from '@/components/boutique/BoutiquePage'
 import { BOUTIQUE_PATH, HUB, fill } from '@/lib/boutique/facettes'
 import { rayonIndexable } from '@/lib/boutique/indexable'
 
@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const list = await croquettesDe(null)
   const n = list.length
   return {
-    title: { absolute: fill(HUB.title, n) },
+    title: { absolute: fill(HUB.title, n, prixDes(list)) },
     description: HUB.description,
     alternates: { canonical: `https://www.toutou-gourmet.com${BOUTIQUE_PATH}` },
     robots: { index: rayonIndexable(list), follow: true },

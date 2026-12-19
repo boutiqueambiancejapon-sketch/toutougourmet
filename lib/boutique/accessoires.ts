@@ -23,7 +23,7 @@ export interface RayonAccessoire {
 export const RAYONS_ACCESSOIRES: RayonAccessoire[] = [
   {
     slug: 'boite-croquettes', label: 'Boîte à croquettes', h1: ['Boîte à', 'croquettes'],
-    title: 'Boîte à croquettes pour chien : {n} modèles comparés',
+    title: 'Boîte à croquettes pour chien : laquelle garde le sac frais ?',
     description: 'Boîtes et conteneurs à croquettes hermétiques pour chien : contenance, fermeture, roulettes et prix Amazon du jour, comparés.',
     chapo: "Une fois le sac ouvert, l'air et l'humidité font rancir les graisses des croquettes en quelques semaines. Une boîte hermétique les garde fraîches et loin des insectes. Voici {n} modèles comparés sur la contenance, la fermeture et le prix.",
     requetes: ['boîte à croquettes hermétique chien', 'conteneur croquettes chien', 'bac à croquettes roulettes'],
@@ -35,7 +35,7 @@ export const RAYONS_ACCESSOIRES: RayonAccessoire[] = [
   },
   {
     slug: 'distributeur-croquettes', label: 'Distributeur de croquettes', h1: ['Distributeur de', 'croquettes'],
-    title: 'Distributeur de croquettes pour chien : {n} modèles comparés',
+    title: 'Distributeur de croquettes pour chien : lequel choisir ?',
     description: 'Distributeurs de croquettes automatiques et programmables pour chien : contenance, nombre de repas, prix Amazon du jour.',
     chapo: "Un distributeur programmable sert les repas à heure fixe et en portions égales, pratique si tu rentres tard. Voici {n} modèles comparés sur la contenance, le nombre de repas et le prix.",
     requetes: ['distributeur croquettes automatique chien', 'distributeur croquettes programmable chien'],
@@ -47,7 +47,7 @@ export const RAYONS_ACCESSOIRES: RayonAccessoire[] = [
   },
   {
     slug: 'gamelle-anti-glouton', label: 'Gamelle anti-glouton', h1: ['Gamelle', 'anti-glouton'],
-    title: 'Gamelle anti-glouton pour chien : {n} modèles comparés',
+    title: 'Gamelle anti-glouton : laquelle ralentit le plus ton chien ?',
     description: 'Gamelles anti-glouton pour chien qui mange trop vite : matière, taille, antidérapant et prix Amazon du jour.',
     chapo: "Un chien qui avale sa ration en 30 secondes avale aussi de l'air, et les grandes races risquent une torsion d'estomac. Les reliefs d'une gamelle anti-glouton ralentissent le repas. Voici {n} modèles comparés.",
     requetes: ['gamelle anti glouton chien'],
@@ -58,7 +58,7 @@ export const RAYONS_ACCESSOIRES: RayonAccessoire[] = [
   },
   {
     slug: 'pochette-friandises', label: 'Pochette à friandises', h1: ['Pochette à', 'friandises'],
-    title: 'Pochette à friandises pour chien : {n} modèles comparés',
+    title: 'Pochette à friandises pour chien : laquelle choisir ?',
     description: 'Pochettes et sacs à friandises pour le dressage du chien : fermeture, attache, lavage et prix Amazon du jour.',
     chapo: "Pour récompenser au bon moment, la friandise doit sortir en une seconde. Une pochette à la ceinture laisse les mains libres pour la laisse. Voici {n} modèles comparés sur la fermeture, l'attache et le prix.",
     requetes: ['pochette friandises chien', 'sac friandises dressage chien'],

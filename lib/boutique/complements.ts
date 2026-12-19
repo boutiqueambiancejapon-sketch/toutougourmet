@@ -16,7 +16,7 @@ export const BESOINS: { id: string; label: string; re: RegExp }[] = [
 
 export const COMPLEMENTS = {
   h1: ['Compléments alimentaires pour', 'chien'] as [string, string],
-  title: 'Compléments alimentaires pour chien : {n} produits notés',
+  title: 'Compléments alimentaires pour chien : lesquels choisir ?',
   description: 'Compléments alimentaires et huiles pour chien notés sur 100 d\'après leur composition : articulations, digestion, peau et pelage, prix du jour.',
   chapo: "Un complément sert quand la ration ne couvre pas un besoin précis : articulations d'un chien âgé, pelage terne, digestion fragile. Les {n} produits ci-dessous sont notés sur leur composition déclarée. Ils ne remplacent ni un traitement ni l'avis du vétérinaire.",
   faq: [
