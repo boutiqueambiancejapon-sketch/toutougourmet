@@ -23,6 +23,8 @@ import { GuideFicheLink } from '@/components/guide/GuideFicheLink'
 import { UrgenceSuite } from '@/components/guide/UrgenceSuite'
 import type { Article } from '@/lib/mdx'
 import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
+import { dogChefFits } from '@/lib/rail-topic'
+import { MobileActionBar } from '@/components/rail/MobileActionBar'
 
 // @cdc 04-pages — gabarit d'article V2 (prototype docs/v2/prototype) : en-tête, puis
 // colonne de lecture + colonne de droite (sommaire, encart ration, marques).
@@ -47,6 +49,8 @@ export interface ArticleLayoutProps {
   /** Actualités (Discover) : image propre et lien de rubrique /actualites */
   coverImage?: { src: string; alt: string }
   categoryLink?: { href: string; label: string }
+  /** Barre du bas mobile (profil + scanner) : faux quand la page a déjà un bandeau partenaire collant. */
+  mobileBar?: boolean
 }
 
 const TLDR_ID = 'l-essentiel'
@@ -76,6 +80,7 @@ export function ArticleLayout({
   classementAfter,
   coverImage,
   categoryLink,
+  mobileBar = false,
 }: ArticleLayoutProps) {
   const { frontmatter, slug } = article
   const catSlug = categorySlug ?? frontmatter.categorySlug
@@ -100,6 +105,12 @@ export function ArticleLayout({
   const noPopup = endCta === 'fiche-link' || slug.startsWith('chien-mange-')
   const alternatives = getAlternativesLink(article)
   const answer = answerCardFor(article)
+  const race = breed ? { slug: breed.slug, name: breed.name } : undefined
+  const rail = {
+    race,
+    prix: !urgent,
+    dogChef: dogChefFits({ slug, categorySlug: catSlug, urgent, verdict: frontmatter.verdict }),
+  }
 
   return (
     <article className="bg-cream pb-20" {...(noPopup ? { 'data-no-popup': '' } : {})}>
@@ -150,9 +161,10 @@ export function ArticleLayout({
             <AuthorBox author={DEFAULT_AUTHOR} />
             <RelatedArticles currentSlug={currentSlug ?? slug} categorySlug={catSlug} allArticles={allArticles} />
           </div>
-          <ArticleAside toc={toc} seed={slug} urgent={urgent} />
+          <ArticleAside toc={toc} rail={rail} />
         </div>
       </div>
+      <MobileActionBar race={race?.slug} enabled={mobileBar && !urgent} />
     </article>
   )
 }

@@ -15,6 +15,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/chien/sante', label: 'Santé et alimentation' },
       { href: '/chien/race', label: 'Alimentation par race' },
       { href: '/guide-alimentation', label: 'Le guide gratuit (PDF)' },
+      { href: '/carnet-de-sante-chien', label: 'Carnet de santé du chien en ligne' },
       { href: '/mon-chien', label: 'Mon chien : ton espace gratuit' },
       { href: '/assistant', label: 'Poser une question à l’assistant' },
     ],

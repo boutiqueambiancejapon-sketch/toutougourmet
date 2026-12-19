@@ -7,6 +7,7 @@ import { accessoiresDe } from '@/lib/server/accessoires'
 import { AMAZON_TAG } from '@/lib/server/amazon'
 import { frTypo } from '@/lib/utils'
 import { AccessoireCarte } from './AccessoireCarte'
+import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { BoutiqueTete } from './BoutiqueSections'
 
 // @cdc boutique — page d'un rayon d'accessoires (comparatif façon facette) et page d'accueil des accessoires.
@@ -38,6 +39,7 @@ export async function AccessoiresRayon({ rayon }: { rayon: RayonAccessoire }) {
         <FaqList>{rayon.faq.map((q) => <FaqItem key={q.q} question={q.q}><p className="m-0">{q.a}</p></FaqItem>)}</FaqList>
       </section>
       <p className="m-0 max-w-[45rem] text-sm text-ink-3">Prix et caractéristiques relevés sur Amazon chaque nuit ; le prix affiché au moment de l&apos;achat fait foi. En tant que Partenaire Amazon, on réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+      <MobileActionBar />
     </div>
   )
 }
@@ -57,6 +59,7 @@ export async function AccessoiresAccueil() {
           <li key={r.slug}><Link href={`${ACCESSOIRES_PATH}/${r.slug}`} className={`flex min-h-24 flex-col justify-center gap-0.5 rounded-card px-4 py-3.5 !text-ink !no-underline hover:!underline ${fonds[i % 4]}`}><span className="font-semibold">{r.label}</span><span className="text-[13px] text-ink-2">{`${n} modèles comparés`}</span></Link></li>
         ))}
       </ul>
+      <MobileActionBar />
     </div>
   )
 }

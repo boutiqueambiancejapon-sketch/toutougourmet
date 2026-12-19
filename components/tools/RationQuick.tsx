@@ -26,7 +26,7 @@ const FOOD_TEXT: Record<Food, { what: string; density: string }> = {
   barf: { what: 'de BARF (cru) par jour', density: `un BARF à ${BARF_KCAL_100G} kcal les 100 g` },
 }
 
-export function RationQuick({ headingId }: { headingId: string }) {
+export function RationQuick({ headingId, bare = false }: { headingId: string; bare?: boolean }) {
   const weightId = useId()
   const [weight, setWeight] = useState('')
   const [age, setAge] = useState<AgeGroup>('adulte')
@@ -47,7 +47,7 @@ export function RationQuick({ headingId }: { headingId: string }) {
   return (
     <form
       aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-card border border-line bg-paper p-4 sm:gap-4 sm:p-6"
+      className={`flex flex-col gap-3 sm:gap-4 ${bare ? '' : 'rounded-card border border-line bg-paper p-4 sm:p-6'}`}
       onSubmit={(e) => {
         e.preventDefault()
         if (!valid) return
