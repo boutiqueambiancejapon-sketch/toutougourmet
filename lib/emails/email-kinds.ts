@@ -20,6 +20,7 @@ export const EMAIL_KIND_LABEL = {
   contact: 'Message de contact (au propriétaire)',
   'alerte-prix-confirmation': "Confirmation d'alerte prix",
   'alerte-prix': 'Alerte prix',
+  'rappel-soin': 'Rappel de soin (la veille)',
 } as const
 
 export type EmailKind = keyof typeof EMAIL_KIND_LABEL
