@@ -25,7 +25,7 @@ export const FONCTIONS: Fonction[] = [
   { titre: 'Sa gamelle notée', texte: 'Chaque paquet scanné rejoint son profil, avec sa note sur 100 et le prix au kilo.', exemple: ['Son paquet', 'note sur 100'], lien: { href: '/scanner', label: 'Le scanner' }, fond: 'bg-blue-bg' },
   { titre: 'Sa fiche de garde', texte: 'Repas, habitudes et numéros utiles sur une page à envoyer à la personne qui le garde.', exemple: ['Sarah garde Kumo', '26/12'], lien: { href: '/outils/fiche-de-garde', label: 'Fiche de garde' }, fond: 'bg-rose-bg' },
   { titre: 'Rappels vaccins et soins', texte: 'Vaccin, vermifuge, pipette : tu notes la date, un e-mail part la veille.', exemple: ['Pipette', 'mardi'], lien: { href: profilHref('page-carnet'), label: 'Noter ses rappels' }, fond: 'bg-green-bg' },
-  { titre: 'Carnet partagé', texte: 'Qui a donné le repas, qui a donné des friandises : il ne mange jamais deux fois.', exemple: ['Repas du soir', 'à faire'], fond: 'bg-amber-bg', bientot: true },
+  { titre: 'Carnet partagé', texte: 'Qui a donné le repas, qui a donné des friandises : il ne mange jamais deux fois.', exemple: ['Repas du soir', 'à faire'], lien: { href: profilHref('page-carnet'), label: 'Ouvrir son carnet' }, fond: 'bg-amber-bg' },
 ]
 
 export const COMPARATIF: { action: string; sans: string; avec: string }[] = [

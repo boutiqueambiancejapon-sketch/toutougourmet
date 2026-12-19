@@ -84,6 +84,7 @@ export default function CarnetPage() {
         src="/images/compte/ecran-famille.webp"
         alt="Exemple d'écran famille : planning de garde de la semaine et maîtres du chien"
         inverse
+        bientot
       />
       <Comparatif />
       <Etapes />

@@ -16,8 +16,8 @@ import {
 } from '@/components/icons'
 
 // @cdc compte V3 — entrées de l'espace compte, communes à la barre de gauche (ordinateur) et à la
-// barre du bas + feuille « Plus » (téléphone). Ordre de la maquette. Carnet partagé et famille :
-// visibles dans la barre de gauche, sans lien, marqués « bientôt » jusqu'à l'ouverture de leur page.
+// barre du bas + feuille « Plus » (téléphone). Ordre de la maquette. Une entrée pas encore ouverte
+// reste visible dans la barre de gauche, sans lien, marquée « bientôt ».
 
 export interface AccountNavItem {
   href: string
@@ -57,7 +57,7 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     { href: '/scanner', label: 'Scanner', short: 'Scanner', Icon: IconScan, tab: 2, match: (p) => p.startsWith('/scanner') },
     { href: `${base}/rappels`, label: 'Rappels et soins', short: 'Rappels', Icon: IconCalendar, tab: 3, match: (p) => p.startsWith(`${base}/rappels`) },
     { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, match: () => false },
-    { href: `${base}#carnet`, label: 'Carnet partagé', short: 'Carnet', Icon: IconNotebook, soon: true, match: () => false },
+    { href: `${base}/carnet`, label: 'Carnet partagé', short: 'Carnet', Icon: IconNotebook, match: (p) => p.startsWith(`${base}/carnet`) },
     { href: `${base}#famille`, label: 'Famille et maîtres', short: 'Famille', Icon: IconUsers, soon: true, match: () => false },
     { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconHeart, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
