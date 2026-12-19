@@ -13,6 +13,7 @@ import { RaceFoodSection, RACE_FOOD_ID, raceFoodHeading } from '@/components/rac
 import { RaceHealth, RaceNear, RACE_HEALTH_ID, RACE_NEAR_ID } from '@/components/race/RaceHealthAndNear'
 import { RaceAccountInvite } from '@/components/race/RaceAccountInvite'
 import { extractToc } from '@/lib/article-toc'
+import { articlesDeRace, tocAvecRace } from '@/lib/race-articles'
 import { isUrgentPage, urgentToc } from '@/lib/remark-urgent-first'
 import { getAlternativesLink } from '@/lib/alternatives-link'
 import { AlternativesLink } from '@/components/marques/AlternativesLink'
@@ -87,7 +88,7 @@ export function ArticleLayout({
   const breed = getBreedForArticle(slug)
   const urgent = isUrgentPage({ slug, categorySlug: catSlug, verdict: frontmatter.verdict })
   const headings = extractToc(article.rawContent).filter((item) => !/^tl;?dr$/i.test(item.text))
-  const toc = [
+  const tocBase = [
     ...(tldrItems.length > 0 && !urgent ? [{ id: TLDR_ID, text: "L'essentiel" }] : []),
     ...(breed
       ? [
@@ -98,6 +99,7 @@ export function ArticleLayout({
       : []),
     ...(urgent ? urgentToc(headings, article.rawContent) : headings),
   ]
+  const toc = breed && articlesDeRace(breed, allArticles, slug).length ? tocAvecRace(tocBase, breed) : tocBase
   const portion = getPortionCalc(article)
   const foods = breed ? getFoodVerdicts() : []
   const endCta = articleEndCta({ slug, categorySlug: catSlug, verdict: frontmatter.verdict })
