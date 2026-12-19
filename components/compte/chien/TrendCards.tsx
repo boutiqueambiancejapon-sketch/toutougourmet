@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { POINTS, weekStart } from '@/lib/compte/progress'
 import type { CostPoint } from '@/lib/server/cost-history'
 import { Bars } from './Bars'
+import { btnOutlineBlock } from '../espace/ui'
 
 // @cdc compte V3 — rangée des trois graphiques de l'accueil du chien (maquette : poids, coût par
 // jour, friandises). Données réelles seulement : coût tiré des prix Maxi Zoo relevés, scans et
@@ -60,12 +61,12 @@ export function TrendCards({ name, cost, costToday, scanDates, weighDates }: Tre
         ) : costToday !== null ? (
           <p className={note}>Au prix Maxi Zoo du jour. La courbe se remplit à chaque nouveau relevé de prix.</p>
         ) : (
-          <p className={note}>
-            Il faut sa fiche notée et son poids.{' '}
-            <Link href="/scanner" className="font-semibold text-orange-ink underline underline-offset-2">
+          <>
+            <p className={note}>Il faut sa fiche notée et son poids.</p>
+            <Link href="/scanner" className={`${btnOutlineBlock} mt-3`}>
               Scanner son paquet
             </Link>
-          </p>
+          </>
         )}
       </section>
       <section aria-labelledby="g-scans" className={card}>
