@@ -584,3 +584,10 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - `/carnet-de-sante-chien` : plus aucune pastille « Bientôt », comparatif « oui », FAQ « Qui voit… » réécrite (invités, dog sitter).
 - Écarts à la maquette : pas de « titre du mois » ni de « pari perdu » au classement (rien d'inventé : promenades, durée totale, la plus longue) ; pas de pastilles « petits jeux du foyer » ; les rappels e-mail vont toujours au propriétaire principal, pas à la personne qui a le chien ce jour-là.
 - Tests : `npx tsx scripts/test-carnet.ts`. Compte fictif « Pixel » : invités Josette (famille) et Sarah (dog sitter, 26/12 au 02/01).
+
+## 2026-12-19 soir : chantier V3, lot 5a, secret santa des chiens (Jules, dev)
+- Tables `app.santa_group` et `app.santa_member` (migration 0027, passée). Tirage en cercle : personne ne se tire, chaque chien offre au suivant.
+- Compte : `/compte/secret-santa` (groupes, création avec budget 10 à 50 € et jour de remise), `/compte/secret-santa/<id>` (chiens du groupe, patte du tirage comme index.html#santa, liste d'envies de 5 lignes avec liens Amazon par /go, invitations WhatsApp ou e-mail). Entrée « Secret santa » dans la barre du compte.
+- Invitation `/secret-santa/<jeton>` : hors Google, sans cache, limitée comme `/carnet/` (proxy.ts). Le copain crée son compte puis inscrit son chien ; profil créé avec le prénom s'il manque.
+- Page publique `/outils/secret-santa-chien` (vise « secret santa chien ») : tirage sans compte, un lien secret par maître (tirage encodé dans l'adresse, rien en base), idées de cadeaux à 10, 20 et 30 € vers nos rayons ou Amazon, FAQ. Ajoutée à la liste des outils.
+- Pas de déploiement lancé (consigne du propriétaire) : part avec le déploiement groupé. Reste du lot 5 : copains, anniversaire, carte d'identité, bibliothèque et guide PDF.

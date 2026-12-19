@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-19 21 h — Jules (dev)
+- V3 lot 5, morceau 1 (secret santa, pris en premier à cause de Noël) fusionné dans v2 : groupes et tirage dans le compte, invitation WhatsApp `/secret-santa/<jeton>`, page publique `/outils/secret-santa-chien` avec tirage sans compte. Migration 0027 passée.
+- Vérifié en local après construction : page publique à 390 et 1440 px, tirage puis lien secret puis patte, contrôle des boutons sans coupure.
+- Pas de déploiement lancé (consigne) : à contrôler en ligne après le déploiement groupé, pages du compte comprises.
+- Prochain dev : copains du chien, anniversaire `/k/<prenom>`, carte d'identité story, bibliothèque + guide PDF (envoi e-mail réel sur accord du propriétaire).
+
 ## 2026-12-19 20 h — Jules (dev)
 - Page du chien `/compte/chien/<id>` comparée à la maquette (ref-compte-accueil-1440.png) à 1440 et 390 px : fiche à gauche, grille 2 × 2, guide du mois, 3 graphiques, photo « Ajouter sa photo », barre dans l'ordre de la maquette : tout est en ligne.
 - Retouche : graphique « Coût par jour » vide, le lien souligné dans la phrase devient un bouton « Scanner son paquet ».
