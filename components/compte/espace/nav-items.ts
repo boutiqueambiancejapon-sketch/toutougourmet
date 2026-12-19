@@ -9,6 +9,7 @@ import {
   IconHome,
   IconScale,
   IconScan,
+  IconShare,
   IconHeart,
   IconNotebook,
   IconPaw,
@@ -74,6 +75,7 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     famille,
     { href: `${base}/copains`, label: 'Copains', short: 'Copains', Icon: IconPaw, match: (p) => p.startsWith(`${base}/copains`) },
     { href: `${base}/anniversaire`, label: 'Anniversaire', short: 'Anniversaire', Icon: IconCake, match: (p) => p.startsWith(`${base}/anniversaire`) },
+    { href: `${base}/carte`, label: "Carte d'identité", short: 'Carte', Icon: IconShare, match: (p) => p.startsWith(`${base}/carte`) },
     { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconHeart, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
   ]
