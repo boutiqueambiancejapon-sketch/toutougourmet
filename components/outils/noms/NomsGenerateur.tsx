@@ -59,7 +59,7 @@ export function NomsGenerateur() {
       {liste.length === 0 ? (
         <p className="m-0 rounded-card border border-dashed border-line-2 bg-paper p-5 text-center text-ink-2">Aucun nom avec cette lettre dans ce style. Choisis « Tous » dans les styles pour en voir plus.</p>
       ) : (
-        <ul role="list" className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-3 xl:grid-cols-4">
+        <ul role="list" className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-3">
           {liste.slice(0, n).map((x) => {
             const fav = favoris.includes(x.nom)
             return (

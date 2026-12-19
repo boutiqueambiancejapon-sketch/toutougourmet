@@ -44,12 +44,15 @@ const BRUT: Record<Style, string> = {
   anglais: 'Buddy m;Charlie x;Lucky x;Daisy f;Bailey x;Cooper m;Oscar m;Teddy m;Ruby f;Rosie f;Winston m;Archie m;Molly f;Poppy f;Bella f;Murphy m;Ziggy m;Harley x;Jack m;Lady f;Willow f;Queenie f;Quincy m;Yankee m;Echo x;Nelson m;Vicky f;Indy x;Ginger f;Kelly f;Xena f;Xander m;Flynn m;Penny f;Dexter m;Ellie f;Gatsby m',
 }
 
-export const NOMS: Nom[] = (Object.keys(BRUT) as Style[]).flatMap((style) =>
+const PAR_STYLE: Nom[][] = (Object.keys(BRUT) as Style[]).map((style) =>
   BRUT[style].split(';').map((l) => {
     const [nom, sexe, ...sens] = l.split(' ')
     return { nom, sexe: sexe as Sexe, style, ...(sens.length ? { sens: sens.join(' ') } : {}) }
   }),
 )
+
+/** Styles entremêlés (un japonais, un gourmand, un mythologique…) pour que la liste de départ soit variée. */
+export const NOMS: Nom[] = Array.from({ length: Math.max(...PAR_STYLE.map((l) => l.length)) }, (_, i) => PAR_STYLE.map((l) => l[i])).flat().filter((n): n is Nom => Boolean(n))
 
 export const LETTRES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
