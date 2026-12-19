@@ -5,10 +5,11 @@ import { useEffect } from 'react'
 // @cdc 04-pages — contournement Safari iOS 26 : après un défilement ou la fermeture du clavier, la
 // barre `fixed bottom-0` reste parfois accrochée au milieu de l'écran (WebKit 297779, FB20249802).
 // On la ramène au bas de la zone visible avec visualViewport ; décalage nul sur les autres navigateurs.
-export function TabBarViewportFix() {
+// `selector` : la barre du compte (data-account-bar) réutilise le même correctif.
+export function TabBarViewportFix({ selector = '[data-tabbar]' }: { selector?: string }) {
   useEffect(() => {
     const vv = window.visualViewport
-    const bar = document.querySelector<HTMLElement>('[data-tabbar]')
+    const bar = document.querySelector<HTMLElement>(selector)
     if (!vv || !bar) return
     let frame = 0
     const place = () => {
@@ -34,6 +35,6 @@ export function TabBarViewportFix() {
       vv.removeEventListener('scroll', place)
       window.removeEventListener('scroll', place)
     }
-  }, [])
+  }, [selector])
   return null
 }

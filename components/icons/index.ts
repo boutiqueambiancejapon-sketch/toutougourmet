@@ -7,3 +7,4 @@ export {
 } from './line-icons'
 export { CategoryIcon, VerdictIcon, type VerdictKind } from './semantic'
 export { IconGear, IconTag, IconMail, IconLock, IconDownload, IconLogout, IconTrash, IconPlus, IconMinus, IconShare, IconPhone, IconClipboard } from './app-icons'
+export { IconCalendar, IconUsers, IconNotebook, IconChat, IconDots } from './account-icons'
