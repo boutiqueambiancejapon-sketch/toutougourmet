@@ -4,7 +4,7 @@ import { FaqItem, FaqList } from '@/components/article/Faq'
 import { OtherTools } from './OtherTools'
 import type { ToolSlug } from './tool-list'
 import { titleTypo } from '@/lib/title-typo'
-import { WithRail } from '@/components/rail/PageRail'
+import { WithRail, type RailOptions } from '@/components/rail/PageRail'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 
 // @cdc V3 — colonne de droite (profil, scanner, prix du jour ; Dog Chef sur les outils d'alimentation) et barre du bas.
@@ -41,9 +41,11 @@ interface ToolPageProps {
   before?: ReactNode
   /** JSON-LD supplémentaires (ex. HowTo), rendus côté serveur avec les autres */
   jsonLd?: object[]
+  /** Textes de la carte profil de la colonne de droite, adaptés à l'outil */
+  rail?: Pick<RailOptions, 'titre' | 'texte' | 'bouton'>
 }
 
-export function ToolPage({ slug, path, crumb, title, lead, children, methodTitle, method, faqTitle, faq, app, after, before, jsonLd = [] }: ToolPageProps) {
+export function ToolPage({ slug, path, crumb, title, lead, children, methodTitle, method, faqTitle, faq, app, after, before, jsonLd = [], rail }: ToolPageProps) {
   const webAppJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -72,7 +74,7 @@ export function ToolPage({ slug, path, crumb, title, lead, children, methodTitle
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />
       ))}
       <div className="v2 mx-auto max-w-page px-4 pt-4 pb-16 md:px-8 md:pt-8">
-      <WithRail options={{ dogChef: DOG_CHEF_TOOLS.includes(slug), poids: slug === 'ration' }}>
+      <WithRail options={{ ...rail, dogChef: DOG_CHEF_TOOLS.includes(slug), poids: slug === 'ration' }}>
       <div className="flex max-w-[52rem] flex-col gap-12">
         <div className="flex flex-col gap-4">
           <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, { label: 'Outils', href: '/outils' }, { label: crumb }]} />
