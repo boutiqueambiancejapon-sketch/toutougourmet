@@ -52,7 +52,7 @@ Mathias, non technique, francophone, suit souvent depuis son iPhone et veut des 
 - Pas de `'use client'` dans un `page.tsx` : on isole l'interactif dans un sous-composant pour que le texte indexable (H1, H2, paragraphes, listes) soit rendu côté serveur. Vérification : `curl` sur la page renvoie le H1 et le premier paragraphe sans JavaScript.
 - Chaque `fetch` dit explicitement son cache (`next: { revalidate }` ou `cache: 'no-store'`).
 - Polices par `next/font` seulement, 2 familles au plus (Fraunces et DM Sans, 3 graisses ; exception notée dans DECISIONS.md). `adjustFontFallback` manque encore sur les deux : l'ajouter si on touche `layout.tsx`.
-- Pas de Framer Motion sur ce qui est visible sans défiler : il alourdit le premier affichage.
+- Bibliothèque d'animation (Motion, GSAP, Lottie…) permise si les Core Web Vitals restent bons, mesurés avant et après sur mobile (LCP < 2,5 s, INP < 200 ms, CLS < 0,1) ; jamais pour afficher le titre, version sans animation pour `prefers-reduced-motion` (propriétaire, 19/12/2026).
 - `unsafe-eval` dans la CSP vient de Plausible : exception notée dans DECISIONS.md.
 - Les remises partenaires viennent seulement de `data/partner-discounts.ts`, pour qu'un code expiré se corrige à un seul endroit.
 - Boutons sur une seule ligne (`whitespace-nowrap`) ; composants de 150 lignes au plus ; un TODO porte un numéro d'issue GitHub.
