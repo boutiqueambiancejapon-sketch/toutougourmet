@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { ToolPage, type FaqEntry } from '@/components/outils/ToolPage'
 import { NomsGenerateur } from '@/components/outils/noms/NomsGenerateur'
 import { NOMS } from '@/lib/outils/noms'
+import { NomsLiens } from '@/components/outils/noms/NomsLiens'
 
 const URL = 'https://www.toutou-gourmet.com/outils/noms-de-chien'
 
@@ -45,6 +46,7 @@ export default function NomsDeChienPage() {
           </div>
         </div>
       }
+      after={<NomsLiens actuel="/outils/noms-de-chien" />}
       faqTitle="Questions fréquentes sur le nom du chien"
       faq={faq}
       app={{ name: 'Générateur de noms de chien | Toutou Gourmet', description: 'Idées de noms de chien par sexe, style, race et lettre du LOF.' }}
