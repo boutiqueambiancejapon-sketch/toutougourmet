@@ -21,6 +21,12 @@ const GROUPES: { titre: string; slugs: SegmentSlug[] }[] = [
 const SEGS = GROUPES.flatMap((g) => g.slugs).map((s) => SEGMENTS.find((x) => x.slug === s)).filter((s) => s !== undefined)
 const kgDe = (r: RankedRecipe) => r.buy?.prix?.prixKg ?? r.amazon?.prixKg ?? null
 
+/** Plus petit prix au kilo parmi les recettes notées 70 ou plus (titre Google « Dès X €/kg »). */
+export function prixDes(list: RankedRecipe[]): number | null {
+  const kg = list.filter((r) => r.score >= 70).map(kgDe).filter((k): k is number => typeof k === 'number' && k > 0)
+  return kg.length ? Math.min(...kg) : null
+}
+
 export async function croquettesDe(f: Facette | null): Promise<RankedRecipe[]> {
   const all = (await rankedRecipes()).filter((r) => r.noun === 'croquettes')
   const seg = f?.segment ? SEGMENTS.find((s) => s.slug === f.segment) : undefined

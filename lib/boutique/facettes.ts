@@ -26,7 +26,7 @@ export interface Facette {
 
 export const HUB: Omit<Facette, 'slug' | 'segment' | 'label'> = {
   h1: ['Croquettes pour', 'chien'],
-  title: 'Croquettes pour chien : {n} recettes notées, prix du jour',
+  title: 'Croquettes pour chien : lesquelles choisir ?{dès}',
   description: "Croquettes pour chien notées sur 100 d'après l'étiquette, prix au kilo chez Maxi Zoo et Amazon. Chiot, stérilisé, sans céréales, hypoallergéniques.",
   chapo: 'Une bonne croquette affiche une viande nommée en premier ingrédient, au moins 25 % de protéines et aucun sucre ajouté. Les {n} recettes ci-dessous sont notées sur 100 d\'après leur étiquette, avec le prix du jour au kilo.',
   classement: '/meilleures-croquettes',
@@ -41,7 +41,7 @@ export const HUB: Omit<Facette, 'slug' | 'segment' | 'label'> = {
 export const FACETTES: Facette[] = [
   {
     slug: 'chiot', segment: 'chiot', label: 'Chiot', h1: ['Croquettes pour', 'chiot'],
-    title: 'Croquettes pour chiot : {n} recettes notées et leur prix',
+    title: 'Croquettes pour chiot : lesquelles choisir ?{dès}',
     description: "Croquettes pour chiot notées sur 100, de la petite à la grande race, avec le prix au kilo du jour et la ration selon l'âge.",
     chapo: "Un chiot a besoin de plus de protéines et d'un calcium dosé pour sa taille adulte : une grande race grandit trop vite avec une recette trop riche. Voici les {n} recettes chiot notées sur leur étiquette, avec le prix du jour.",
     classement: '/meilleures-croquettes/chiot',
@@ -53,7 +53,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'sterilise', segment: 'sterilise', label: 'Chien stérilisé', h1: ['Croquettes pour chien', 'stérilisé'],
-    title: 'Croquettes pour chien stérilisé : {n} recettes notées',
+    title: 'Croquettes chien stérilisé : lesquelles choisir ?{dès}',
     description: 'Croquettes pour chien stérilisé notées sur 100 : moins de gras, plus de fibres, avec le prix au kilo du jour chez Maxi Zoo et Amazon.',
     chapo: "Après la stérilisation, les besoins en énergie baissent et l'appétit, lui, augmente : sans changer de croquettes, le chien prend vite du poids. Ces {n} recettes pour chien stérilisé sont notées sur leur étiquette, avec le prix du jour.",
     classement: '/chien/alimentation-quotidienne/croquettes-chien-sterilise',
@@ -64,7 +64,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'sans-cereales', segment: 'sans-cereales', label: 'Sans céréales', h1: ['Croquettes', 'sans céréales'],
-    title: 'Croquettes sans céréales pour chien : {n} recettes notées',
+    title: 'Croquettes sans céréales : lesquelles choisir ?{dès}',
     description: 'Croquettes sans céréales pour chien notées sur 100 d\'après l\'étiquette, avec le prix au kilo du jour chez Maxi Zoo et Amazon.',
     chapo: "Sans céréales ne veut pas dire sans glucides : pomme de terre, pois ou patate douce prennent souvent la place du blé. Ces {n} recettes sans céréales sont notées sur leur étiquette, la viande en premier compte plus que l'absence de blé.",
     classement: '/chien/alimentation-quotidienne/croquettes-sans-cereales-chien',
@@ -75,7 +75,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'hypoallergeniques', segment: 'hypoallergeniques', label: 'Hypoallergéniques', h1: ['Croquettes', 'hypoallergéniques'],
-    title: 'Croquettes hypoallergéniques pour chien : {n} recettes',
+    title: 'Croquettes hypoallergéniques pour chien : laquelle prendre ?',
     description: 'Croquettes hypoallergéniques pour chien notées sur 100, avec leur source de protéines et le prix au kilo du jour.',
     chapo: "Démangeaisons, oreilles rouges, selles molles : une croquette à une seule protéine animale aide à trouver l'aliment en cause, avec ton vétérinaire. Voici les {n} recettes hypoallergéniques notées sur leur étiquette.",
     classement: '/chien/alimentation-quotidienne/croquettes-chien-allergique',
@@ -86,7 +86,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'senior', segment: 'senior', label: 'Senior', h1: ['Croquettes pour chien', 'senior'],
-    title: 'Croquettes pour chien senior : {n} recettes notées',
+    title: 'Croquettes chien senior : lesquelles choisir ?{dès}',
     description: 'Croquettes pour chien senior notées sur 100, avec le prix au kilo du jour chez Maxi Zoo et Amazon.',
     chapo: "Après 7 ans (5 à 6 ans pour une grande race), un chien bouge moins mais garde besoin de protéines pour ses muscles. Ces {n} recettes senior sont notées sur leur étiquette, avec le prix du jour.",
     classement: '/chien/avis-marques/meilleures-croquettes-chien-senior',
@@ -97,7 +97,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'petit-chien', segment: 'petit-chien', label: 'Petit chien', h1: ['Croquettes pour', 'petit chien'],
-    title: 'Croquettes pour petit chien : {n} recettes notées',
+    title: 'Croquettes pour petit chien : lesquelles choisir ?{dès}',
     description: 'Croquettes pour petit chien (mini, small) notées sur 100, petite taille de croquette, avec le prix au kilo du jour.',
     chapo: "Un petit chien brûle plus d'énergie par kilo qu'un grand et mâche des croquettes plus petites. Voici les {n} recettes pour petit chien notées sur leur étiquette, avec le prix du jour au kilo.",
     classement: '/chien/avis-marques/meilleures-croquettes-petit-chien',
@@ -108,7 +108,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'grand-chien', segment: 'grand-chien', label: 'Grand chien', h1: ['Croquettes pour', 'grand chien'],
-    title: 'Croquettes pour grand chien : {n} recettes notées',
+    title: 'Croquettes pour grand chien : le gros sac au meilleur prix',
     description: 'Croquettes pour grand chien (maxi, large) notées sur 100, avec le prix au kilo du jour et le prix du gros sac.',
     chapo: "Un grand chien mange 400 à 600 g par jour : le prix au kilo pèse vite dans le budget, et ses articulations demandent une recette adaptée. Voici les {n} recettes pour grand chien notées sur leur étiquette.",
     classement: '/meilleures-croquettes/grand-chien',
@@ -119,7 +119,7 @@ export const FACETTES: Facette[] = [
   },
   {
     slug: 'pas-cher', segment: null, maxKg: 5, label: 'Pas cher', h1: ['Croquettes pour chien', 'pas cher'],
-    title: 'Croquettes pour chien pas cher : {n} recettes à moins de 5 €/kg',
+    title: 'Croquettes pour chien pas cher : bien notées sous 5 €/kg',
     description: 'Croquettes pour chien à moins de 5 € le kilo, notées sur 100 : les recettes correctes au prix le plus bas, prix du jour.',
     chapo: "Bien nourrir son chien ne demande pas de payer 12 € le kilo. Ces {n} recettes coûtent moins de 5 € le kilo aujourd'hui, et leur note sur 100 montre lesquelles restent correctes.",
     classement: '/meilleures-croquettes',
@@ -131,7 +131,10 @@ export const FACETTES: Facette[] = [
 ]
 
 export const facetteBySlug = (slug: string): Facette | undefined => FACETTES.find((f) => f.slug === slug)
-export const fill = (s: string, n: number): string => s.replace('{n}', String(n))
+/** Titre Google : pas de compteur (« 378 recettes notées » fait inventaire), une question ou un prix réel.
+ *  `{dès}` devient « Dès 4,20 €/kg » avec le plus petit prix au kilo d'une recette notée 70 ou plus, sinon disparaît. */
+export const fill = (s: string, n: number, prixKg?: number | null): string =>
+  s.replace('{n}', String(n)).replace('{dès}', prixKg ? ` Dès ${prixKg.toFixed(2).replace('.', ',')} €/kg` : '')
 
 export const RACES: [string, string][] = [
   ['Bouledogue français', 'bouledogue-francais'], ['Berger australien', 'berger-australien'], ['Staffordshire', 'staffordshire-bull-terrier'],
