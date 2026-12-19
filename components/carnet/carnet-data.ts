@@ -7,8 +7,8 @@ import { profilHref } from '@/components/rail/rail-links'
 const KUMO = computeRation({ animal: 'chien', weightKg: 9.8, ageGroup: 'adulte', activityLevel: 'normal', sterilized: true })
 
 // @cdc V3 — contenu de la page publique /carnet-de-sante-chien (maquette compte-gratuit.html, validée le 19/12/2026).
-// `bientot` : fonction du lot 3 du chantier V3, pas encore ouverte dans le compte. On l'annonce comme telle, jamais
-// comme disponible ; retirer le drapeau le jour où elle ouvre.
+// `bientot` : fonction pas encore ouverte dans le compte. On l'annonce comme telle, jamais comme disponible ;
+// retirer le drapeau le jour où elle ouvre. Tout le lot 3 est ouvert depuis le 19/12/2026.
 
 export interface Fonction {
   titre: string
@@ -36,7 +36,7 @@ export const COMPARATIF: { action: string; sans: string; avec: string }[] = [
   { action: 'Savoir si un aliment lui convient, fiche par fiche', sans: 'non', avec: 'oui' },
   { action: 'Questions à Milo, l’assistant', sans: '1', avec: `${QUESTIONS_PAR_JOUR} par jour` },
   { action: 'Rappels vaccins, vermifuge, pipette par e-mail', sans: 'non', avec: 'oui' },
-  { action: 'Carnet partagé avec la famille et le dog sitter', sans: 'non', avec: 'bientôt' },
+  { action: 'Carnet partagé avec la famille et le dog sitter', sans: 'non', avec: 'oui' },
 ]
 
 export const ETAPES: { titre: string; texte: string }[] = [
@@ -56,7 +56,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Qui voit les informations de mon chien ?',
-    a: 'Toi seul. On ne transmet ton adresse à personne, et tu peux supprimer ton compte et ses données depuis les réglages.',
+    a: 'Toi, et les personnes que tu invites au carnet de ton chien. Le dog sitter ne voit ni les adresses ni rien après la garde. On ne transmet ton adresse e-mail à personne, et tu peux supprimer ton compte et ses données depuis les réglages.',
   },
   {
     q: 'Ce carnet remplace-t-il le carnet de santé du vétérinaire ?',
