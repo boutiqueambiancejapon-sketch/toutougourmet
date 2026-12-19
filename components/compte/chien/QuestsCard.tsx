@@ -12,26 +12,27 @@ export function QuestsCard({ quests, openPoints }: { quests: Quest[]; openPoints
     <Panel
       id="quetes"
       title="Quêtes de la semaine"
-      action={openPoints > 0 ? <span className="text-sm font-bold text-orange-ink">{`+${openPoints} pts à gagner`}</span> : <span className="text-sm font-bold text-green-ink">Tout est fait</span>}
+      compact
+      action={openPoints > 0 ? <span className="whitespace-nowrap text-[13.5px] font-semibold text-orange-ink">{`+${openPoints} pts`}</span> : <span className="whitespace-nowrap text-[13.5px] font-semibold text-green-ink">Tout est fait</span>}
     >
       <ul role="list" className="m-0 flex list-none flex-col p-0">
         {quests.map((q) => (
-          <li key={q.key} className="m-0 border-b border-line py-2.5 last:border-b-0 first:pt-0 last:pb-0">
+          <li key={q.key} className="m-0 border-b border-line py-2 last:border-b-0 first:pt-0 last:pb-0">
             <Link href={q.href} className="flex min-h-11 items-center gap-3 text-ink no-underline">
               <span
                 aria-hidden="true"
-                className={`grid size-7 shrink-0 place-items-center rounded-box border-2 ${q.done ? 'border-green-strong bg-green-strong text-paper' : 'border-line-2 bg-paper'}`}
+                className={`grid size-6 shrink-0 place-items-center rounded-[7px] border-2 ${q.done ? 'border-green-strong bg-green-strong text-paper' : 'border-line-2 bg-paper'}`}
               >
                 {q.done ? <IconCheck className="size-4" /> : null}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className={`text-base font-bold ${q.done ? 'text-ink-2 line-through' : ''}`}>
+                <span className={`text-[15px] font-bold ${q.done ? 'text-ink-3 line-through' : ''}`}>
                   {q.label}
                   <span className="sr-only">{q.done ? ' : fait' : ' : à faire'}</span>
                 </span>
-                <span className="text-sm text-ink-2">{q.hint}</span>
+                <span className="text-[13px] text-ink-3">{q.hint}</span>
               </span>
-              <span className="shrink-0 text-sm font-bold text-orange-ink">{`+${q.points}`}</span>
+              <span className="shrink-0 whitespace-nowrap text-[13px] font-bold text-orange-ink">{`+${q.points}`}</span>
             </Link>
           </li>
         ))}

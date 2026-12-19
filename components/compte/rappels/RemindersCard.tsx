@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { daysBetween, repeatLabel, type Occurrence } from '@/lib/compte/rappels'
 import { Panel } from '../espace/Panel'
-import { linkAction } from '../espace/ui'
+import { linkBloc } from '../espace/ui'
 import { ReminderLine } from './ReminderLine'
 
 // @cdc V3 lot 3 — carte « Rappels » de l'accueil du chien : les 3 prochaines échéances.
@@ -9,7 +9,7 @@ export function RemindersCard({ dogId, occ, today }: { dogId: string; occ: Occur
   const href = `/compte/chien/${dogId}/rappels`
   const next = occ.filter((o) => o.date >= today).slice(0, 3)
   return (
-    <Panel id="rappels" title="Rappels" action={next.length ? <Link href={href} className={linkAction}>Tout voir</Link> : null}>
+    <Panel id="rappels" title="Rappels" compact action={<Link href={href} className={linkBloc}>{next.length ? 'Tout voir' : 'Ajouter'}</Link>}>
       {next.length ? (
         <div>
           {next.map((o) => (

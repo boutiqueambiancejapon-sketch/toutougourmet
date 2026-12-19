@@ -26,7 +26,7 @@ export function AccountBottomBar({ dogs }: { dogs: AccountDog[] }) {
   }, [open])
   const id = currentDogId(path, dogs)
   const dog = dogs.find((d) => d.id === id)
-  const items = dogItems(dog)
+  const items = dogItems(dog).filter((i) => !i.soon)
   const tabs = items.filter((i) => i.tab).sort((a, b) => (a.tab ?? 0) - (b.tab ?? 0)).slice(0, 4)
   return (
     <>
