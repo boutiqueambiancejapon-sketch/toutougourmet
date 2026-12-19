@@ -71,6 +71,7 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, match: () => false },
     { href: `${base}/carnet`, label: 'Carnet partagé', short: 'Carnet', Icon: IconNotebook, match: (p) => p.startsWith(`${base}/carnet`) },
     famille,
+    { href: `${base}/copains`, label: 'Copains', short: 'Copains', Icon: IconPaw, match: (p) => p.startsWith(`${base}/copains`) },
     { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconHeart, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
   ]
