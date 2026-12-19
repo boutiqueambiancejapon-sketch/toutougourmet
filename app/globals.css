@@ -220,6 +220,8 @@ main { overflow-x: clip; }
    il prend la place de la barre d'onglets, jusqu'à sa fermeture. */
 html[data-sticky] [data-tabbar],
 html[data-popup] [data-tabbar] { display: none; }
+/* Espace compte : sa propre barre du bas (AccountBottomBar) prend la place de celle du site. */
+body:has([data-account-bar]) [data-tabbar] { display: none; }
 html[data-sticky] [data-milo],
 html[data-popup] [data-milo] { display: none; }
 /* Une page qui porte déjà sa demande du guide ne la répète pas dans le pied de page (audit mobile 2026-11-04). */

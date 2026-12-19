@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { PageHeading } from '@/components/compte/espace/PageHeading'
 import { Panel } from '@/components/compte/espace/Panel'
 import { btnOutline, btnPrimary } from '@/components/compte/espace/ui'
 import { dogFacts } from '@/components/compte/DogCard'
-import { DogDiet } from '@/components/compte/DogDiet'
+import { DogIdCard } from '@/components/compte/chien/DogIdCard'
+import { GamelleCard } from '@/components/compte/chien/GamelleCard'
+import { QuestsCard } from '@/components/compte/chien/QuestsCard'
 import { FormNotice } from '@/components/compte/fields'
 import { WeightAlert, WeightAlertTeaser } from '@/components/compte/WeightAlert'
 import { WeightChart } from '@/components/compte/WeightChart'
@@ -13,17 +14,21 @@ import { WeightForm } from '@/components/compte/WeightForm'
 import { WeightList } from '@/components/compte/WeightList'
 import { rationHref } from '@/components/outils/ration-params'
 import { getBreedBySlug } from '@/data/breeds'
-import { ageGroupOf } from '@/lib/dog-profile'
+import { computeProgress } from '@/lib/compte/progress'
+import { ageGroupOf, formatKg } from '@/lib/dog-profile'
 import { planOf } from '@/lib/server/membership'
 import { weightTrend } from '@/lib/weight-trend'
 import { getSessionUser } from '@/lib/server/auth'
 import { todayIso } from '@/lib/server/dog-form'
-import { dogExtrasReady, getDog, listWeights } from '@/lib/server/dogs'
-import { getFoodLink } from '@/lib/server/food-suggest'
+import { getDog, listWeights } from '@/lib/server/dogs'
+import { dailyRation, getGamelle } from '@/lib/server/gamelle'
+import { listUserScans } from '@/lib/server/scanner'
 import { addWeightAction } from '@/app/(fr)/compte/actions'
 
-export const metadata: Metadata = { title: 'Profil du chien' }
+export const metadata: Metadata = { title: 'Accueil du chien', robots: { index: false } }
 
+// @cdc compte V3 — accueil du chien (maquette toutou-v3/compte.html, écran « Accueil ») : carte
+// d'identité avec niveau et badges, gamelle notée et ration, quêtes de la semaine, poids et courbe.
 export default async function DogPage({
   params,
   searchParams,
@@ -36,12 +41,12 @@ export default async function DogPage({
   if (!user) redirect(`/compte/connexion?retour=/compte/chien/${encodeURIComponent(id)}`)
   const dog = await getDog(user.id, id)
   if (!dog) notFound()
-  const [weights, query, plan, extras, foodLink] = await Promise.all([
+  const [weights, query, plan, gamelle, scans] = await Promise.all([
     listWeights(dog.id),
     searchParams,
     planOf(user.id),
-    dogExtrasReady(),
-    getFoodLink(dog.foodSlug),
+    getGamelle(dog.foodSlug),
+    listUserScans(user.id, 200).catch(() => []),
   ])
   // listWeights : plus récente en premier ; la courbe et l'alerte lisent dans l'ordre des dates.
   const points = [...weights].reverse().map((w) => ({ date: w.date, weightKg: w.weightKg }))
@@ -50,49 +55,61 @@ export default async function DogPage({
   const ideal = breed?.weightKg[0] && breed.weightKg[1]
     ? { min: breed.weightKg[0], max: breed.weightKg[1], label: `Poids adulte de la race : ${breed.weightKg[0]} à ${breed.weightKg[1]} kg` }
     : undefined
-  const ration = dog.weightKg
-    ? rationHref({ weightKg: dog.weightKg, ageGroup: ageGroupOf(dog.birthDate) ?? 'adulte', activityLevel: dog.activity, sterilized: dog.sterilized, food: 'croquettes' })
+  const weightKg = weights[0]?.weightKg ?? dog.weightKg
+  const ration = dailyRation({ ...dog, weightKg }, gamelle)
+  const progress = computeProgress(
+    {
+      name: dog.name,
+      profileComplete: Boolean(dog.breedSlug && dog.birthDate && weightKg && dog.food),
+      weighDates: weights.map((w) => w.date),
+      scanDates: scans.map((s) => s.at),
+      foodScore: gamelle?.score ?? null,
+    },
+    dog.id,
+  )
+  const rationLink = weightKg
+    ? rationHref({ weightKg, ageGroup: ageGroupOf(dog.birthDate) ?? 'adulte', activityLevel: dog.activity, sterilized: dog.sterilized, food: 'croquettes' })
     : null
 
   return (
     <>
-      <PageHeading
-        title={dog.name}
-        back={{ href: '/compte/chiens', label: 'Mes chiens' }}
-        lead={<p>{dogFacts(dog).join(' · ')}</p>}
-      />
-      <div className="flex flex-wrap gap-3">
-        {ration ? (
-          <Link href={ration} className={btnPrimary}>
-            Calculer sa ration
-          </Link>
-        ) : null}
-        <Link href={`/compte/chien/${dog.id}/garde`} className={btnOutline}>
-          Fiche de garde
-        </Link>
-        <Link href={`/compte/chien/${dog.id}/modifier`} className={btnOutline}>
-          Modifier le profil
-        </Link>
-      </div>
       {query.pesee ? <FormNotice tone="info">Pesée enregistrée.</FormNotice> : null}
       {trend ? <WeightAlert dog={dog} trend={trend} /> : null}
-      {extras ? (
-        <Panel id="repas" title="Son alimentation">
-          <DogDiet dog={dog} link={foodLink} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)] lg:items-start">
+        <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} />
+        <div className="grid content-start gap-6 xl:grid-cols-2">
+          <GamelleCard dogId={dog.id} name={dog.name} food={dog.food} gamelle={gamelle} ration={ration} allergies={dog.allergies} />
+          <QuestsCard quests={progress.quests} openPoints={progress.openPoints} />
+          <div className="flex flex-wrap gap-3 xl:col-span-2">
+            {rationLink ? (
+              <Link href={rationLink} className={btnPrimary}>
+                Détail de sa ration
+              </Link>
+            ) : null}
+            <Link href={`/compte/chien/${dog.id}/garde`} className={btnOutline}>
+              Fiche de garde
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+        <Panel
+          id="poids"
+          title="Poids"
+          action={weightKg ? <span className="font-display text-2xl font-black text-ink">{formatKg(weightKg)}</span> : null}
+        >
+          {points.length > 0 ? (
+            <WeightChart name={dog.name} points={points} ideal={ideal} />
+          ) : (
+            <p className="m-0 text-base text-ink-2">La courbe apparaît dès la première pesée.</p>
+          )}
+          {plan === 'premium' ? null : <WeightAlertTeaser />}
         </Panel>
-      ) : null}
-      <Panel id="courbe" title="Sa courbe de poids">
-        {points.length > 0 ? (
-          <WeightChart name={dog.name} points={points} ideal={ideal} />
-        ) : (
-          <p className="m-0 text-base text-ink-2">La courbe apparaît dès la première pesée.</p>
-        )}
-        {plan === 'premium' ? null : <WeightAlertTeaser />}
-      </Panel>
-      <Panel id="pesees" title="Ses pesées">
-        <WeightForm action={addWeightAction.bind(null, dog.id)} today={todayIso()} />
-        <WeightList entries={weights} />
-      </Panel>
+        <Panel id="pesees" title="Ses pesées">
+          <WeightForm action={addWeightAction.bind(null, dog.id)} today={todayIso()} />
+          <WeightList entries={weights} />
+        </Panel>
+      </div>
     </>
   )
 }
