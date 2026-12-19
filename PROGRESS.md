@@ -591,3 +591,11 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - Invitation `/secret-santa/<jeton>` : hors Google, sans cache, limitée comme `/carnet/` (proxy.ts). Le copain crée son compte puis inscrit son chien ; profil créé avec le prénom s'il manque.
 - Page publique `/outils/secret-santa-chien` (vise « secret santa chien ») : tirage sans compte, un lien secret par maître (tirage encodé dans l'adresse, rien en base), idées de cadeaux à 10, 20 et 30 € vers nos rayons ou Amazon, FAQ. Ajoutée à la liste des outils.
 - Pas de déploiement lancé (consigne du propriétaire) : part avec le déploiement groupé. Reste du lot 5 : copains, anniversaire, carte d'identité, bibliothèque et guide PDF.
+
+## 2026-12-19 nuit : chantier V3, lot 5b, copains du chien (Jules, dev)
+- Table `app.dog_friend` (migration 0028, passée) : une ligne par invitation, le copain qui accepte remplit `friend_dog_id`. Lecture dans les deux sens, aucun doublon si les deux chiens s'invitent.
+- `/compte/chien/<id>/copains` (maquette compte.html#copains) : cartes à l'initiale, race, prénom du maître, jour d'anniversaire (orangé sous 30 jours, triées par date), invitations en attente en pointillé avec « Relancer » (WhatsApp) et « Retirer » ; « À quoi sert la liste » et « Prochain anniversaire ». Entrée « Copains » dans la barre du compte. 10 invitations en attente au plus.
+- Lien `/copains/<jeton>` (groupe `(garde)`, noindex, interdit dans robots, limité dans proxy.ts) : compte gratuit puis choix du chien ou création de son profil avec le prénom. Export RGPD complété.
+- Vérifié en ligne (release 8d69b78e) : invitation créée, acceptée par un second compte fictif (capture-jules2@toutou-gourmet.com, chien « Biscotte »), carte visible chez Pixel, captures 1440 et 390 px, boutons sur une ligne. Le secret santa (lot 5a) est aussi en ligne : /outils/secret-santa-chien répond 200.
+- Écart à la maquette : pas de lien « liste d'envies » ni « livre d'or » sur le prochain anniversaire (viendront avec le morceau anniversaire) ; l'usage « Anniversaires » ne promet pas encore d'e-mail.
+- Reste du lot 5 : anniversaire `/k/<prenom>` + e-mail J-7, carte d'identité story, bibliothèque + guide PDF.

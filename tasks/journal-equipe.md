@@ -1,5 +1,12 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-19 22 h 15 — Jules (dev)
+- V3 lot 5, morceau 2 (copains du chien) en ligne : `/compte/chien/<id>/copains`, invitation WhatsApp `/copains/<jeton>` qui crée le profil du chien de l'invité. Migration 0028 passée, release 8d69b78e.
+- Vérifié en ligne : invitation, acceptation par un second compte fictif, captures 1440 et 390 px, noindex et robots, aucun bouton sur 2 lignes. Le secret santa est en ligne aussi (200).
+- Étiquette de sauvegarde : sauvegarde-2026-12-19-copains.
+- Prochain dev : anniversaire `/k/<prenom>` (page, envies, livre d'or, recette, e-mail J-7), puis carte d'identité story, puis bibliothèque + guide PDF.
+- `tasks/equipe.md` toujours absent : tableau non mis à jour.
+
 ## 2026-12-19 21 h 30 — Jules (dev)
 - Mission « lot 3, morceaux 4 et 5 » reçue en double : déjà fusionnée (87ca5e99, 31b4ec4a, finitions 03eb4408) et en ligne (release 03eb440885cf).
 - Contrôlé en ligne : /carnet-de-sante-chien 200, 0 pastille « Bientôt » ; /compte/chien/<id>/carnet et /famille renvoient vers la connexion ; /carnet/<faux jeton> 404. Migrations 0025 et 0026 présentes.
