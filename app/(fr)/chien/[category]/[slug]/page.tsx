@@ -37,6 +37,7 @@ import { guideTopPlugins } from '@/lib/remark-guide-top'
 import { getBreedForArticle } from '@/data/breeds'
 import { articlesDeRace, remarkRaceArticles } from '@/lib/race-articles'
 import { RaceArticles } from '@/components/race/RaceArticles'
+import { BreedHubLayout } from '@/components/race/hub/BreedHubLayout'
 import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
 
 interface Props {
@@ -260,38 +261,65 @@ export default async function ArticleCategoryPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       )}
 
-      <ArticleLayout
-        article={article}
-        breadcrumb={[
-          { label: 'Accueil', href: '/' },
-          { label: 'Guides', href: '/chien' },
-          ...(cat ? [{ label: cat.label, href: `/chien/${category}` }] : []),
-          { label: frontmatter.title },
-        ]}
-        canonicalUrl={canonicalUrl}
-        dateDisplay={formatDate(frontmatter.updatedAt || frontmatter.date)}
-        readTime={readTime}
-        tldrItems={tldrItems}
-        allArticles={allArticles}
-        currentSlug={slug}
-        categorySlug={category}
-        mobileBar={!hasSticky}
-        classementBefore={classement.segment && classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
-        classementAfter={classement.segment && !classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
-      >
-        <MDXRemote
-          source={unSeulEncadre(stripTldr(classement.content))}
-          components={mdxComponents}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [remarkGfm, remarkFormula, ...(midCta ? [remarkMidCta] : []), ...signupPlugins, ...guidePlugins, ...(urgent ? [remarkUrgentFirst] : []), ...(raceGroupes.length ? [remarkRaceArticles] : [])],
-              rehypePlugins: [
-                [rehypeAutolinkTerms, { terms: AUTOLINK_DICTIONARY, maxTotal: 3 }],
-              ],
-            },
-          }}
-        />
-      </ArticleLayout>
+      {breed && category === 'race' ? (
+        // @cdc V3 hub de race (maquette public.html#race) : même adresse, même titre, même H1, texte de l'article gardé.
+        <BreedHubLayout
+          article={article}
+          breed={breed}
+          breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Races', href: '/chien/race' }, { label: breed.name }]}
+          dateDisplay={formatDate(frontmatter.updatedAt || frontmatter.date)}
+          readTime={readTime}
+          tldrItems={tldrItems}
+          hasRaceArticles={raceGroupes.length > 0}
+          mobileBar={!hasSticky}
+        >
+          <MDXRemote
+            source={unSeulEncadre(stripTldr(classement.content))}
+            components={mdxComponents}
+            options={{
+              mdxOptions: {
+                remarkPlugins: [remarkGfm, remarkFormula, ...(midCta ? [remarkMidCta] : []), ...signupPlugins, ...guidePlugins, ...(urgent ? [remarkUrgentFirst] : []), ...(raceGroupes.length ? [remarkRaceArticles] : [])],
+                rehypePlugins: [
+                  [rehypeAutolinkTerms, { terms: AUTOLINK_DICTIONARY, maxTotal: 3 }],
+                ],
+              },
+            }}
+          />
+        </BreedHubLayout>
+      ) : (
+        <ArticleLayout
+          article={article}
+          breadcrumb={[
+            { label: 'Accueil', href: '/' },
+            { label: 'Guides', href: '/chien' },
+            ...(cat ? [{ label: cat.label, href: `/chien/${category}` }] : []),
+            { label: frontmatter.title },
+          ]}
+          canonicalUrl={canonicalUrl}
+          dateDisplay={formatDate(frontmatter.updatedAt || frontmatter.date)}
+          readTime={readTime}
+          tldrItems={tldrItems}
+          allArticles={allArticles}
+          currentSlug={slug}
+          categorySlug={category}
+          mobileBar={!hasSticky}
+          classementBefore={classement.segment && classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
+          classementAfter={classement.segment && !classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
+        >
+          <MDXRemote
+            source={unSeulEncadre(stripTldr(classement.content))}
+            components={mdxComponents}
+            options={{
+              mdxOptions: {
+                remarkPlugins: [remarkGfm, remarkFormula, ...(midCta ? [remarkMidCta] : []), ...signupPlugins, ...guidePlugins, ...(urgent ? [remarkUrgentFirst] : []), ...(raceGroupes.length ? [remarkRaceArticles] : [])],
+                rehypePlugins: [
+                  [rehypeAutolinkTerms, { terms: AUTOLINK_DICTIONARY, maxTotal: 3 }],
+                ],
+              },
+            }}
+          />
+        </ArticleLayout>
+      )}
 
       {stickyOffer ? (
         <StickyOffer {...stickyOffer} />
