@@ -34,7 +34,6 @@ export function MastersCard({ dogName, masters, showPlaces, revoke }: Props) {
               <b className="block text-base text-ink">{m.name}</b>
               <small className="block text-[13px] text-ink-3">
                 {memberDetail(m, showPlaces)}
-                {m.linked ? '' : ' · lien pas encore ouvert depuis un compte'}
               </small>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {ROLE[m.role].rights.map((r) => (
