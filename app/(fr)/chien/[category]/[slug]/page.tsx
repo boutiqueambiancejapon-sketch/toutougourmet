@@ -35,6 +35,8 @@ import remarkGfm from 'remark-gfm'
 import { signupInvitePlugins } from '@/lib/article-signup'
 import { guideTopPlugins } from '@/lib/remark-guide-top'
 import { getBreedForArticle } from '@/data/breeds'
+import { articlesDeRace, remarkRaceArticles } from '@/lib/race-articles'
+import { RaceArticles } from '@/components/race/RaceArticles'
 import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
 
 interface Props {
@@ -102,13 +104,14 @@ export default async function ArticleCategoryPage({ params }: Props) {
   const allArticles = getAllArticles()
   const cat = getCategoryBySlug(category)
   const { frontmatter, content, rawContent } = article
+  const breed = getBreedForArticle(slug)
   // @cdc CRO compte (maquette 3A) — encart compte avant la FAQ, selon le sujet (lib/article-signup).
   const guidePlugins = guideTopPlugins({ slug, categorySlug: category, verdict: frontmatter.verdict })
   const signupPlugins = signupInvitePlugins({
     slug,
     categorySlug: category,
     verdict: frontmatter.verdict,
-    hasBreed: Boolean(getBreedForArticle(slug)),
+    hasBreed: Boolean(breed),
   })
   const canonicalUrl = `${SITE_URL}/chien/${category}/${slug}`
   const articleImageUrl = getArticleImageUrl(slug, frontmatter.category)
@@ -235,8 +238,11 @@ export default async function ArticleCategoryPage({ params }: Props) {
   })
   // @cdc cro-carte — urgence : les gestes d'abord, puis « L'essentiel » ; rien à vendre, même si le MDX pose une offre.
   const urgent = isUrgentPage({ slug, categorySlug: category, verdict: frontmatter.verdict })
+  // @cdc 04-pages — hub de race : « Tous nos articles sur le {race} » avant la FAQ (lib/race-articles.ts).
+  const raceGroupes = breed ? articlesDeRace(breed, allArticles, slug) : []
   const mdxComponents = {
     ...articleMdxComponents,
+    ...(breed && raceGroupes.length ? { RaceArticles: () => <RaceArticles breed={breed} groupes={raceGroupes} /> } : {}),
     ...(midCta ? { MidCta: () => <MidArticleCta cta={midCta} /> } : {}),
     ...(urgent ? { UrgentTldr: () => <ArticleTldr items={tldrItems} />, BrandCTA: () => null, BreedBrandCompare: () => null } : {}),
   }
@@ -278,7 +284,7 @@ export default async function ArticleCategoryPage({ params }: Props) {
           components={mdxComponents}
           options={{
             mdxOptions: {
-              remarkPlugins: [remarkGfm, remarkFormula, ...(midCta ? [remarkMidCta] : []), ...signupPlugins, ...guidePlugins, ...(urgent ? [remarkUrgentFirst] : [])],
+              remarkPlugins: [remarkGfm, remarkFormula, ...(midCta ? [remarkMidCta] : []), ...signupPlugins, ...guidePlugins, ...(urgent ? [remarkUrgentFirst] : []), ...(raceGroupes.length ? [remarkRaceArticles] : [])],
               rehypePlugins: [
                 [rehypeAutolinkTerms, { terms: AUTOLINK_DICTIONARY, maxTotal: 3 }],
               ],

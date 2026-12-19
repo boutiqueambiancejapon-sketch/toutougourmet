@@ -10,8 +10,10 @@ import { profilHref } from './rail-links'
 // Elle apparaît après un écran défilé et prend alors la place de la barre d'onglets (html[data-sticky], comme
 // les bandeaux partenaires de components/blog/StickyBar.tsx) ; revenu en haut de page, les onglets reviennent.
 // Une page qui a déjà un bandeau partenaire collant ne l'affiche pas (prop `enabled` à false).
+// Boutique (prop `filtrer`) : « Filtrer » remplace « Scanner » et ouvre le tiroir des filtres (FILTRER_EVENT).
 
 const noop = () => () => {}
+const SECOND = 'inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-control border border-ink bg-paper px-4 text-[15px] font-semibold text-ink'
 
 function onPopupChange(cb: () => void): () => void {
   window.addEventListener(POPUP_EVENT, cb)
@@ -45,7 +47,7 @@ function useBelowFirstScreen(): boolean {
   return below
 }
 
-export function MobileActionBar({ race, enabled = true }: { race?: string; enabled?: boolean }) {
+export function MobileActionBar({ race, enabled = true, filtrer = false }: { race?: string; enabled?: boolean; filtrer?: boolean }) {
   const below = useBelowFirstScreen()
   const signedIn = useSyncExternalStore(noop, hasSessionHint, () => false)
   const popup = useSyncExternalStore(onPopupChange, () => isPopupOpen() || isConsentBannerOpen(), () => false)
@@ -73,14 +75,11 @@ export function MobileActionBar({ race, enabled = true }: { race?: string; enabl
       >
         {signedIn ? 'Ouvrir mon espace' : 'Créer le profil de mon chien'}
       </Link>
-      <Link
-        href="/scanner"
-        tabIndex={shown ? 0 : -1}
-        data-cta="barre-scanner"
-        className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-control border border-ink bg-paper px-4 text-[15px] font-semibold text-ink no-underline"
-      >
-        Scanner
-      </Link>
+      {filtrer ? (
+        <button type="button" tabIndex={shown ? 0 : -1} onClick={() => window.dispatchEvent(new Event('tg:filtrer'))} className={SECOND}>Filtrer</button>
+      ) : (
+        <Link href="/scanner" tabIndex={shown ? 0 : -1} data-cta="barre-scanner" className={`${SECOND} no-underline`}>Scanner</Link>
+      )}
     </div>
   )
 }

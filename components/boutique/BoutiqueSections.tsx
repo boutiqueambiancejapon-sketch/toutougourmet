@@ -3,7 +3,7 @@ import { displayBrand, displayName } from '@/lib/scanner/rankings'
 import { euros } from '@/lib/scanner/prix'
 import type { RankedRecipe } from '@/lib/server/rankings'
 import { titleTypo } from '@/lib/title-typo'
-import { BOUTIQUE_PATH, RACES, type Facette } from '@/lib/boutique/facettes'
+import { RACES } from '@/lib/boutique/facettes'
 
 // @cdc boutique — blocs serveur de la page rayon : tête (H1 surligné, chapô citable), calculateur, profils, tableau GEO, races.
 
@@ -32,24 +32,6 @@ export function Calculateur({ className = '' }: { className?: string }) {
       <p className="m-0 mb-3 text-[15px] text-ink-2">Son poids, son âge et son activité suffisent : la ration de la recette choisie, en grammes.</p>
       <Link href="/outils/ration" className="block whitespace-nowrap rounded-control bg-ink px-3 py-3 text-center font-semibold !text-cream !no-underline hover:!underline">Calculer sa ration</Link>
     </div>
-  )
-}
-
-export function Profils({ facettes }: { facettes: { f: Facette; n: number }[] }) {
-  return (
-    <section aria-labelledby="profils">
-      <h2 id="profils" className={H2}>Pour quel chien ?</h2>
-      <ul role="list" className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto p-0 px-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:px-0">
-        {facettes.map(({ f, n }, i) => (
-          <li key={f.slug} className="shrink-0">
-            <Link href={`${BOUTIQUE_PATH}/${f.slug}`} className={`flex h-full flex-col gap-0.5 rounded-card border border-transparent px-4 py-2.5 !text-ink !no-underline hover:border-ink md:min-h-[5.5rem] md:py-3.5 ${FONDS[i % 4]}`}>
-              <span className="whitespace-nowrap font-semibold">{f.label}</span>
-              <span className="hidden text-[13px] text-ink-2 md:block">{`${n} recettes`}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
   )
 }
 
