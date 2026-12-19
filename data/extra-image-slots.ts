@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-real-nature-wilderness-pure-salmon',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Samoyed (thick fluffy pure white double coat, black lips and nose, dark almond eyes) lying calmly on a light wooden kitchen floor beside one plain stainless steel bowl filled with small brown kibble, a raw salmon fillet on a small wooden board just behind the bowl, in a bright Scandinavian-style kitchen with soft daylight, looking at the viewer with a gentle closed-mouth expression. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing.",
+    composition:
+      "Full frame, subject edge to edge, dog, bowl and board filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the bowl or the fish. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-19 pour l'article avis-real-nature-wilderness-pure-salmon.",
+  },
+  {
     id: 'art-chien-peut-manger-saucisson',
     group: 'articles',
     ratio: '3:2',

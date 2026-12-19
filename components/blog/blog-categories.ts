@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'avis-real-nature-wilderness-pure-salmon': 'art-avis-real-nature-wilderness-pure-salmon',
   'chien-peut-manger-saucisson': 'art-chien-peut-manger-saucisson',
   'chien-maigrit-perte-de-poids': 'art-chien-maigrit-perte-de-poids',
   'chien-mange-nougat': 'art-chien-mange-nougat',

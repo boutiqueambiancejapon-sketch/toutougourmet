@@ -106,11 +106,11 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Select Gold Light Mini Adulte Poulet (select gold light mini adulte poulet) → fiche indexée (select-gold-light-mini-adulte-poulet)
 - [x] Nature's Variety No Grain Mini Adulte (nature's variety no grain mini adulte) → avis-natures-variety-no-grain-mini
 - [x] Royal Canin Giant Junior (royal canin giant junior) → avis-royal-canin-giant-junior
-- [ ] Pro Plan Adult Medium Sensitive Digestion (pro plan adult medium sensitive digestion)
-- [ ] Orijen Small Breed (orijen small breed)
-- [ ] Acana Senior (acana senior)
-- [ ] Hill's Puppy Medium Breed (hill's puppy medium breed)
-- [ ] Real Nature Wilderness Adulte Pure Salmon (real nature wilderness adulte pure salmon)
+- [~] Pro Plan Adult Medium Sensitive Digestion (pro plan adult medium sensitive digestion) → fiche indexée (purina-pro-plan-medium-adult-sensitive-digestion)
+- [~] Orijen Small Breed (orijen small breed) → fiche indexée (orijen-small-breed)
+- [~] Acana Senior (acana senior) → fiche indexée (acana-senior)
+- [~] Hill's Puppy Medium Breed (hill's puppy medium breed) → fiche indexée (hills-science-plan-canine-puppy-medium-breed)
+- [x] Real Nature Wilderness Adulte Pure Salmon (real nature wilderness adulte pure salmon) → avis-real-nature-wilderness-pure-salmon
 - [ ] Eukanuba Breed Specific Rottweiler (eukanuba breed specific rottweiler)
 - [ ] Ultima Petit Junior Poulet (ultima petit junior poulet)
 - [ ] Royal Canin Golden Retriever Chiot (royal canin golden retriever chiot)

@@ -1921,3 +1921,4 @@
 - [ ] `chien-peut-manger-moules` · nouvel article 2026-12-17
 - [ ] `eukanuba-vs-pro-plan` · nouvel article 2026-12-18
 - [ ] `chien-peut-manger-saucisson` · nouvel article 2026-12-18
+- [ ] `avis-real-nature-wilderness-pure-salmon` · nouvel article 2026-12-19
