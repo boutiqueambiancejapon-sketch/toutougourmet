@@ -22,6 +22,7 @@ function prefill(params: Search) {
   const kg = Number((one(params.poids) ?? '').replace(',', '.'))
   return {
     ...EMPTY_DOG,
+    name: (one(params.nom) ?? '').trim().slice(0, 40),
     breedSlug: race && isKnownBreed(race) ? race : '',
     weightKg: Number.isFinite(kg) && kg > 0 && kg <= 120 ? String(kg) : '',
   }

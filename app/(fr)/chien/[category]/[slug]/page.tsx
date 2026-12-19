@@ -242,6 +242,7 @@ export default async function ArticleCategoryPage({ params }: Props) {
   }
 
   const classement = extractClassement(content)
+  const hasSticky = Boolean(stickyOffer) || (showSticky && Boolean(explicitDouble || explicitSingle || intentSelection?.kind === 'single'))
 
   return (
     <>
@@ -268,6 +269,7 @@ export default async function ArticleCategoryPage({ params }: Props) {
         allArticles={allArticles}
         currentSlug={slug}
         categorySlug={category}
+        mobileBar={!hasSticky}
         classementBefore={classement.segment && classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
         classementAfter={classement.segment && !classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
       >

@@ -7,6 +7,7 @@ import { BESOINS, COMPLEMENTS } from '@/lib/boutique/complements'
 import { fill } from '@/lib/boutique/facettes'
 import { frTypo } from '@/lib/utils'
 import { BoutiqueListe, type BoutiqueItem } from './BoutiqueListe'
+import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { BoutiqueTete, Top5 } from './BoutiqueSections'
 
 // @cdc boutique — page rayon des compléments : mêmes blocs que les croquettes, besoins lus dans le nom du produit,
@@ -50,6 +51,7 @@ export async function ComplementsPage() {
         <FaqList>{COMPLEMENTS.faq.map((q) => <FaqItem key={q.q} question={q.q}><p className="m-0">{q.a}</p></FaqItem>)}</FaqList>
       </section>
       <p className="m-0 max-w-[45rem] text-sm text-ink-3">Un complément ne soigne pas : en cas de douleur, de démangeaisons ou de troubles digestifs, parles-en à ton vétérinaire. Liens partenaires : on touche une commission si tu commandes, sans surcoût pour toi.</p>
+      <MobileActionBar />
     </div>
   )
 }

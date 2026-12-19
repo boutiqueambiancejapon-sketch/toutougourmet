@@ -9,6 +9,8 @@ import { BOUTIQUE_PATH, FACETTES, HUB, fill, type Facette } from '@/lib/boutique
 import { frTypo } from '@/lib/utils'
 import { BoutiqueListe, type BoutiqueItem } from './BoutiqueListe'
 import { BoutiqueTete, Calculateur, Criteres, Profils, Races, Top5 } from './BoutiqueSections'
+import { ProfilBandeau } from '@/components/rail/ProfilBandeau'
+import { MobileActionBar } from '@/components/rail/MobileActionBar'
 
 // @cdc boutique — page rayon « Croquettes pour chien » et ses pages filles : tête citable, produits tout de suite,
 // tableau des 5 mieux notées, critères, races, FAQ (JSON-LD FAQPage). Rendu serveur, cartes au-delà de 24 au clic.
@@ -63,6 +65,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
         <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, ...(facette ? [{ label: 'Croquettes', href: BOUTIQUE_PATH }, { label: facette.label }] : [{ label: 'Croquettes' }])]} />
         <BoutiqueTete h1={conf.h1} chapo={fill(conf.chapo, n)} n={n} />
       </div>
+      <ProfilBandeau nom="croquettes" />
       {facette ? (
         <nav aria-label="Autres profils" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
           <Link href={BOUTIQUE_PATH} className="whitespace-nowrap rounded-pill border border-line bg-paper px-3.5 py-2 text-sm font-semibold !text-ink !no-underline">Toutes les croquettes</Link>
@@ -79,6 +82,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
         <FaqList>{faq.map((q) => <FaqItem key={q.q} question={q.q}><p className="m-0">{q.a}</p></FaqItem>)}</FaqList>
       </section>
       <p className="m-0 max-w-[45rem] text-sm text-ink-3">Liens partenaires : on touche une commission si tu commandes, sans surcoût pour toi. En tant que Partenaire Amazon, on réalise un bénéfice sur les achats remplissant les conditions requises. La note ne dépend que de l&apos;étiquette.</p>
+      <MobileActionBar />
     </div>
   )
 }

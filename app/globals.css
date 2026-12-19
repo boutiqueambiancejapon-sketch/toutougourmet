@@ -551,3 +551,32 @@ h3 {
    La barre de la page elle-même reste celle du navigateur. */
 body * { scrollbar-width: none; }
 body *::-webkit-scrollbar { display: none; }
+
+/* V3 (maquette da-home.html, validée le 19/12/2026) : animations discrètes seulement, toutes en CSS et toutes coupées
+   quand le visiteur demande moins d'animations. Entrée du haut de page, chiens qui montent sur la boîte à outils,
+   onglets en fondu, survol des tuiles, bandeau du temps fort qui brille une fois, carte d'exemple qui flotte,
+   barre du bas mobile qui glisse. */
+.tg-brille { position: relative; overflow: hidden; }
+.tg-barre-bas { transition: transform 250ms ease, opacity 200ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tg-entree { from { opacity: 0; transform: translateY(14px); } }
+  .tg-entree { animation: tg-entree 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes tg-trio { from { opacity: 0; transform: translateY(30px); } }
+  .tg-trio { animation: tg-trio 900ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes tg-fondu { from { opacity: 0; transform: translateY(6px); } }
+  .tg-fondu { animation: tg-fondu 350ms ease both; }
+  .tg-tuile { transition: transform 200ms ease, box-shadow 200ms ease; }
+  .tg-tuile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px color-mix(in srgb, var(--ink) 8%, transparent); }
+  @keyframes tg-flotte { 50% { transform: rotate(1.5deg) translateY(-5px); } }
+  .tg-flotte { animation: tg-flotte 5s ease-in-out infinite; }
+  .tg-brille::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--white) 35%, transparent), transparent);
+    transform: skewX(-15deg);
+  }
+  @keyframes tg-brille { to { left: 120%; } }
+  .tg-brille.go::after { animation: tg-brille 1.4s ease 0.2s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-barre-bas { transition: none; }
+}

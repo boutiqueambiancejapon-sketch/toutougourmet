@@ -21,6 +21,10 @@ export const SIGNUP_PLACES = {
   'article-aliments': 'Fin d’article (aliments)',
   'tool-email': 'E-mail de résultat d’outil',
   'email-j4': 'E-mail de bienvenue, jour 4',
+  'rail-profil': 'Colonne de droite : profil',
+  'barre-mobile': 'Barre du bas (mobile)',
+  'home-profil': 'Accueil : profil du chien',
+  'page-carnet': 'Page carnet de santé',
 } as const
 
 export type SignupPlace = keyof typeof SIGNUP_PLACES

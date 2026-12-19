@@ -15,6 +15,7 @@ export const PAGE_DATES: Record<string, string> = {
   '/guide-alimentation': '2026-11-03',
   '/premium': '2026-11-03',
   '/mon-chien': '2026-11-07',
+  '/carnet-de-sante-chien': '2026-12-19',
   '/assistant': '2026-11-07',
   '/promo-croquettes-chien': '2026-11-12',
   '/choisir-croquettes': '2026-11-12',
