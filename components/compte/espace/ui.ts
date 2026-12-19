@@ -14,3 +14,6 @@ export const btnOutline = `${base} ${fluid} border-2 border-ink bg-paper text-in
 export const btnDanger = `${base} ${fluid} border-2 border-orange-ink bg-paper text-orange-ink hover:underline`
 export const linkInline = 'font-semibold text-orange-ink underline underline-offset-2'
 export const linkAction = 'inline-flex min-h-11 items-center gap-1 text-base font-semibold text-orange-ink underline underline-offset-2'
+
+/** Lien d'action en haut à droite d'un bloc de l'accueil du chien (« Tout voir », « Changer ») */
+export const linkBloc = 'whitespace-nowrap text-[13.5px] font-semibold text-orange-ink no-underline hover:underline'

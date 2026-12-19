@@ -6,22 +6,33 @@ import { ACCOUNT_ITEMS, currentDogId, dogItems, type AccountDog, type AccountNav
 import { DogSwitch } from './DogSwitch'
 
 // @cdc compte V3 — barre de gauche de l'espace compte sur ordinateur (maquette toutou-v3/compte.html) :
-// sélecteur de chien, entrées du chien, puis entrées du compte. Client seulement pour lire l'adresse
-// (chien courant, aria-current) ; le HTML part rendu du serveur.
+// sélecteur de chien, entrées du chien dans l'ordre de la maquette, puis « Mon compte » en plus petit.
+// Client seulement pour lire l'adresse (chien courant, aria-current) ; le HTML part rendu du serveur.
 
-function NavList({ items, path, label }: { items: AccountNavItem[]; path: string; label: string }) {
+const itemCls = 'flex items-center gap-2.5 rounded-box px-2.5 no-underline'
+
+function NavList({ items, path, label, small }: { items: AccountNavItem[]; path: string; label: string; small?: boolean }) {
+  const size = small ? 'min-h-8 text-[13.5px] text-ink-3' : 'min-h-9 text-[14.5px] text-ink-2'
   return (
     <ul role="list" aria-label={label} className="m-0 flex list-none flex-col gap-0.5 p-0">
-      {items.map(({ href, label: text, Icon, match }) => (
+      {items.map(({ href, label: text, Icon, match, soon }) => (
         <li key={href} className="m-0">
-          <Link
-            href={href}
-            aria-current={match(path) ? 'page' : undefined}
-            className="flex min-h-10 items-center gap-3 rounded-box px-3 text-[15px] font-semibold text-ink-2 no-underline hover:bg-cream-2 hover:text-ink aria-[current=page]:bg-amber-bg aria-[current=page]:text-ink"
-          >
-            <Icon className="size-[18px]" />
-            <span className="truncate">{text}</span>
-          </Link>
+          {soon ? (
+            <span className={`${itemCls} ${size} font-semibold opacity-70`}>
+              <Icon className="size-[18px] shrink-0" />
+              <span className="truncate">{text}</span>
+              <span className="ml-auto whitespace-nowrap text-[11px] font-normal text-ink-3">bientôt</span>
+            </span>
+          ) : (
+            <Link
+              href={href}
+              aria-current={match(path) ? 'page' : undefined}
+              className={`${itemCls} ${size} font-semibold hover:bg-cream-2 hover:text-ink aria-[current=page]:bg-amber aria-[current=page]:text-ink`}
+            >
+              <Icon className={small ? 'size-4 shrink-0' : 'size-[18px] shrink-0'} />
+              <span className="truncate">{text}</span>
+            </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -33,17 +44,15 @@ export function AccountSidebar({ dogs, name, email, premium }: { dogs: AccountDo
   const id = currentDogId(path, dogs)
   const dog = dogs.find((d) => d.id === id)
   return (
-    <nav aria-label="Espace compte" className="hidden md:sticky md:top-24 md:flex md:flex-col md:gap-4">
-      <DogSwitch key={dog?.id ?? "aucun"} dogs={dogs} current={dog} />
+    <nav aria-label="Espace compte" className="hidden md:sticky md:top-24 md:flex md:flex-col md:gap-3">
+      <DogSwitch key={dog?.id ?? 'aucun'} dogs={dogs} current={dog} />
       <NavList items={dogItems(dog)} path={path} label={dog ? `Pages de ${dog.name}` : 'Mon chien'} />
-      <div className="border-t border-line pt-3">
-        <p className="m-0 px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-3">Mon compte</p>
-        <NavList items={ACCOUNT_ITEMS} path={path} label="Mon compte" />
-      </div>
-      <div className="flex flex-col gap-0.5 border-t border-line px-3 pt-3 text-sm">
-        <span className="truncate font-semibold text-ink">{name}</span>
-        <span className="truncate text-ink-2">{email}</span>
-        <span className="text-ink-2">{premium ? 'Formule Premium' : 'Compte gratuit'}</span>
+      <div className="mt-3 border-t border-line pt-3">
+        <p className="m-0 px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Mon compte</p>
+        <NavList items={ACCOUNT_ITEMS} path={path} label="Mon compte" small />
+        <p className="m-0 truncate px-2.5 pt-2 text-xs text-ink-3" title={email}>
+          {`${name} · ${premium ? 'Premium' : 'compte gratuit'}`}
+        </p>
       </div>
     </nav>
   )

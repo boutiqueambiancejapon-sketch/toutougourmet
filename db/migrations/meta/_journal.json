@@ -169,6 +169,13 @@
       "when": 1797694789247,
       "tag": "0023_dog_reminder",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797699174949,
+      "tag": "0024_dog_photo",
+      "breakpoints": true
     }
   ]
 }

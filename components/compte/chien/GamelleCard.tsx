@@ -3,9 +3,9 @@ import { ProductPhoto } from '@/components/scanner/ProductPhoto'
 import { ScoreBadge } from '@/components/scanner/ScoreBadge'
 import type { Gamelle, DailyRation } from '@/lib/server/gamelle'
 import { Panel } from '../espace/Panel'
-import { linkAction, linkInline } from '../espace/ui'
+import { btnPrimaryBlock, linkBloc, linkInline } from '../espace/ui'
 
-// @cdc compte V3 — « Sa gamelle » : aliment du profil avec sa note et sa photo, ration du jour en
+// @cdc compte V3 — « Ce que mange [chien] » (maquette : « Sa gamelle ») : aliment du profil avec sa note et sa photo, ration du jour en
 // trois chiffres (grammes, repas, coût par jour au prix Maxi Zoo relevé). Ration estimée tant que
 // l'étiquette ne donne pas ses calories : on le dit sous les chiffres.
 
@@ -23,9 +23,9 @@ const dateCourte = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', 
 
 function Tile({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col items-center rounded-box bg-cream-2 px-2 py-3 text-center">
-      <span className="font-display text-2xl font-black leading-tight text-ink">{value}</span>
-      <span className="text-sm text-ink-2">{label}</span>
+    <div className="flex flex-col items-center rounded-box bg-cream-2 px-1 py-2.5 text-center">
+      <span className="whitespace-nowrap font-display text-[21px] font-black leading-tight text-ink">{value}</span>
+      <span className="text-xs text-ink-3">{label}</span>
     </div>
   )
 }
@@ -33,7 +33,7 @@ function Tile({ value, label }: { value: string; label: string }) {
 export function GamelleCard({ dogId, name, food, gamelle, ration, allergies }: GamelleCardProps) {
   const edit = `/compte/chien/${dogId}/modifier`
   return (
-    <Panel id="gamelle" title="Sa gamelle" action={<Link href={edit} className={linkAction}>Changer</Link>}>
+    <Panel id="gamelle" title={`Ce que mange ${name}`} compact action={gamelle || food ? <Link href={edit} className={linkBloc}>Changer</Link> : null}>
       {gamelle ? (
         <div className="flex items-center gap-3">
           <ProductPhoto src={gamelle.imageUrl} size="lg" />
@@ -57,38 +57,33 @@ export function GamelleCard({ dogId, name, food, gamelle, ration, allergies }: G
           </span>
         </p>
       ) : (
-        <p className="m-0 text-base text-ink-2">
-          {`Rien de noté pour ${name}. `}
-          <Link href={edit} className={linkInline}>
-            Ajouter ses croquettes
-          </Link>{' '}
-          ou{' '}
-          <Link href="/scanner" className={linkInline}>
-            scanner le sac
+        <>
+          <p className="m-0 text-[15px] text-ink-2">{`Rien de noté pour l’instant. Scanne le paquet de ${name} : on le note sur 100 et on calcule sa ration.`}</p>
+          <Link href="/scanner" className={btnPrimaryBlock}>
+            Scanner son paquet
           </Link>
-          .
-        </p>
+        </>
       )}
-      {ration ? (
+      {ration && (gamelle || food) ? (
         <>
           <div className={`grid gap-2 ${ration.costPerDay !== null ? 'grid-cols-3' : 'grid-cols-2'}`}>
             <Tile value={`${ration.grams} g`} label="par jour" />
             <Tile value={String(ration.meals)} label="repas" />
             {ration.costPerDay !== null ? <Tile value={euros(ration.costPerDay)} label="par jour" /> : null}
           </div>
-          <p className="m-0 text-sm text-ink-2">
+          <p className="m-0 text-[13px] text-ink-3">
             {ration.estimated ? 'Ration estimée sur une valeur moyenne de calories, à ajuster avec l’étiquette du sac.' : 'Ration calculée avec les calories de l’étiquette.'}
             {gamelle?.prixLe && ration.costPerDay !== null ? ` Coût au prix Maxi Zoo du ${dateCourte(gamelle.prixLe)}.` : ''}
           </p>
         </>
-      ) : (
+      ) : gamelle || food ? (
         <p className="m-0 text-sm text-ink-2">
           <Link href={edit} className={linkInline}>
             Ajoute son poids
           </Link>{' '}
           pour voir sa ration du jour.
         </p>
-      )}
+      ) : null}
       {allergies.length > 0 ? (
         <ul role="list" aria-label="Allergies" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
           {allergies.map((a) => (
