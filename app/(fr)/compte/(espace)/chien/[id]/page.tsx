@@ -85,7 +85,7 @@ export default async function DogPage({
       {trend ? <WeightAlert dog={dog} trend={trend} /> : null}
       <div className="grid items-start gap-5 min-[1180px]:grid-cols-[290px_minmax(0,1fr)]">
         <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} photo={photo} />
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           <QuestsCard quests={progress.quests} openPoints={progress.openPoints} />
           <RemindersCard dogId={dog.id} occ={careDates} today={today} />
           <GamelleCard dogId={dog.id} name={dog.name} food={dog.food} gamelle={gamelle} ration={ration} allergies={dog.allergies} />
