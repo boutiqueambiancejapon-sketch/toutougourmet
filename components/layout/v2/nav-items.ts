@@ -14,7 +14,8 @@ export interface NavItem {
   icon?: ComponentType<IconProps>
 }
 
-/** En-tête ordinateur. */
+/** En-tête ordinateur. « Marques » retiré le 19/12/2026 (menu trop long depuis « Boutique ») :
+ *  les marques restent dans le pied de page, l'accueil et les classements. */
 export const DESKTOP_NAV: NavItem[] = [
   { href: '/scanner', label: 'Scanner', match: 'scanner', icon: IconScan },
   { href: '/meilleures-croquettes', label: 'Classements', match: 'rankings' },
@@ -22,7 +23,6 @@ export const DESKTOP_NAV: NavItem[] = [
   { href: '/chien', label: 'Guides', match: 'guides' },
   { href: '/chien/race', label: 'Races', match: 'races' },
   { href: '/outils', label: 'Outils', match: 'tools' },
-  { href: '/chien/marque', label: 'Marques', match: 'brands' },
 ]
 
 /** Barre d'onglets mobile (le 3e est le bouton central mis en avant). */
