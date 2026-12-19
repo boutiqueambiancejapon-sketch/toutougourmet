@@ -30,8 +30,9 @@ function melange<T>(l: T[], graine: number): T[] {
   return a
 }
 
-export function NomsGenerateur() {
-  const [f, setF] = useState<Filtres>(DEPART)
+/** `depart` : filtres déjà posés par une page fille (lettre, sexe, style). Le rendu serveur montre déjà cette liste. */
+export function NomsGenerateur({ depart }: { depart?: Partial<Filtres> }) {
+  const [f, setF] = useState<Filtres>({ ...DEPART, ...depart })
   const [graine, setGraine] = useState(0)
   const [n, setN] = useState(PAGE)
   const brut = useSyncExternalStore(ecoute, lire, () => '[]')

@@ -1,8 +1,10 @@
 // @cdc V3 lot 4 — générateur de noms de chien (maquette public.html#noms) : liste écrite à la main, filtrée par sexe,
 // style, origine de la race et lettre. Aucune lettre d'année codée en dur : le maître choisit la sienne.
 
+import { EXTRA, EXTRA_STYLES } from './noms-extra'
+
 export type Sexe = 'm' | 'f' | 'x'
-export type Style = 'japonais' | 'gourmand' | 'mythologie' | 'court' | 'retro' | 'anglais'
+export type Style = 'japonais' | 'gourmand' | 'mythologie' | 'court' | 'retro' | 'anglais' | 'porte-bonheur' | 'rigolo'
 export interface Nom { nom: string; sexe: Sexe; style: Style; sens?: string }
 
 export const STYLES: { id: Style; label: string }[] = [
@@ -12,6 +14,7 @@ export const STYLES: { id: Style; label: string }[] = [
   { id: 'court', label: 'Court' },
   { id: 'retro', label: 'Rétro' },
   { id: 'anglais', label: 'Anglais' },
+  ...EXTRA_STYLES,
 ]
 
 /** Races proposées dans le filtre : on garde les noms du style de leur pays d'origine. */
@@ -35,7 +38,7 @@ export const SEXES: { id: Sexe | 't'; label: string }[] = [
 
 export const LIBELLE_SEXE: Record<Sexe, string> = { m: 'mâle', f: 'femelle', x: 'mixte' }
 
-const BRUT: Record<Style, string> = {
+const BASE: Partial<Record<Style, string>> = {
   japonais: 'Kumo m nuage;Yuki f neige;Hana f fleur;Sora x ciel;Kenji m;Miso x;Taro m;Nori x algue;Haru m printemps;Sakura f cerisier;Aiko f;Riku m terre;Yuzu f agrume;Mochi x;Kaito m mer;Akira m lumière;Hoshi x étoile;Kiku f chrysanthème;Ume f prune;Tora m tigre;Ryu m dragon;Natsu x été;Momo f pêche;Kaze x vent;Hiro m;Emi f sourire;Jiro m;Gin x argent;Wasabi x;Ichigo f fraise;Nami f vague;Tama x;Kin x or;Yoshi m;Daiki m;Oki m;Umi f mer',
   gourmand: 'Biscuit m;Praline f;Noisette f;Caramel m;Pistache x;Cookie x;Muffin m;Brioche f;Cannelle f;Moka x;Nougat m;Vanille f;Chouquette f;Crumble x;Bagel m;Truffe f;Réglisse f;Sésame x;Paprika f;Olive f;Kiwi x;Mangue f;Figue f;Gaufre f;Toffee x;Spéculoos m;Dragée f;Macaron m;Éclair m;Litchi x;Bonbon m;Quinoa x;Udon x;Zeste x;Hazel f noisette',
   mythologie: 'Zeus m;Héra f;Athéna f;Apollon m;Artémis f;Hermès m;Thor m;Odin m;Freya f;Loki m;Isis f;Osiris m;Anubis m;Atlas m;Hélios m soleil;Séléné f lune;Nyx f nuit;Gaïa f terre;Iris f arc-en-ciel;Éros m;Persée m;Achille m;Ulysse m;Pénélope f;Calypso f;Junon f;Vénus f;Mars m;Pluton m;Cérès f;Diane f;Bacchus m;Thémis f;Orion m;Pandore f;Ajax m;Hector m;Électre f;Kronos m',
@@ -44,10 +47,13 @@ const BRUT: Record<Style, string> = {
   anglais: 'Buddy m;Charlie x;Lucky x;Daisy f;Bailey x;Cooper m;Oscar m;Teddy m;Ruby f;Rosie f;Winston m;Archie m;Molly f;Poppy f;Bella f;Murphy m;Ziggy m;Harley x;Jack m;Lady f;Willow f;Queenie f;Quincy m;Yankee m;Echo x;Nelson m;Vicky f;Indy x;Ginger f;Kelly f;Xena f;Xander m;Flynn m;Penny f;Dexter m;Ellie f;Gatsby m',
 }
 
-const PAR_STYLE: Nom[][] = (Object.keys(BRUT) as Style[]).map((style) =>
-  BRUT[style].split(';').map((l) => {
+const vus = new Set<string>()
+const PAR_STYLE: Nom[][] = STYLES.map(({ id: style }) =>
+  [BASE[style], EXTRA[style]].filter(Boolean).join(';').split(';').flatMap((l): Nom[] => {
     const [nom, sexe, ...sens] = l.split(' ')
-    return { nom, sexe: sexe as Sexe, style, ...(sens.length ? { sens: sens.join(' ') } : {}) }
+    if (!nom || vus.has(nom)) return []
+    vus.add(nom)
+    return [{ nom, sexe: sexe as Sexe, style, ...(sens.length ? { sens: sens.join(' ') } : {}) }]
   }),
 )
 
