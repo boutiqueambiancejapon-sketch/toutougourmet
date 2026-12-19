@@ -69,6 +69,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
   const conf = facette ?? HUB
   const faq = conf.faq
   const items = list.map((r) => item(r, offres))
+  const premium = facette?.slug === 'pas-cher' ? (await croquettesDe(null)).map((r) => item(r, offres)).find((i) => i.jour) ?? null : null
   const groupes = GROUPES.map((g) => ({ titre: g.titre, choix: g.slugs.filter((s) => s !== facette?.segment).map((s) => ({ id: s as string, label: SEGMENTS.find((x) => x.slug === s)?.label ?? s })) })).filter((g) => g.choix.length)
   const profils = facette ? [] : await Promise.all(FACETTES.map(async (f) => ({ f, n: (await croquettesDe(f)).length })))
   const tuiles: Tuile[] = profils.filter((p) => p.n >= 8).map(({ f, n: c }) => ({ slug: f.slug, label: f.label, n: c, href: `${BOUTIQUE_PATH}/${f.slug}`, ...(f.segment ? { tag: f.segment } : { budget: f.maxKg }) }))
@@ -101,7 +102,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
         </nav>
       ) : null}
       <section aria-label={`Les ${n} croquettes`}>
-        <BoutiqueListe items={items} groupes={groupes} nom="croquettes" tuiles={tuiles} avant={<>{facette?.slug === 'pas-cher' ? <PasCherPodium items={items} grammes={G10} /> : null}<BonsPlans items={items} /></>} bandeau={<DogChefBandeau />} apres={apres} />
+        <BoutiqueListe items={items} groupes={groupes} nom="croquettes" tuiles={tuiles} avant={<>{facette?.slug === 'pas-cher' ? <PasCherPodium items={items} grammes={G10} premium={premium} /> : null}<BonsPlans items={items} /></>} bandeau={<DogChefBandeau />} apres={apres} />
       </section>
       <MobileActionBar filtrer />
     </div>
