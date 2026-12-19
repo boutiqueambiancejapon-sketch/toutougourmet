@@ -303,6 +303,12 @@ Chiffres de départ (30 j) : 6 567 pages vues, 160 clics marchands, 31 clics sur
 | Guide PDF du mois | toutou-v3/guide-shiba-hiver.pdf | à valider |
 | Secret santa canin, bibliothèque | toutou-v3/index.html | à valider |
 
+### Validation du 19/12 (propriétaire)
+Tout validé (« tout le reste ça va ») avec deux corrections faites le jour même :
+- Home (toutou-v3/da-home.html) : plus de trou à gauche, le bloc « Crée le profil de ton chien » remonte sous les chiffres ; animations discrètes seulement (entrée du haut de page, chiffres qui défilent, survol des tuiles, onglets en fondu, bandeau qui brille une fois).
+- Hub de race : ajouter la section « Tous nos articles sur le shiba inu » (articles longue traîne par race, groupés Alimentation, Santé, Éducation, Vie quotidienne : « Comment éduquer un shiba inu ? », « Quel est le poids idéal d'un shiba ? »…). Chaque race aura son arborescence d'articles.
+- Barres de défilement grises bannies partout.
+
 ### Ordre de construction après validation
 1. Gabarit avec colonne de droite + home + page compte gratuit.
 2. Scanner en cascade + alertes prix Maxi Zoo / Amazon.
