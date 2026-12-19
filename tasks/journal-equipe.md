@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-19 21 h 30 — Jules (dev)
+- Mission « lot 3, morceaux 4 et 5 » reçue en double : déjà fusionnée (87ca5e99, 31b4ec4a, finitions 03eb4408) et en ligne (release 03eb440885cf).
+- Contrôlé en ligne : /carnet-de-sante-chien 200, 0 pastille « Bientôt » ; /compte/chien/<id>/carnet et /famille renvoient vers la connexion ; /carnet/<faux jeton> 404. Migrations 0025 et 0026 présentes.
+- Rien de neuf écrit. Le secret santa (lot 5a, 9d37b33b) attend toujours le déploiement groupé.
+- Note : tasks/equipe.md n'existe pas dans le dépôt (tableau des tâches à créer ou chemin à corriger).
+
 ## 2026-12-19 21 h — Jules (dev)
 - V3 lot 5, morceau 1 (secret santa, pris en premier à cause de Noël) fusionné dans v2 : groupes et tirage dans le compte, invitation WhatsApp `/secret-santa/<jeton>`, page publique `/outils/secret-santa-chien` avec tirage sans compte. Migration 0027 passée.
 - Vérifié en local après construction : page publique à 390 et 1440 px, tirage puis lien secret puis patte, contrôle des boutons sans coupure.
