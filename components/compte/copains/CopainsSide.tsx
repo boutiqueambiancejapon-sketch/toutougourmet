@@ -4,7 +4,7 @@ import { btnOutline } from '@/components/compte/espace/ui'
 import type { FriendCard } from '@/lib/server/friends'
 
 // @cdc V3 lot 5 — sous la grille des copains : à quoi sert la liste, prochain anniversaire.
-// Seuls les usages déjà en ligne sont annoncés (pas d'e-mail d'anniversaire avant le morceau suivant).
+// Le prochain copain qui fête son anniversaire : lien vers sa page (liste d'envies, livre d'or) si elle existe.
 
 const box = 'flex min-w-0 flex-col gap-3 rounded-card border border-line bg-paper p-[18px]'
 
@@ -20,13 +20,13 @@ function Usage({ n, title, text }: { n: number; title: string; text: string }) {
   )
 }
 
-export function CopainsSide({ dogId, dogName, next }: { dogId: string; dogName: string; next: (FriendCard & { next: NextBirthday | null }) | undefined }) {
+export function CopainsSide({ dogId, dogName, next, nextSlug }: { dogId: string; dogName: string; next: (FriendCard & { next: NextBirthday | null }) | undefined; nextSlug?: string }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <div className={box}>
         <h2 className="m-0 font-display text-lg font-bold text-ink">À quoi sert la liste</h2>
         <Usage n={1} title="Secret santa" text="Tu invites les copains dans un groupe, chaque chien tire celui qu'il gâte." />
-        <Usage n={2} title="Anniversaires" text="Le jour de chaque copain s'affiche sur sa carte, le plus proche en premier." />
+        <Usage n={2} title="Anniversaires" text="Le jour de chaque copain s'affiche sur sa carte ; sa page garde sa liste d'envies et son livre d'or." />
         <Usage n={3} title="Garde" text={`Tu envoies la fiche de ${dogName} au maître d'un copain qui le garde.`} />
       </div>
       <div className={box}>
@@ -42,6 +42,16 @@ export function CopainsSide({ dogId, dogName, next }: { dogId: string; dogName: 
         ) : (
           <p className="m-0 text-[14.5px] text-ink-2">Aucun copain n&apos;a encore noté sa date de naissance. Elle se remplit dans le profil de chaque chien.</p>
         )}
+        {nextSlug ? (
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/k/${nextSlug}`} className={btnOutline}>
+              Voir sa liste d&apos;envies
+            </Link>
+            <Link href={`/k/${nextSlug}#livre`} className={btnOutline}>
+              Signer son livre d&apos;or
+            </Link>
+          </div>
+        ) : null}
         <div className="flex flex-wrap gap-2">
           <Link href="/compte/secret-santa" className={btnOutline}>
             Créer un secret santa

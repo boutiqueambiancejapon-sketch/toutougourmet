@@ -13,6 +13,7 @@ import { getSessionUser } from '@/lib/server/auth'
 import { todayIso } from '@/lib/server/dog-form'
 import { getDog } from '@/lib/server/dogs'
 import { friendsOf } from '@/lib/server/friends'
+import { birthdaySlugs } from '@/lib/server/birthday'
 import { inviteFriendAction, removeFriendAction } from '@/app/(fr)/compte/copains-actions'
 
 export const metadata: Metadata = { title: 'Copains du chien', robots: { index: false } }
@@ -29,6 +30,8 @@ export default async function CopainsPage({ params, searchParams }: { params: Pr
   const query = await searchParams
   const { friends, pending } = await friendsOf(dog.id)
   const sorted = byNextBirthday(friends, todayIso())
+  const nextFriend = sorted.find((f) => f.next)
+  const nextSlug = nextFriend ? (await birthdaySlugs([nextFriend.dogId])).get(nextFriend.dogId) : undefined
   const url = (token: string) => `${SITE_URL}/copains/${token}`
   const fresh = typeof query.lien === 'string' ? pending.find((p) => p.id === query.lien) : undefined
   const count = `${friends.length} copain${friends.length > 1 ? 's' : ''}${pending.length ? ` · ${pending.length} invitation${pending.length > 1 ? 's' : ''} en attente` : ''}`
@@ -58,7 +61,7 @@ export default async function CopainsPage({ params, searchParams }: { params: Pr
         <InviteFriendForm action={inviteFriendAction.bind(null, dog.id)} />
         {fresh ? <ShareLinks text={friendInviteText(dog.name, url(fresh.token))} subject={`${dog.name} t'ajoute à ses copains`} url={url(fresh.token)} /> : null}
       </Panel>
-      <CopainsSide dogId={dog.id} dogName={dog.name} next={sorted.find((f) => f.next)} />
+      <CopainsSide dogId={dog.id} dogName={dog.name} next={nextFriend} nextSlug={nextSlug} />
     </>
   )
 }
