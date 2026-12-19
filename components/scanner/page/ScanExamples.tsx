@@ -26,8 +26,10 @@ const WANTED: Band[][] = [['tres-bon'], ['correct'], ['moyen', 'faible']]
 
 export async function ScanExamples() {
   const all = await rankedRecipes().catch(() => [] as RankedRecipe[])
-  const pool = all.filter((r) => r.noun === 'croquettes' && prixKg(r) && r.ingredients.length > 0).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
-  const picks = WANTED.flatMap((bands) => pool.find((r) => bands.includes(bandFor(r.score))) ?? [])
+  const pool = all.filter((r) => r.noun === 'croquettes' && r.ingredients.length > 0 && r.image).sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+  // Prix au kilo relevé de préférence ; sous la note d'achat, la fiche n'a pas de lien marchand, donc souvent pas de prix.
+  const pick = (bands: Band[]) => pool.find((r) => bands.includes(bandFor(r.score)) && prixKg(r)) ?? pool.find((r) => bands.includes(bandFor(r.score)))
+  const picks = WANTED.flatMap((bands) => pick(bands) ?? [])
   if (picks.length < 3) return null
   return (
     <section aria-labelledby="exemples" className="flex flex-col">
@@ -49,7 +51,7 @@ export async function ScanExamples() {
                 <span className="text-sm text-ink-2">{verdict(r)}</span>
               </span>
               <span className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-2.5 text-[13.5px]">
-                <span>{prixKg(r)}</span>
+                <span>{prixKg(r) ?? 'Prix non relevé'}</span>
                 <span className="whitespace-nowrap font-bold text-orange-ink">Voir la fiche</span>
               </span>
             </Link>
