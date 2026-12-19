@@ -48,7 +48,7 @@ export function TrendCards({ name, cost, costToday, scanDates, weighDates }: Tre
   const avg = cost.length ? cost.reduce((s, c) => s + c.cost, 0) / cost.length : 0
   const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   return (
-    <div className="grid gap-4 md:grid-cols-2 min-[1180px]:grid-cols-3">
+    <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
       <section aria-labelledby="g-cout" className={card}>
         <h2 id="g-cout" className="m-0 font-sans text-base font-bold text-ink">Coût par jour, 30 jours</h2>
         <p className={`m-0 ${num}`}>{costToday !== null ? euros(costToday) : '–'}</p>
@@ -74,7 +74,7 @@ export function TrendCards({ name, cost, costToday, scanDates, weighDates }: Tre
         <Bars bars={scanBars} showValues label="Scans de croquettes et friandises sur 8 semaines" />
         <p className={note}>Croquettes, pâtées et friandises : 10 points par scan, jusqu’à 30 scans.</p>
       </section>
-      <section aria-labelledby="g-points" className={`${card} md:max-[1179px]:col-span-2`}>
+      <section aria-labelledby="g-points" className={`${card} md:max-xl:col-span-2`}>
         <h2 id="g-points" className="m-0 font-sans text-base font-bold text-ink">Points par semaine</h2>
         <p className={`m-0 ${num}`}>{pointBars[7].value}</p>
         <Bars bars={pointBars} showValues label={`Points gagnés par ${name} sur 8 semaines`} />
