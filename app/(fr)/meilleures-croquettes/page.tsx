@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SegmentPage } from '@/components/scanner/rankings/SegmentPage'
+import { ClassementPage } from '@/components/classement/ClassementPage'
 import { segmentBySlug, type RankSegment } from '@/lib/scanner/rankings'
 import { segmentMetadata } from './segment-meta'
 
@@ -11,5 +11,5 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <SegmentPage segment={segment} />
+  return <ClassementPage segment={segment} />
 }

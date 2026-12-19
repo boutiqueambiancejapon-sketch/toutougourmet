@@ -10,7 +10,7 @@ import { frTypo } from '@/lib/utils'
 const plain = (s: string) => frTypo(inlinePlain(s))
 const LINK_CLASS = 'font-semibold text-orange-ink underline underline-offset-2'
 
-function Inline({ text }: { text: string }) {
+export function Inline({ text }: { text: string }) {
   return (
     <>
       {inlineParts(text).map((part, i) => {
