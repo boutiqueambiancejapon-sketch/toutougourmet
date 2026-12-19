@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useId, useState, useSyncExternalStore } from 'react'
 import { hasSessionHint } from '@/lib/account-hint'
-import { track } from '@/lib/analytics'
+import { useInviteTracking } from '@/components/cro/useSignupInvite'
 import { profilHref, RAIL_BTN, RAIL_CARD } from './rail-links'
 
 // @cdc V3 — carte « profil du chien » de la colonne de droite (maquettes public.html et scanner-boutique.html).
@@ -22,12 +22,14 @@ interface RailProfilProps {
   poids?: boolean
 }
 
-export function RailProfil({ titre, texte, bouton = 'Créer le profil de mon chien', race, poids = false }: RailProfilProps) {
+export function RailProfil({ titre, texte, bouton = 'Calculer sa ration', race, poids = false }: RailProfilProps) {
   const router = useRouter()
   const ids = useId()
   const [nom, setNom] = useState('')
   const [kg, setKg] = useState('')
   const signedIn = useSyncExternalStore(noop, hasSessionHint, () => false)
+  // Vue et clic mesurés (mission 127) : avant, seule le clic l'était.
+  const { ref, onClick } = useInviteTracking<HTMLFormElement>('rail-profil', !signedIn, 'prenom')
 
   if (signedIn) {
     return (
@@ -41,11 +43,12 @@ export function RailProfil({ titre, texte, bouton = 'Créer le profil de mon chi
 
   return (
     <form
+      ref={ref}
       className={RAIL_CARD}
       data-cta="rail-profil"
       onSubmit={(e) => {
         e.preventDefault()
-        track('Account Invite Click', { place: 'rail-profil' })
+        onClick()
         router.push(profilHref('rail-profil', { nom, poids: kg, race: race?.slug }))
       }}
     >

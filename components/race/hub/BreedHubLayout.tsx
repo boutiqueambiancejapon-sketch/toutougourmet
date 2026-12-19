@@ -3,6 +3,7 @@ import { ArticleTldr } from '@/components/blog/ArticleLayout'
 import { AuthorBox } from '@/components/blog/AuthorBox'
 import { getArticleSlot } from '@/components/blog/blog-categories'
 import { ArticleMeta, type BreadcrumbItem } from '@/components/article/ArticleHeader'
+import { PrenomInvite } from '@/components/cro/PrenomInvite'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { PageRail } from '@/components/rail/PageRail'
 import { RaceFoodSection, RACE_FOOD_ID } from '@/components/race/RaceFoodSection'
@@ -78,6 +79,8 @@ export async function BreedHubLayout({ article, breed, breadcrumb, dateDisplay, 
             <BreedToc items={toc} />
           </div>
           <BreedTopFoods breed={breed} data={foods} />
+          {/* Mobile : la colonne de droite est masquée, la carte prénom se place sous le premier bloc (mission 127). */}
+          <PrenomInvite place="race-prenom" race={race} title={`Tu as un ${breed.name.toLowerCase()} ?`} text="Donne son prénom, puis son poids : sa ration au gramme et ses aliments notés au même endroit." className="lg:hidden" />
           <div className="[&>section]:mt-0"><RaceFoodSection breed={breed} foods={getFoodVerdicts()} max={8} /></div>
           <BreedRation breed={breed} prixKg={medianKg} />
           <BreedSupplements breed={breed} items={supplements} />

@@ -20,7 +20,8 @@ export function useSignedIn(): boolean {
 /** Vues déjà comptées sur cette page (chemin + emplacement). */
 const seen = new Set<string>()
 
-export function useInviteTracking<T extends HTMLElement>(place: SignupPlace, active = true) {
+/** `variant` distingue deux formes d'une même invitation (ex. 'prenom' : champ prénom du chien). */
+export function useInviteTracking<T extends HTMLElement>(place: SignupPlace, active = true, variant?: string) {
   const ref = useRef<T>(null)
   const pathname = usePathname()
 
@@ -33,15 +34,15 @@ export function useInviteTracking<T extends HTMLElement>(place: SignupPlace, act
       (entries) => {
         if (!entries.some((e) => e.isIntersecting) || seen.has(key)) return
         seen.add(key)
-        track('Account Invite View', { place })
+        track('Account Invite View', variant ? { place, variant } : { place })
         io.disconnect()
       },
       { threshold: 0.5 },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [place, active, pathname])
+  }, [place, active, pathname, variant])
 
-  const onClick = useCallback(() => track('Account Invite Click', { place }), [place])
+  const onClick = useCallback(() => track('Account Invite Click', variant ? { place, variant } : { place }), [place, variant])
   return { ref, onClick }
 }

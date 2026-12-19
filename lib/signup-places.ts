@@ -22,6 +22,7 @@ export const SIGNUP_PLACES = {
   'tool-email': 'E-mail de résultat d’outil',
   'email-j4': 'E-mail de bienvenue, jour 4',
   'rail-profil': 'Colonne de droite : profil',
+  'race-prenom': 'Page race : prénom du chien (mobile)',
   'barre-mobile': 'Barre du bas (mobile)',
   'home-profil': 'Accueil : profil du chien',
   'page-carnet': 'Page carnet de santé',
