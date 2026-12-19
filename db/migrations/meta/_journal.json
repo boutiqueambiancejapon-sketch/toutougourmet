@@ -162,6 +162,13 @@
       "when": 1797690275382,
       "tag": "0022_price_alert",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797694789247,
+      "tag": "0023_dog_reminder",
+      "breakpoints": true
     }
   ]
 }

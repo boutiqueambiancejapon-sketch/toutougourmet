@@ -48,7 +48,7 @@ export default function CarnetPage() {
             Le carnet de santé de ton chien, en ligne et <span className="tg-marker rounded-box bg-rose px-1">gratuit</span>
           </h1>
           <p className="m-0 max-w-[560px] text-lg leading-relaxed text-ink-2">
-            Sa ration au gramme, son poids, ses aliments notés et sa fiche de garde, au même endroit, sur téléphone et sur ordinateur. Les rappels de vaccins et le carnet partagé avec la famille arrivent ensuite.
+            Sa ration au gramme, son poids, ses aliments notés, sa fiche de garde et ses rappels de vaccins, au même endroit, sur téléphone et sur ordinateur. Le carnet partagé avec la famille arrive ensuite.
           </p>
           <p className="m-0 flex flex-wrap gap-3">
             <Link href={profilHref('page-carnet')} data-cta="carnet-hero" className="inline-flex min-h-12 items-center whitespace-nowrap rounded-control bg-orange px-5 font-bold text-ink no-underline shadow-[4px_4px_0_var(--ink)] hover:underline">

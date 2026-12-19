@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import {
   IconBowl,
+  IconCalendar,
   IconChat,
   IconClipboard,
   IconDog,
@@ -14,7 +15,7 @@ import {
 
 // @cdc compte V3 — entrées de l'espace compte, communes à la barre de gauche (ordinateur) et à la
 // barre du bas + feuille « Plus » (téléphone). Une entrée n'apparaît que si sa page est en ligne :
-// rappels, carnet partagé et famille s'ajoutent ici quand leur lot ouvre.
+// carnet partagé et famille s'ajoutent ici quand leur lot ouvre.
 
 export interface AccountNavItem {
   href: string
@@ -51,6 +52,7 @@ export function dogItems(dog: AccountDog | undefined): AccountNavItem[] {
     { href: `${base}#gamelle`, label: 'Ration', short: 'Ration', Icon: IconBowl, match: () => false },
     { href: '/scanner', label: 'Scanner', short: 'Scanner', Icon: IconScan, tab: 2, match: (p) => p.startsWith('/scanner') },
     { href: `${base}#poids`, label: 'Poids', short: 'Poids', Icon: IconScale, tab: 3, match: () => false },
+    { href: `${base}/rappels`, label: 'Rappels et soins', short: 'Rappels', Icon: IconCalendar, match: (p) => p.startsWith(`${base}/rappels`) },
     { href: `${base}/garde`, label: 'Garde', short: 'Garde', Icon: IconClipboard, tab: 4, match: (p) => p.startsWith(`${base}/garde`) },
     { href: '/assistant', label: 'Milo', short: 'Milo', Icon: IconChat, match: (p) => p.startsWith('/assistant') },
   ]

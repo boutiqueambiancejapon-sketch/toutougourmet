@@ -1,11 +1,13 @@
 // Un seul rappel aux comptes non confirmés, 24 heures après l'inscription. Rien après : pas d'insistance.
 // La suppression à 30 jours reste faite par scripts/purge-unverified.mjs. Trace par empreinte, jamais l'adresse.
-//   node_modules/.bin/tsx scripts/rappel-confirmation.ts [--essai]
+//   node_modules/.bin/tsx scripts/rappel-confirmation.ts [--essai] [--soins]
+// À partir de 18 h (Paris), envoie aussi les rappels de soin du lendemain (lib/server/care-reminders-send.ts).
 import { createEmailVerificationToken } from 'better-auth/api'
 import { verificationReminderEmail } from '../lib/server/auth-emails'
 import { getPool } from '../lib/server/db'
 import { flushEmailLog } from '../lib/server/email-log'
 import { sendTransactionalEmail } from '../lib/server/mailer'
+import { sendCareReminders } from '../lib/server/care-reminders-send'
 import { emailHash, emailHashSecret } from '../lib/server/email-hash'
 
 const ETAPE = 'confirmation-rappel'
@@ -39,8 +41,15 @@ async function main(): Promise<void> {
       console.error('[rappel] échec', err instanceof Error ? err.message : err)
     }
   }
-  await flushEmailLog().catch(() => undefined)
   console.log(`${rows.length} compte(s) concerné(s), ${envoyes} rappel(s)${essai ? ' à envoyer' : ' envoyé(s)'}`)
+  // Rappels de soin (V3 lot 3) : la veille, à partir de 18 h à Paris ; un passage manqué se rattrape avant minuit.
+  const now = new Date()
+  const heure = Number(now.toLocaleString('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hour12: false }))
+  if (heure >= 18 || process.argv.includes('--soins')) {
+    const soins = await sendCareReminders(pool, now.toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }), essai)
+    console.log(`Soins : ${soins.dogs} chien(s) à prévenir, ${soins.sent} e-mail(s)${essai ? ' à envoyer' : ' envoyé(s)'}`)
+  }
+  await flushEmailLog().catch(() => undefined)
   await pool.end()
 }
 

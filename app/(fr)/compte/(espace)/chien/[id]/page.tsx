@@ -7,6 +7,7 @@ import { dogFacts } from '@/components/compte/DogCard'
 import { DogIdCard } from '@/components/compte/chien/DogIdCard'
 import { GamelleCard } from '@/components/compte/chien/GamelleCard'
 import { QuestsCard } from '@/components/compte/chien/QuestsCard'
+import { RemindersCard } from '@/components/compte/rappels/RemindersCard'
 import { FormNotice } from '@/components/compte/fields'
 import { WeightAlert, WeightAlertTeaser } from '@/components/compte/WeightAlert'
 import { WeightChart } from '@/components/compte/WeightChart'
@@ -15,6 +16,7 @@ import { WeightList } from '@/components/compte/WeightList'
 import { rationHref } from '@/components/outils/ration-params'
 import { getBreedBySlug } from '@/data/breeds'
 import { computeProgress } from '@/lib/compte/progress'
+import { addMonths, occurrences } from '@/lib/compte/rappels'
 import { ageGroupOf, formatKg } from '@/lib/dog-profile'
 import { planOf } from '@/lib/server/membership'
 import { weightTrend } from '@/lib/weight-trend'
@@ -23,6 +25,7 @@ import { todayIso } from '@/lib/server/dog-form'
 import { getDog, listWeights } from '@/lib/server/dogs'
 import { dailyRation, getGamelle } from '@/lib/server/gamelle'
 import { listUserScans } from '@/lib/server/scanner'
+import { listReminders } from '@/lib/server/rappels'
 import { addWeightAction } from '@/app/(fr)/compte/actions'
 
 export const metadata: Metadata = { title: 'Accueil du chien', robots: { index: false } }
@@ -41,13 +44,16 @@ export default async function DogPage({
   if (!user) redirect(`/compte/connexion?retour=/compte/chien/${encodeURIComponent(id)}`)
   const dog = await getDog(user.id, id)
   if (!dog) notFound()
-  const [weights, query, plan, gamelle, scans] = await Promise.all([
+  const [weights, query, plan, gamelle, scans, reminders] = await Promise.all([
     listWeights(dog.id),
     searchParams,
     planOf(user.id),
     getGamelle(dog.foodSlug),
     listUserScans(user.id, 200).catch(() => []),
+    listReminders(user.id, dog.id),
   ])
+  const today = todayIso()
+  const careDates = occurrences(reminders, today, addMonths(today, 12))
   // listWeights : plus récente en premier ; la courbe et l'alerte lisent dans l'ordre des dates.
   const points = [...weights].reverse().map((w) => ({ date: w.date, weightKg: w.weightKg }))
   const trend = plan === 'premium' ? weightTrend(points) : null
@@ -77,10 +83,11 @@ export default async function DogPage({
       {trend ? <WeightAlert dog={dog} trend={trend} /> : null}
       <div className="grid gap-6 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)] lg:items-start">
         <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} />
-        <div className="grid content-start gap-6 xl:grid-cols-2">
+        <div className="grid content-start gap-6">
           <GamelleCard dogId={dog.id} name={dog.name} food={dog.food} gamelle={gamelle} ration={ration} allergies={dog.allergies} />
           <QuestsCard quests={progress.quests} openPoints={progress.openPoints} />
-          <div className="flex flex-wrap gap-3 xl:col-span-2">
+          <RemindersCard dogId={dog.id} occ={careDates} today={today} />
+          <div className="flex flex-wrap gap-3">
             {rationLink ? (
               <Link href={rationLink} className={btnPrimary}>
                 Détail de sa ration
@@ -106,7 +113,7 @@ export default async function DogPage({
           {plan === 'premium' ? null : <WeightAlertTeaser />}
         </Panel>
         <Panel id="pesees" title="Ses pesées">
-          <WeightForm action={addWeightAction.bind(null, dog.id)} today={todayIso()} />
+          <WeightForm action={addWeightAction.bind(null, dog.id)} today={today} />
           <WeightList entries={weights} />
         </Panel>
       </div>

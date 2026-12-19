@@ -1,6 +1,7 @@
 import { FREE_MONTHLY_SCANS } from '@/lib/scanner/config'
 import { QUESTIONS_PAR_JOUR } from '@/lib/server/assistant'
 import { computeRation } from '@/lib/calculators'
+import { profilHref } from '@/components/rail/rail-links'
 
 // Exemple de la tuile ration : la vraie formule de l'outil, shiba de 9,8 kg stérilisé à activité normale.
 const KUMO = computeRation({ animal: 'chien', weightKg: 9.8, ageGroup: 'adulte', activityLevel: 'normal', sterilized: true })
@@ -23,7 +24,7 @@ export const FONCTIONS: Fonction[] = [
   { titre: 'Son poids suivi', texte: 'Chaque pesée rejoint sa courbe, à côté de la fourchette de sa race. Sa ration suit.', exemple: ['Dernière pesée', '9,8 kg'], lien: { href: '/outils/poids', label: 'Son poids idéal' }, fond: 'bg-green-bg' },
   { titre: 'Sa gamelle notée', texte: 'Chaque paquet scanné rejoint son profil, avec sa note sur 100 et le prix au kilo.', exemple: ['Son paquet', 'note sur 100'], lien: { href: '/scanner', label: 'Le scanner' }, fond: 'bg-blue-bg' },
   { titre: 'Sa fiche de garde', texte: 'Repas, habitudes et numéros utiles sur une page à envoyer à la personne qui le garde.', exemple: ['Sarah garde Kumo', '26/12'], lien: { href: '/outils/fiche-de-garde', label: 'Fiche de garde' }, fond: 'bg-rose-bg' },
-  { titre: 'Rappels vaccins et soins', texte: 'Vaccin, vermifuge, pipette : un e-mail la veille, à toute la famille.', exemple: ['Pipette', 'mardi'], fond: 'bg-green-bg', bientot: true },
+  { titre: 'Rappels vaccins et soins', texte: 'Vaccin, vermifuge, pipette : tu notes la date, un e-mail part la veille.', exemple: ['Pipette', 'mardi'], lien: { href: profilHref('page-carnet'), label: 'Noter ses rappels' }, fond: 'bg-green-bg' },
   { titre: 'Carnet partagé', texte: 'Qui a donné le repas, qui a donné des friandises : il ne mange jamais deux fois.', exemple: ['Repas du soir', 'à faire'], fond: 'bg-amber-bg', bientot: true },
 ]
 
@@ -34,7 +35,7 @@ export const COMPARATIF: { action: string; sans: string; avec: string }[] = [
   { action: 'Analyser une étiquette en photo', sans: 'non', avec: `${FREE_MONTHLY_SCANS} par mois` },
   { action: 'Savoir si un aliment lui convient, fiche par fiche', sans: 'non', avec: 'oui' },
   { action: 'Questions à Milo, l’assistant', sans: '1', avec: `${QUESTIONS_PAR_JOUR} par jour` },
-  { action: 'Rappels vaccins, vermifuge, pipette par e-mail', sans: 'non', avec: 'bientôt' },
+  { action: 'Rappels vaccins, vermifuge, pipette par e-mail', sans: 'non', avec: 'oui' },
   { action: 'Carnet partagé avec la famille et le dog sitter', sans: 'non', avec: 'bientôt' },
 ]
 
