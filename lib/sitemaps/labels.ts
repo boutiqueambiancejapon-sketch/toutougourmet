@@ -15,6 +15,8 @@ const STATIC_LABELS: Record<string, string> = {
   '/premium': 'Compte Premium',
   '/outils': 'Tous les calculateurs',
   '/outils/age': 'Âge de mon chien en âge humain',
+  '/outils/noms-de-chien': 'Noms de chien',
+  '/outils/calendrier-vaccins-chien': 'Calendrier des vaccins du chien',
   '/outils/bien-nourri': 'Bilan : mon chien est-il bien nourri ?',
   '/outils/budget': 'Budget alimentation par marque',
   '/outils/cout': 'Coût sur un an, croquettes ou repas frais',

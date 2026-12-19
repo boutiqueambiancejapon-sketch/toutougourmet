@@ -1,9 +1,9 @@
-import { IconBars, IconBowl, IconCake, IconClipboard, IconCoins, IconHeart, IconScale, IconScan, IconTarget, type IconProps } from '@/components/icons'
+import { IconBars, IconBowl, IconCake, IconCalendar, IconTag, IconClipboard, IconCoins, IconHeart, IconScale, IconScan, IconTarget, type IconProps } from '@/components/icons'
 
 // @cdc 04-pages — liste des outils, partagée par le hub /outils et la rubrique « Autres outils »
 // en bas de chaque page outil. Chaque outil est présenté par la question à laquelle il répond.
 
-export type ToolSlug = 'ration' | 'age' | 'poids' | 'budget' | 'cout' | 'bien-nourri' | 'scanner' | 'quiz' | 'fiche-de-garde'
+export type ToolSlug = 'ration' | 'age' | 'poids' | 'budget' | 'cout' | 'bien-nourri' | 'scanner' | 'quiz' | 'fiche-de-garde' | 'noms' | 'vaccins'
 
 export interface ToolEntry {
   slug: ToolSlug
@@ -54,6 +54,22 @@ export const TOOLS: ToolEntry[] = [
     name: 'Fiche de garde',
     detail: "Ration, interdits et numéros d'urgence sur une page, avec un lien à lui envoyer.",
     Icon: IconClipboard,
+  },
+  {
+    slug: 'vaccins',
+    href: '/outils/calendrier-vaccins-chien',
+    question: 'Quand faire ses vaccins\u00a0?',
+    name: 'Calendrier des vaccins',
+    detail: 'Sa date de naissance, les rendez-vous habituels à confirmer avec le vétérinaire.',
+    Icon: IconCalendar,
+  },
+  {
+    slug: 'noms',
+    href: '/outils/noms-de-chien',
+    question: 'Comment appeler ton chien\u00a0?',
+    name: 'Noms de chien',
+    detail: 'Des idées par sexe, style, race et lettre du LOF.',
+    Icon: IconTag,
   },
   {
     slug: 'age',

@@ -12,6 +12,7 @@ import { BoutiqueListe, type BoutiqueItem } from './BoutiqueListe'
 import { BoutiqueTete, Calculateur, Criteres, Races, Top5 } from './BoutiqueSections'
 import type { Tuile } from './BoutiqueTuiles'
 import { BonsPlans } from './BonsPlans'
+import { PasCherPodium } from './PasCherPodium'
 import { DogChefBandeau } from './DogChefBandeau'
 import { ProfilBandeau } from '@/components/rail/ProfilBandeau'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
@@ -100,7 +101,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
         </nav>
       ) : null}
       <section aria-label={`Les ${n} croquettes`}>
-        <BoutiqueListe items={items} groupes={groupes} nom="croquettes" tuiles={tuiles} avant={<BonsPlans items={items} />} bandeau={<DogChefBandeau />} apres={apres} />
+        <BoutiqueListe items={items} groupes={groupes} nom="croquettes" tuiles={tuiles} avant={<>{facette?.slug === 'pas-cher' ? <PasCherPodium items={items} grammes={G10} /> : null}<BonsPlans items={items} /></>} bandeau={<DogChefBandeau />} apres={apres} />
       </section>
       <MobileActionBar filtrer />
     </div>
