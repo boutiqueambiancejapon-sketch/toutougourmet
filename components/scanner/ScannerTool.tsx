@@ -34,7 +34,7 @@ type Step =
 const noop = () => () => {}
 const EMPTY: Prefill = { ean: null, brand: null, product: null }
 
-export function ScannerTool({ monthlyLimit }: { monthlyLimit: number }) {
+export function ScannerTool({ monthlyLimit, ratedCount }: { monthlyLimit: number; ratedCount: number | null }) {
   const signedIn = useSyncExternalStore(noop, hasSessionHint, () => false)
   const [step, setStep] = useState<Step>({ name: 'idle' })
   const [quota, setQuota] = useState<ScanQuota | null>(null)
@@ -81,7 +81,7 @@ export function ScannerTool({ monthlyLimit }: { monthlyLimit: number }) {
   const restart = () => setStep({ name: 'camera' })
   return (
     <div id="scan" className="flex scroll-mt-24 flex-col gap-4">
-      {step.name === 'idle' ? <ScanStart monthlyLimit={monthlyLimit} onPhoto={() => setStep({ name: 'photos', prefill: EMPTY })} onStart={() => setStep({ name: 'camera' })} onManual={() => setStep({ name: 'manual' })} /> : null}
+      {step.name === 'idle' ? <ScanStart monthlyLimit={monthlyLimit} ratedCount={ratedCount} onPhoto={() => setStep({ name: 'photos', prefill: EMPTY })} onStart={() => setStep({ name: 'camera' })} onManual={() => setStep({ name: 'manual' })} /> : null}
       {step.name === 'manual' ? <ManualStep onCode={lookup} onCancel={() => setStep({ name: 'idle' })} onNoBarcode={() => setStep({ name: 'photos', prefill: EMPTY })} /> : null}
       {step.name === 'camera' ? (
         <BarcodeScanner onCode={lookup} onCancel={() => setStep({ name: 'idle' })} onNoBarcode={() => setStep({ name: 'photos', prefill: EMPTY })} />
