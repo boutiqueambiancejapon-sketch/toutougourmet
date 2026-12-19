@@ -15,7 +15,7 @@ const FAIL_LIMITS = [{ windowMs: 15 * 60_000, max: 10 }] as const
 // @cdc fiche de garde — page du gardien et son PDF : 30 vues par adresse en 10 minutes (un
 // gardien en fait quelques-unes ; au-delà, quelqu'un essaie des jetons), jamais indexée, jamais
 // en cache partagé, sans Referer. Même règle pour le lien d'invitation du carnet partagé /carnet/[jeton]
-// et celui du secret santa /secret-santa/[jeton].
+// celui du secret santa /secret-santa/[jeton] et celui des copains /copains/[jeton].
 const SITTER_LIMITS = [{ windowMs: 10 * 60_000, max: 30 }] as const
 const SITTER_HEADERS = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' }
 
@@ -81,7 +81,7 @@ async function sessionProxy(request: NextRequest): Promise<NextResponse> {
 }
 
 export async function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname.startsWith('/garde/') || request.nextUrl.pathname.startsWith('/carnet/') || request.nextUrl.pathname.startsWith('/secret-santa/')) return sitterProxy(request)
+  if (request.nextUrl.pathname.startsWith('/garde/') || request.nextUrl.pathname.startsWith('/carnet/') || request.nextUrl.pathname.startsWith('/secret-santa/') || request.nextUrl.pathname.startsWith('/copains/')) return sitterProxy(request)
   const expected = dashboardCredentials()
   if (!expected) return new NextResponse('Not Found', { status: 404 })
 
@@ -112,5 +112,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/tableau-de-bord', '/tableau-de-bord/:path*', '/garde/:path*', '/carnet/:path*', '/secret-santa/:path*'],
+  matcher: ['/tableau-de-bord', '/tableau-de-bord/:path*', '/garde/:path*', '/carnet/:path*', '/secret-santa/:path*', '/copains/:path*'],
 }
