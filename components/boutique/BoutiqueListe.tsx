@@ -28,9 +28,12 @@ interface Props {
   bandeau?: ReactNode
   /** Sous la grille, dans la colonne de droite (tableau, critères, FAQ) */
   apres?: ReactNode
+  /** Carte partenaire glissée dans la grille : 4e place puis toutes les 12 fiches */
+  carte?: ReactNode
 }
+const avecCarte = (k: number) => k === 2 || (k > 2 && (k - 2) % 12 === 0)
 
-export function BoutiqueListe({ items, groupes, nom, tuiles = [], avant, bandeau, apres }: Props) {
+export function BoutiqueListe({ items, groupes, nom, tuiles = [], avant, bandeau, apres, carte }: Props) {
   const [etat, setEtat] = useState<Etat>(VIDE)
   const [tri, setTri] = useState<Tri>('note')
   const [n, setN] = useState(PAGE)
@@ -58,6 +61,7 @@ export function BoutiqueListe({ items, groupes, nom, tuiles = [], avant, bandeau
   )
   const vus = liste.slice(0, n)
   const avecBandeau = (i: number) => bandeau && (i === Math.min(BANDEAU_APRES, vus.length) - 1)
+  const carteOk = carte && !(etat.tags.includes('type-croquettes') && !etat.tags.includes('type-repas-frais'))
 
   return (
     <div className="flex flex-col gap-8">
@@ -95,6 +99,7 @@ export function BoutiqueListe({ items, groupes, nom, tuiles = [], avant, bandeau
             {vus.map((i, k) => (
               <Fragment key={i.recipe.key}>
                 <BoutiqueCarte recipe={i.recipe} remisePartenaire={i.remise} offre={i.offre} jour={i.jour} />
+                {carteOk && avecCarte(k) ? carte : null}
                 {avecBandeau(k) ? <li className="col-span-full">{bandeau}</li> : null}
               </Fragment>
             ))}
