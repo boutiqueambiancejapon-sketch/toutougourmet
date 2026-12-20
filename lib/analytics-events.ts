@@ -28,6 +28,9 @@ export const ANALYTICS_EVENTS = [
   'Sitter Template Download',
   'Price Alert Open',
   'Price Alert Request',
+  'Optin View',
+  'Optin Yes',
+  'Optin Later',
   'Pageview',
   'Web Vital',
 ] as const

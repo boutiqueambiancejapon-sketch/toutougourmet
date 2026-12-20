@@ -9,8 +9,8 @@ import { FormNotice, SubmitButton, TextField } from './fields'
 
 // @cdc lot 4 — inscription : prénom, e-mail, mot de passe. Le compte s'ouvre tout de suite ; le lien
 // reçu par e-mail confirme l'adresse (décision du 2026-11-06).
-// @cdc lettre — case « Recevoir la lettre et le guide du mois », décochée par défaut (RGPD, mission du
-// 20/12/2026) : cochée, l'adresse rejoint la liste de la lettre (/api/contact, source « compte »).
+// @cdc lettre — plus de case (propriétaire, 20/12/2026 : trop de friction). L'inscription vaut accord pour la lettre,
+// annoncé en « bonus » sous le bouton ; l'ajout à la liste se fait côté serveur (lib/server/optin-compte.ts).
 
 export function SignUpForm({ returnTo }: { returnTo: string }) {
   const id = useId()
@@ -34,7 +34,6 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
       return setError(authErrorMessage(err))
     }
     track('Account Signup', { step: 'form' })
-    if (data.get('lettre') === 'oui') await joinNewsletter(email)
     window.location.assign(returnTo)
   }
 
@@ -54,14 +53,19 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
         maxLength={128}
         hint="8 caractères au moins."
       />
-      <label className="flex min-h-11 items-start gap-3 text-[15px] leading-snug text-ink">
-        <input type="checkbox" name="lettre" value="oui" className="mt-0.5 size-5 shrink-0 accent-[var(--color-ink)]" />
-        Recevoir la lettre et le guide du mois (un e-mail par mois, désinscription en un clic)
-      </label>
       <SubmitButton pending={pending}>
         <span className="xs:hidden">Créer mon compte</span>
         <span className="hidden xs:inline">Créer mon compte gratuit</span>
       </SubmitButton>
+      <p className="m-0 flex items-start gap-2 text-[15px] leading-snug text-ink">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-orange-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+        </svg>
+        <span>
+          <strong>Bonus :</strong> le guide du mois en PDF et nos bons plans, par e-mail. Désinscription en un clic.
+        </span>
+      </p>
       <p className="m-0 text-sm text-ink-2">
         Déjà un compte ?{' '}
         <Link href={`/compte/connexion?retour=${encodeURIComponent(returnTo)}`} className="font-semibold text-orange-ink underline underline-offset-2">
@@ -70,19 +74,4 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
       </p>
     </form>
   )
-}
-
-/** Inscription à la lettre après la création du compte ; un échec ne bloque pas l'arrivée dans le compte. */
-async function joinNewsletter(email: string): Promise<void> {
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source: 'compte' }),
-      keepalive: true,
-    })
-    if (res.ok) track('Newsletter Signup', { place: 'compte' })
-  } catch {
-    // Réseau coupé : le compte est créé quand même, l'adresse reste hors de la lettre.
-  }
 }

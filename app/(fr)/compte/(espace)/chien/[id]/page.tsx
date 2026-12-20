@@ -4,6 +4,7 @@ import { dogFacts } from '@/components/compte/DogCard'
 import { DogIdCard } from '@/components/compte/chien/DogIdCard'
 import { GamelleCard } from '@/components/compte/chien/GamelleCard'
 import { GuideDuMois } from '@/components/compte/chien/GuideDuMois'
+import { OptinSlot } from '@/components/compte/optin/OptinSlot'
 import { QuestsCard } from '@/components/compte/chien/QuestsCard'
 import { TodayCard } from '@/components/compte/chien/TodayCard'
 import { TrendCards } from '@/components/compte/chien/TrendCards'
@@ -88,6 +89,7 @@ export default async function DogPage({
     <>
       {query.pesee ? <FormNotice tone="info">Pesée enregistrée.</FormNotice> : null}
       {trend ? <WeightAlert dog={dog} trend={trend} /> : null}
+      <OptinSlot email={user.email} place="chien-accueil" />
       <div className="grid items-start gap-5 min-[1180px]:grid-cols-[290px_minmax(0,1fr)]">
         <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} photo={photo} />
         <div className="grid gap-4 lg:grid-cols-2">

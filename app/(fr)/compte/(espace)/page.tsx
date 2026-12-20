@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { OfferTeaser } from '@/components/compte/AccountOffers'
 import { AddDogCard, DogSummaryCard } from '@/components/compte/espace/DogSummaryCard'
 import { PageHeading } from '@/components/compte/espace/PageHeading'
+import { OptinSlot } from '@/components/compte/optin/OptinSlot'
 import { Panel } from '@/components/compte/espace/Panel'
 import { StatTiles } from '@/components/compte/espace/StatTiles'
 import { ToolLinks } from '@/components/compte/espace/ToolLinks'
@@ -47,6 +48,7 @@ export default async function AccountHomePage({ searchParams }: { searchParams: 
   return (
     <>
       <PageHeading title="Vue d'ensemble" />
+      <OptinSlot email={user.email} place="compte-accueil" />
       {params.bienvenue ? <FormNotice tone="info">Adresse confirmée, ton compte est ouvert. Ajoute ton chien pour commencer.</FormNotice> : null}
       {params.premium === 'active' && premium ? (
         <>
