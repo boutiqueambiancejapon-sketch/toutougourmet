@@ -10,8 +10,8 @@ export { emailHash } from './email-hash'
 // étape due selon le nombre de jours depuis l'inscription (date de création du contact Brevo,
 // jour civil à Paris), trace par étape dans analytics.welcome_sends (empreinte HMAC de
 // l'adresse, jamais l'adresse). Fonctions pures testées par scripts/test-emails.ts.
-// Calendrier d'une adresse (stepForAddress) : sans compte J2, J4 créer un compte, J7 l'offre (code
-// j5), J10 ; compte confirmé sans chien J1 et J4. Un seul e-mail par jour et par adresse.
+// Calendrier d'une adresse (stepForAddress) : sans compte J2, J4 créer un compte (toujours actif
+// depuis le 20/12/2026), J7 l'offre (code j5), J10 ; compte confirmé sans chien J1 et J4 (rappels). Un seul e-mail par jour et par adresse.
 
 export type SequenceStep = WelcomeStep | ReminderStep
 
@@ -72,7 +72,7 @@ export interface AddressFacts {
 export interface PlanOptions {
   today: string
   start: string
-  /** ACCOUNT_REMINDERS_ENABLED=1 : compte-j4, chien-j1 et chien-j4 peuvent partir */
+  /** ACCOUNT_REMINDERS_ENABLED=1 : chien-j1 et chien-j4 peuvent partir (compte-j4 part toujours) */
   reminders: boolean
 }
 
@@ -82,8 +82,9 @@ const SUITE_WITH_INVITE = ['j2', 'compte-j4', 'j5', 'j10'] as const
 /** Adresse laissée sur l'outil ration : la personne a déjà sa ration, l'étape J2 qui l'y invite saute. */
 export const fromRationTool = (source: string | null | undefined): boolean => /(^|[\s-])ration\b/i.test(source ?? '')
 
-function suiteSteps(contact: { source?: string | null }, account: AccountFacts | null, reminders: boolean): readonly SequenceStep[] {
-  const steps: readonly SequenceStep[] = reminders && !account ? SUITE_WITH_INVITE : WELCOME_STEPS
+function suiteSteps(contact: { source?: string | null }, account: AccountFacts | null): readonly SequenceStep[] {
+  // compte-j4 part sans ACCOUNT_REMINDERS_ENABLED (mission du 20/12/2026) : inscrit sans compte seulement.
+  const steps: readonly SequenceStep[] = account ? WELCOME_STEPS : SUITE_WITH_INVITE
   return fromRationTool(contact.source) ? steps.filter((step) => step !== 'j2') : steps
 }
 
@@ -101,7 +102,7 @@ export function stepForAddress(facts: AddressFacts, { today, start, reminders }:
     if (step) return step
   }
   if (!contact || !afterStart(contact.createdAt, start)) return null
-  return dueStep(daysSince(contact.createdAt, today), sent, suiteSteps(contact, account, reminders))
+  return dueStep(daysSince(contact.createdAt, today), sent, suiteSteps(contact, account))
 }
 
 /** Première étape d'un parcours encore à venir : jamais avant la dernière partie, jamais au-delà du délai de grâce. */
@@ -119,7 +120,7 @@ export function nextStepFor(facts: AddressFacts, { today, start, reminders }: Pl
   const { contact, account, sent } = facts
   if (facts.optedOut || contact?.blacklisted) return null
   const dog = reminders && account?.verified && !account.hasDog && afterStart(account.createdAt, start) ? upcoming(DOG_STEPS, account.createdAt, sent, today) : null
-  const suite = contact && afterStart(contact.createdAt, start) ? upcoming(suiteSteps(contact, account, reminders), contact.createdAt, sent, today) : null
+  const suite = contact && afterStart(contact.createdAt, start) ? upcoming(suiteSteps(contact, account), contact.createdAt, sent, today) : null
   if (dog && suite) return dog.inDays <= suite.inDays ? dog : suite
   return dog ?? suite
 }

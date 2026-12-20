@@ -1,8 +1,7 @@
-import { FREE_MONTHLY_SCANS } from '@/lib/scanner/config'
 import { signupHref } from '@/lib/signup-places'
-import { button, paragraph, renderEmail, siteUrl, smallPrint, type RenderedEmail } from './layout'
+import { button, image, paragraph, renderEmail, siteUrl, smallPrint, type RenderedEmail } from './layout'
 
-// @cdc e-mails — rappels de compte, actifs avec ACCOUNT_REMINDERS_ENABLED=1, voix de Milo
+// @cdc e-mails — rappels de compte (chien-j1 et chien-j4 actifs avec ACCOUNT_REMINDERS_ENABLED=1, compte-j4 toujours), voix de Milo
 // (validée par le propriétaire le 2026-11-04) : compte-j4 invite un inscrit sans compte à en créer un,
 // chien-j1 et chien-j4 invitent un compte sans chien à ajouter son profil. Fonctions citées et
 // vérifiées dans le code : ration préremplie (RationCalculator), fiche de garde par chien
@@ -27,17 +26,22 @@ export function accountRemindersEnabled(): boolean {
 const NEW_DOG_PATH = '/compte/chien/nouveau'
 const ACCOUNT_REASON = 'Tu reçois cet e-mail parce que tu as ouvert un compte sur toutou-gourmet.com et que ton compte ne contient pas encore de chien. Deux rappels au plus sur ce sujet.'
 
+/** Lien de l'e-mail « compte » : emplacement email-j4 (inscription) et utm (clics de l'e-mail, mission du 20/12/2026). */
+export const ACCOUNT_INVITE_URL = siteUrl(`${signupHref('email-j4', '/compte')}&utm_source=brevo&utm_medium=email&utm_campaign=bienvenue-compte`)
+
+/** Capture réelle de l'accueil du compte (chien d'exemple), recadrée : public/images/emails/compte-accueil.jpg (642 × 574). */
+const ACCOUNT_SHOT = siteUrl('/images/emails/compte-accueil.jpg')
+
+// @cdc e-mails — J4 « compte » (mission du 20/12/2026) : court, un seul bénéfice, une grande image, un seul bouton.
 export function accountInviteEmail(unsubscribeUrl: string): RenderedEmail {
   return renderEmail({
-    subject: 'Sa ration et son poids enregistrés, gratuitement',
-    preheader: 'Tu remplis son profil une fois, les outils le reprennent.',
+    subject: 'Sa ration du jour, sans rien recalculer',
+    preheader: 'Tu donnes son poids et ses croquettes une fois, son écran fait le reste.',
     blocks: [
       paragraph('Salut,'),
-      paragraph("Sans compte, chaque outil redemande le poids, l'âge et l'activité de ton chien. Avec un compte gratuit, tu les saisis une fois. Moins de formulaires pour toi, et plus de temps pour le regarder faire des bêtises."),
-      paragraph("Chaque pesée s'ajoute à sa courbe de poids."),
-      paragraph(`Le scanner lit ${FREE_MONTHLY_SCANS} étiquettes par photo chaque mois et garde tes 20 dernières analyses.`),
-      paragraph('La fiche de garde réunit ses repas, ses médicaments et le téléphone du vétérinaire, dans un lien à envoyer à la personne qui le garde. La mienne fait trois pages, je ne sais pas pourquoi.'),
-      button('Créer mon compte', siteUrl(signupHref('email-j4', '/compte'))),
+      paragraph("Avec un compte gratuit, tu remplis le profil de ton chien une seule fois. Ensuite, son écran affiche chaque jour sa ration en grammes, la note de sa gamelle et le prix par jour. J'ai demandé une colonne « friandises en retard », refusée."),
+      image(ACCOUNT_SHOT, "L'écran d'accueil d'un chien dans le compte : sa ration du jour et la note de sa gamelle", ACCOUNT_INVITE_URL, 479),
+      button('Créer mon compte gratuit', ACCOUNT_INVITE_URL),
       smallPrint('Gratuit, sans carte bancaire. Tu peux supprimer ton compte quand tu veux depuis tes réglages.'),
       paragraph('Milo'),
     ],

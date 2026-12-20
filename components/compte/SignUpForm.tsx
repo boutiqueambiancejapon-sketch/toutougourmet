@@ -9,6 +9,8 @@ import { FormNotice, SubmitButton, TextField } from './fields'
 
 // @cdc lot 4 — inscription : prénom, e-mail, mot de passe. Le compte s'ouvre tout de suite ; le lien
 // reçu par e-mail confirme l'adresse (décision du 2026-11-06).
+// @cdc lettre — case « Recevoir la lettre et le guide du mois », décochée par défaut (RGPD, mission du
+// 20/12/2026) : cochée, l'adresse rejoint la liste de la lettre (/api/contact, source « compte »).
 
 export function SignUpForm({ returnTo }: { returnTo: string }) {
   const id = useId()
@@ -32,6 +34,7 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
       return setError(authErrorMessage(err))
     }
     track('Account Signup', { step: 'form' })
+    if (data.get('lettre') === 'oui') await joinNewsletter(email)
     window.location.assign(returnTo)
   }
 
@@ -51,6 +54,10 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
         maxLength={128}
         hint="8 caractères au moins."
       />
+      <label className="flex min-h-11 items-start gap-3 text-[15px] leading-snug text-ink">
+        <input type="checkbox" name="lettre" value="oui" className="mt-0.5 size-5 shrink-0 accent-[var(--color-ink)]" />
+        Recevoir la lettre et le guide du mois (un e-mail par mois, désinscription en un clic)
+      </label>
       <SubmitButton pending={pending}>
         <span className="xs:hidden">Créer mon compte</span>
         <span className="hidden xs:inline">Créer mon compte gratuit</span>
@@ -63,4 +70,19 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
       </p>
     </form>
   )
+}
+
+/** Inscription à la lettre après la création du compte ; un échec ne bloque pas l'arrivée dans le compte. */
+async function joinNewsletter(email: string): Promise<void> {
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'compte' }),
+      keepalive: true,
+    })
+    if (res.ok) track('Newsletter Signup', { place: 'compte' })
+  } catch {
+    // Réseau coupé : le compte est créé quand même, l'adresse reste hors de la lettre.
+  }
 }

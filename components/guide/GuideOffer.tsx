@@ -8,7 +8,7 @@ import { GuideForm } from './GuideForm'
 import { GuideReady } from './GuideReady'
 
 // @cdc guide — encart « Recevoir le guide gratuit » : bas de l'accueil et de /fiche-aliments-dangereux.
-// Dans les articles, le guide n'apparaît plus qu'en haut (GuideTop, audit mobile 2026-11-04). Après
+// Articles : en haut pour aliments et recettes (GuideTop), en fin pour les autres et sur les pages race (20/12/2026). Après
 // inscription : « Ton guide est prêt » et le lien direct vers le PDF. `data-guide-on-page` retire le
 // bloc du pied de page (globals.css).
 

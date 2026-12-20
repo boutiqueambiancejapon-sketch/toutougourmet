@@ -192,8 +192,8 @@ test('calendrier sans compte : J2, J4 créer un compte, J7, J10', () => {
   assert.equal(on(10, facts({ contact, sent: sent('j2', 'compte-j4', 'j5') })), 'j10')
 })
 
-test('rappels coupés sans la variable : J4 absent, le J7 part quand même', () => {
-  assert.equal(on(4, facts({ contact, sent: new Set<SequenceStep>(['j2']) }), false), null)
+test('rappels coupés sans la variable : J4 « compte » part quand même, pas les rappels chien', () => {
+  assert.equal(on(4, facts({ contact, sent: new Set<SequenceStep>(['j2']) }), false), 'compte-j4')
   assert.equal(on(7, facts({ contact, sent: new Set<SequenceStep>(['j2']) }), false), 'j5')
   const account = { createdAt: SIGNUP, verified: true, hasDog: false }
   assert.equal(on(1, facts({ account }), false), null)
