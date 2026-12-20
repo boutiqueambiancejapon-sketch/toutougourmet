@@ -22,6 +22,7 @@ export const EMAIL_KIND_LABEL = {
   'alerte-prix': 'Alerte prix',
   'rappel-soin': 'Rappel de soin (la veille)',
   anniversaire: "Anniversaire du chien (7 jours avant)",
+  'guide-mois': 'Guide PDF du mois (race du chien)',
 } as const
 
 export type EmailKind = keyof typeof EMAIL_KIND_LABEL
