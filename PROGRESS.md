@@ -617,6 +617,7 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 
 ## 2026-12-20 : article informatif de 20 h
 - Complété : `quantite-croquettes-chiot` (guide pratique, « quelle quantité de croquettes pour un chiot de 3 mois » et « quantite croquette pour chiot »), premier sujet informatif du cluster actif. Tableau par taille adulte à 3 et 6 mois (formule de croissance NRC 2006, croquettes à 380 kcal pour 100 g), bloc SourceCitable « ration par mois » (Yorkshire, Border collie, Labrador), outils ration et scanner, couverture corgi chiot. Lien ajouté depuis `alimentation-chiot-2-6-mois`.
+
 ## 2026-12-20 soir : faire grandir la liste e-mail (Jules, dev)
 - Guide de la gamelle en fin d'article (`ArticleLayout`, articles sans GuideTop ni urgence) et en fin de texte des pages race (`BreedHubLayout`) avec `GuideOffer` ; places `article-fin` et `race-hub` dans `lib/guide/config.ts`. Un encart du guide par page ; le bloc du pied de page s'efface déjà (`data-guide-on-page`).
 - `SignUpForm` : case lettre décochée par défaut ; cochée, `/api/contact` source « compte » (pas d'e-mail de bienvenue en plus le jour de la création du compte).
