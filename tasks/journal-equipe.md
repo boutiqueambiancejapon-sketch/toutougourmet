@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-20 — Jules (dev)
+- Contrôle demandé après le déploiement groupé : `/compte/chien/<id>/carnet` et `/famille` à 390 px avec le compte fictif Pixel. Les deux pages répondent 200, rien ne déborde.
+- Boutons verts lisibles : « Je le donne maintenant » et « Envoyer sur WhatsApp » en vert foncé, texte blanc, contraste 5,4:1, sur une seule ligne.
+- Barre de ration : bien orange (rgb 232, 98, 42), mais vide aujourd'hui (rien de donné à Pixel). Aucun retour en arrière nécessaire.
+- Captures : /tmp/jules-cap/verif_*.png. `tasks/equipe.md` toujours absent : tableau non mis à jour.
+
 ## 2026-12-20 00 h 45 — Jules (dev)
 - V3 lot 5 fini côté code, en ligne (release 1e3a771f, mise à jour automatique de 00 h 20) : anniversaire `/compte/chien/<id>/anniversaire` + page publique `/k/<prénom>-xxxx` + e-mail J-7 ; carte d'identité story `/compte/chien/<id>/carte` ; bibliothèque `/compte/bibliotheque` + guide PDF « Le spitz nain en hiver » (4 pages, page du chien personnalisée).
 - Vérifié en ligne avec le compte fictif Pixel : 6 pages en 200 à 1440 et 390 px, aucun bouton sur 2 lignes, image PNG 1080 × 1920 et PDF de 4 pages servis. Captures : /tmp/jules-cap/lot5/.
