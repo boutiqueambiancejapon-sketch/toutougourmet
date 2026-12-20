@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { getArticleSlot } from '@/components/blog/blog-categories'
 import { Illustration } from '@/components/ui/Illustration'
-import { articlePath, pickGuides } from '@/lib/emails/monthly'
+import { pickGuides } from '@/lib/emails/monthly'
 import { getAllArticles } from '@/lib/mdx'
 
 // @cdc compte V3 — bandeau « Le guide du mois » de l'accueil du chien : même choix que la lettre
-// mensuelle (le guide le plus récent des 30 derniers jours), pour revenir lire chaque mois.
+// mensuelle (le guide le plus récent des 30 derniers jours) ; le bouton ouvre la bibliothèque, comme la maquette.
 
 export function GuideDuMois() {
   let featured
@@ -14,7 +14,6 @@ export function GuideDuMois() {
   } catch {
     return null
   }
-  const href = articlePath(featured)
   return (
     <section aria-labelledby="guide-mois" className="flex flex-col gap-4 rounded-card bg-amber-bg p-[18px] sm:flex-row sm:items-center">
       <div className="relative hidden aspect-[3/2] w-40 shrink-0 overflow-hidden rounded-box sm:block">
@@ -27,7 +26,7 @@ export function GuideDuMois() {
         </h2>
         <p className="m-0 line-clamp-2 text-[14px] text-ink-2">{featured.frontmatter.description}</p>
       </div>
-      <Link href={href} className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-control bg-ink px-4 text-[15px] font-bold text-cream no-underline hover:underline">
+      <Link href="/compte/bibliotheque" className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-control bg-ink px-4 text-[15px] font-bold text-cream no-underline hover:underline">
         Lire le guide
       </Link>
     </section>
