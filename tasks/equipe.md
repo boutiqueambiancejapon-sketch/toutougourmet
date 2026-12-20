@@ -26,4 +26,4 @@ Règles communes à tous les agents : `~/docs/regles-usine.md`. Règles du proje
 
 | Agent | Dernier passage | En cours | Suite | Attend |
 |---|---|---|---|---|
-| Jules | 20/12/2026 | Liste e-mail : guide en fin d'article et page race, case lettre à l'inscription, e-mail J4 « compte » | Contrôle en ligne ; mesure des inscriptions par place dans 7 jours | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |
+| Jules | 20/12/2026 | Stratégie e-mail : suite de 3 mois, relance des 45 inscrits le 22/12, e-mail de service aux 12 comptes sans accord (envoyé) | Contrôle des envois du 22/12 (journal toutou-welcome, désinscriptions) | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |
