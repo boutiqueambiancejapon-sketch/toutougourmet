@@ -14,6 +14,7 @@ import type { Tuile } from './BoutiqueTuiles'
 import { BonsPlans } from './BonsPlans'
 import { PasCherPodium } from './PasCherPodium'
 import { DogChefBandeau } from './DogChefBandeau'
+import { AutourGamelle, BoutiqueRayons } from './BoutiqueRayons'
 import { ProfilBandeau } from '@/components/rail/ProfilBandeau'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 
@@ -78,6 +79,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
     <>
       <Calculateur className="lg:hidden" />
       <Top5 list={list} titre={`Les 5 croquettes ${facette ? `pour ${facette.label.toLowerCase()} ` : ''}les mieux notées`} classement={conf.classement} />
+      {facette ? null : <AutourGamelle />}
       {facette ? null : <Criteres />}
       <Races />
       <section aria-labelledby="faq" className="max-w-[45rem]">
@@ -94,6 +96,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
         <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, ...(facette ? [{ label: 'Croquettes', href: BOUTIQUE_PATH }, { label: facette.label }] : [{ label: 'Croquettes' }])]} />
         <BoutiqueTete h1={conf.h1} chapo={fill(conf.chapo, n)} n={n} />
       </div>
+      {facette ? null : <BoutiqueRayons actif="croquettes" />}
       <ProfilBandeau nom="croquettes" />
       {facette ? (
         <nav aria-label="Autres profils" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
