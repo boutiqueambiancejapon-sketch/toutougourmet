@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-quantite-croquettes-chiot',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy Pembroke Welsh Corgi puppy about three months old (red and white coat, large upright ears, short legs, dark eyes) sitting calmly on a light wooden kitchen floor next to a small kitchen scale holding a plain stainless steel bowl filled with small brown puppy kibble, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers on the scale.",
+    composition:
+      "Full frame, subject edge to edge, puppy, scale and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the scale or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-20 pour l'article quantite-croquettes-chiot.",
+  },
+  {
     id: 'art-edgard-cooper-vs-royal-canin',
     group: 'articles',
     ratio: '3:2',

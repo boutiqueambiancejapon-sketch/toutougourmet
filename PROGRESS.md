@@ -614,3 +614,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 ## 2026-12-20 : article transactionnel de 7 h
 - Complété : `edgard-cooper-vs-royal-canin` (duel, « edgard cooper ou royal canin »). Dix fiches Maxi Zoo lues le 20/12 (notes 72-74 contre 50-62, prix au kilo), bloc SourceCitable, couverture whippet. Liens ajoutés depuis avis-edgard-cooper et avis-royal-canin. Liste « Avis marques » vide ce jour (J % 4 = 2) : premier duel non coché pris à la place.
 - Le flux Maxi Zoo local (`~/tools/maxizoo-feed.csv.gz`) date du 5 novembre : prix revérifiés sur les pages Maxi Zoo, identiques ce jour.
+
+## 2026-12-20 : article informatif de 20 h
+- Complété : `quantite-croquettes-chiot` (guide pratique, « quelle quantité de croquettes pour un chiot de 3 mois » et « quantite croquette pour chiot »), premier sujet informatif du cluster actif. Tableau par taille adulte à 3 et 6 mois (formule de croissance NRC 2006, croquettes à 380 kcal pour 100 g), bloc SourceCitable « ration par mois » (Yorkshire, Border collie, Labrador), outils ration et scanner, couverture corgi chiot. Lien ajouté depuis `alimentation-chiot-2-6-mois`.
