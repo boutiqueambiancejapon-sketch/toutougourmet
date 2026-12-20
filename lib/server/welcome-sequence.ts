@@ -2,7 +2,7 @@ import type { Pool } from 'pg'
 import { REMINDER_DAY, type ReminderStep } from '@/lib/emails/account-reminders'
 import { CAPPED_KINDS } from '@/lib/emails/email-kinds'
 import { addDays, parisDate } from '@/lib/emails/schedule'
-import { STEP_DAY, WELCOME_STEPS, type WelcomeStep } from '@/lib/emails/welcome-sequence'
+import { NEW_FLOW_FROM, STEP_DAY, SUITE_RELAUNCH, WELCOME_STEPS, type WelcomeStep } from '@/lib/emails/welcome-sequence'
 import { brevoKey, listId } from './brevo-newsletter'
 export { emailHash } from './email-hash'
 
@@ -10,8 +10,10 @@ export { emailHash } from './email-hash'
 // étape due selon le nombre de jours depuis l'inscription (date de création du contact Brevo,
 // jour civil à Paris), trace par étape dans analytics.welcome_sends (empreinte HMAC de
 // l'adresse, jamais l'adresse). Fonctions pures testées par scripts/test-emails.ts.
-// Calendrier d'une adresse (stepForAddress) : sans compte J2, J4 créer un compte (toujours actif
-// depuis le 20/12/2026), J7 l'offre (code j5), J10 ; compte confirmé sans chien J1 et J4 (rappels). Un seul e-mail par jour et par adresse.
+// Calendrier d'une adresse (stepForAddress), stratégie du 20/12/2026 : suite m0 à m88 comptée depuis
+// l'inscription, ou depuis SUITE_RELAUNCH pour un contact inscrit avant NEW_FLOW_FROM (il reçoit
+// alors m0 « On a tout refait ») ; m14 (créer un compte) sauté si l'adresse a un compte. Compte
+// confirmé sans chien : J1 et J4 (rappels). Un seul e-mail par jour et par adresse.
 
 export type SequenceStep = WelcomeStep | ReminderStep
 
@@ -77,21 +79,23 @@ export interface PlanOptions {
 }
 
 const DOG_STEPS = ['chien-j1', 'chien-j4'] as const
-const SUITE_WITH_INVITE = ['j2', 'compte-j4', 'j5', 'j10'] as const
 
-/** Adresse laissée sur l'outil ration : la personne a déjà sa ration, l'étape J2 qui l'y invite saute. */
-export const fromRationTool = (source: string | null | undefined): boolean => /(^|[\s-])ration\b/i.test(source ?? '')
+/** Inscrit avant le nouveau flux : il repart au jour 0 le jour de la relance. */
+export const isLegacyContact = (createdAt: string): boolean => parisDate(new Date(createdAt)) < NEW_FLOW_FROM
 
-function suiteSteps(contact: { source?: string | null }, account: AccountFacts | null): readonly SequenceStep[] {
-  // compte-j4 part sans ACCOUNT_REMINDERS_ENABLED (mission du 20/12/2026) : inscrit sans compte seulement.
-  const steps: readonly SequenceStep[] = account ? WELCOME_STEPS : SUITE_WITH_INVITE
-  return fromRationTool(contact.source) ? steps.filter((step) => step !== 'j2') : steps
+/** Point de départ de la suite : l'inscription, ou la relance pour un ancien inscrit (midi UTC, même jour à Paris). */
+export const suiteBase = (createdAt: string): string => (isLegacyContact(createdAt) ? `${SUITE_RELAUNCH}T12:00:00Z` : createdAt)
+
+function suiteSteps(contact: { createdAt: string }, account: AccountFacts | null): readonly SequenceStep[] {
+  // m0 seulement pour les anciens (les nouveaux ont reçu bienvenue ou guide à l'inscription) ; m14 seulement sans compte.
+  const legacy = isLegacyContact(contact.createdAt)
+  return WELCOME_STEPS.filter((step) => (step !== 'm0' || legacy) && (step !== 'm14' || !account))
 }
 
 /**
  * Étape à envoyer à une adresse aujourd'hui, ou null. Désinscrite : rien. Compte sans adresse
  * confirmée : pas de rappel chien (il ne peut pas se connecter, requireEmailVerification). Compte
- * hors liste : seulement les rappels de son compte, l'inscription n'a aucune case pour la lettre.
+ * hors liste (pas d'accord) : seulement les rappels de son compte, jamais la suite.
  * Inscrit à la liste qui ouvre un compte : suite maintenue, sans l'invitation à créer un compte.
  */
 export function stepForAddress(facts: AddressFacts, { today, start, reminders }: PlanOptions): SequenceStep | null {
@@ -101,8 +105,8 @@ export function stepForAddress(facts: AddressFacts, { today, start, reminders }:
     const step = dueStep(daysSince(account.createdAt, today), sent, DOG_STEPS)
     if (step) return step
   }
-  if (!contact || !afterStart(contact.createdAt, start)) return null
-  return dueStep(daysSince(contact.createdAt, today), sent, suiteSteps(contact, account))
+  if (!contact || !afterStart(suiteBase(contact.createdAt), start)) return null
+  return dueStep(daysSince(suiteBase(contact.createdAt), today), sent, suiteSteps(contact, account))
 }
 
 /** Première étape d'un parcours encore à venir : jamais avant la dernière partie, jamais au-delà du délai de grâce. */
@@ -120,7 +124,7 @@ export function nextStepFor(facts: AddressFacts, { today, start, reminders }: Pl
   const { contact, account, sent } = facts
   if (facts.optedOut || contact?.blacklisted) return null
   const dog = reminders && account?.verified && !account.hasDog && afterStart(account.createdAt, start) ? upcoming(DOG_STEPS, account.createdAt, sent, today) : null
-  const suite = contact && afterStart(contact.createdAt, start) ? upcoming(suiteSteps(contact, account), contact.createdAt, sent, today) : null
+  const suite = contact && afterStart(suiteBase(contact.createdAt), start) ? upcoming(suiteSteps(contact, account), suiteBase(contact.createdAt), sent, today) : null
   if (dog && suite) return dog.inDays <= suite.inDays ? dog : suite
   return dog ?? suite
 }
@@ -241,12 +245,12 @@ export async function sentToday(pool: Pool): Promise<number> {
 }
 
 /** Réserve l'étape pour cette empreinte. false : déjà partie (autre exécution). */
-export async function claimStep(pool: Pool, hash: string, step: SequenceStep): Promise<boolean> {
+export async function claimStep(pool: Pool, hash: string, step: SequenceStep | 'service-optin'): Promise<boolean> {
   const res = await pool.query('INSERT INTO analytics.welcome_sends (email_hash, step) VALUES ($1, $2) ON CONFLICT DO NOTHING', [hash, step])
   return res.rowCount === 1
 }
 
 /** Envoi raté : l'étape pourra repartir demain (dans le délai de grâce). */
-export async function releaseStep(pool: Pool, hash: string, step: SequenceStep): Promise<void> {
+export async function releaseStep(pool: Pool, hash: string, step: SequenceStep | 'service-optin'): Promise<void> {
   await pool.query('DELETE FROM analytics.welcome_sends WHERE email_hash = $1 AND step = $2', [hash, step])
 }

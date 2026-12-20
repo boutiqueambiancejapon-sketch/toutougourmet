@@ -68,7 +68,7 @@ export const PROMO_PAGES: PromoPage[] = [
     faqs: [
       {
         q: 'Le code WZU7090 marche-t-il après la première commande ?',
-        a: "Non. La remise de 30 % porte sur la box d'essai, c'est-à-dire la première commande. Nous ne connaissons pas d'autre remise Dog Chef pour les livraisons suivantes.",
+        a: "Non. La remise de 35 % porte sur la box d'essai, c'est-à-dire la première commande. Nous ne connaissons pas d'autre remise Dog Chef pour les livraisons suivantes.",
       },
       {
         q: 'Où taper le code promo Dog Chef ?',

@@ -1,13 +1,13 @@
-// Suite de bienvenue : chaque jour, envoie à chaque adresse l'étape due, une seule fois par étape
-// et par adresse. Inscrit sans compte : J2 la ration, J4 créer un compte (rappel), J7 l'offre du
-// moment (code interne j5), J10 le scanner. Compte confirmé sans chien : J1 et J4 ajouter son chien
-// (rappels). Tâche quotidienne : deploy/toutou-welcome.timer (10 h 17, heure de Paris).
+// Suite de bienvenue (stratégie du 20/12/2026) : chaque jour, envoie à chaque adresse de la liste
+// l'étape due (m0 à m88, lib/emails/welcome-sequence.ts), une seule fois par étape et par adresse.
+// Les inscrits d'avant le 21/12/2026 repartent au jour 0 le 22/12 avec « On a tout refait ». Compte
+// confirmé sans chien : J1 et J4 ajouter son chien (rappels). Tâche quotidienne :
+// deploy/toutou-welcome.timer (10 h 17, heure de Paris).
 //
 // Garde-fous :
 //   - rien ne part sans WELCOME_EMAIL_ENABLED=1 ni WELCOME_SEQUENCE_START=AAAA-MM-JJ (vide = rien) ;
-//   - les 2 rappels « chien » ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 ; le J4 « compte »
-//     part à tout inscrit sans compte (validé le 20/12/2026) ;
-//   - seuls les contacts et les comptes créés ce jour-là ou après sont concernés ;
+//   - les 2 rappels « chien » ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 ;
+//   - suite : seulement les contacts de la liste (accord donné), jamais un compte hors liste ;
 //   - trace par étape dans analytics.welcome_sends (empreinte HMAC, jamais l'adresse), posée
 //     avant l'envoi, retirée si l'envoi échoue ;
 //   - au plus 300 envois par jour (DAILY_CAP), un seul e-mail par adresse et par jour, rien le jour
@@ -58,7 +58,7 @@ const log = (msg: string) => console.log(`[bienvenue] ${msg}`)
 const ALL_STEPS: readonly SequenceStep[] = [...WELCOME_STEPS, ...REMINDER_STEPS]
 const isReminder = (step: SequenceStep): step is ReminderStep => (REMINDER_STEPS as readonly string[]).includes(step)
 const kindOf = (step: SequenceStep): EmailKind => (isReminder(step) ? step : (`suite-${step satisfies WelcomeStep}` as EmailKind))
-const mailFor = (step: SequenceStep, unsubscribe: string) => (isReminder(step) ? reminderEmail(step, unsubscribe) : welcomeStepEmail(step, unsubscribe))
+const mailFor = (step: SequenceStep, unsubscribe: string) => (isReminder(step) ? reminderEmail(step, unsubscribe) : welcomeStepEmail(step, unsubscribe, today))
 
 async function main(): Promise<void> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--today invalide : ${today}`)

@@ -1,5 +1,6 @@
 import { signupHref } from '@/lib/signup-places'
 import { button, image, paragraph, renderEmail, siteUrl, smallPrint, type RenderedEmail } from './layout'
+import { SUITE_REASON, partnerNote } from './suite/common'
 
 // @cdc e-mails — rappels de compte (chien-j1 et chien-j4 actifs avec ACCOUNT_REMINDERS_ENABLED=1, compte-j4 toujours), voix de Milo
 // (validée par le propriétaire le 2026-11-04) : compte-j4 invite un inscrit sans compte à en créer un,
@@ -32,7 +33,7 @@ export const ACCOUNT_INVITE_URL = siteUrl(`${signupHref('email-j4', '/compte')}&
 /** Capture réelle de l'accueil du compte (chien d'exemple), recadrée : public/images/emails/compte-accueil.jpg (642 × 574). */
 const ACCOUNT_SHOT = siteUrl('/images/emails/compte-accueil.jpg')
 
-// @cdc e-mails — J4 « compte » (mission du 20/12/2026) : court, un seul bénéfice, une grande image, un seul bouton.
+// @cdc e-mails — e-mail « compte » (J14 de la suite depuis la stratégie du 20/12/2026) : court, un seul bénéfice, une grande image, un seul bouton.
 export function accountInviteEmail(unsubscribeUrl: string): RenderedEmail {
   return renderEmail({
     subject: 'Sa ration du jour, sans rien recalculer',
@@ -43,10 +44,11 @@ export function accountInviteEmail(unsubscribeUrl: string): RenderedEmail {
       image(ACCOUNT_SHOT, "L'écran d'accueil d'un chien dans le compte : sa ration du jour et la note de sa gamelle", ACCOUNT_INVITE_URL, 479),
       button('Créer mon compte gratuit', ACCOUNT_INVITE_URL),
       smallPrint('Gratuit, sans carte bancaire. Tu peux supprimer ton compte quand tu veux depuis tes réglages.'),
+      partnerNote(),
       paragraph('Milo'),
     ],
     unsubscribeUrl,
-    reason: "Tu reçois cet e-mail parce que tu t'es inscrit à la lettre de Toutou Gourmet (les e-mails de bienvenue, sur dix jours, puis un par mois).",
+    reason: SUITE_REASON,
   })
 }
 
