@@ -448,3 +448,6 @@ Nouvelle architecture du tableau de bord : 7 écrans de pilotage (Aujourd'hui, G
 - Les pages `/meilleures-…` restent sobres et gardent l'intention « meilleures » ; la boutique (`/croquettes-chien`, compléments, accessoires) vise les recherches catalogue (« croquettes pour chiot »). Une requête, une page ; filtres sans adresse indexable.
 - Accessoires Amazon sans note de composition : comparés sur des critères publiés, jamais présentés comme testés.
 - Années jamais écrites en dur dans les titres de classements, « meilleur » et avis : calculées au rendu.
+
+## 2026-12-20 : stratégie e-mail refaite
+Un seul flux pour toute adresse consentie (guide, lettre, case du compte, bouton « Oui ») : 3 mois, un e-mail tous les 10 jours environ, conseil puis offre à tour de rôle, Dog Chef cité en premier quand c'est juste, Franklin et les autres partenaires ensuite, puis la lettre mensuelle. Comptes sans accord : un seul e-mail de service sans publicité, avec un bouton d'accord. Argument vétérinaire seulement attribué à la marque. Validé par le propriétaire en discussion le 20/12.

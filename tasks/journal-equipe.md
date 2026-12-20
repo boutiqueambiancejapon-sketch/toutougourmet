@@ -1,5 +1,12 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-20 nuit — Jules (dev)
+- Stratégie e-mail du 20/12 en ligne (fusion 43f1a6d8, étiquette sauvegarde-2026-12-20-strategie-email) : suite de 3 mois m0 à m88, conseil puis offre à tour de rôle, Dog Chef cité en premier, mention « lien partenaire » partout, temps forts Noël et Saint-Valentin sans compte à rebours.
+- Relance : les 45 contacts de la liste repartent au jour 0 le 22/12 à 10 h 17 avec « On a tout refait » (plan à blanc : 40 le 22, 5 reportés au 23 par la règle d'un e-mail par jour).
+- E-mail de service unique envoyé ce soir à 12 comptes sans accord (0 échec), bouton vers `/newsletter/oui` (page vérifiée à 390 px, noindex).
+- Remise Dog Chef −30 % corrigée en −35 % dans 15 articles et la FAQ de `/codes-promo/dog-chef`.
+- À suivre (Inès ou propriétaire) : clics « Oui » (source Brevo `compte-oui`) et désinscriptions après le 22/12. Toujours en attente : migrations 0029 et 0030.
+
 ## 2026-12-20 soir — Jules (dev)
 - Liste e-mail (mission validée le 20/12) : encart « Recevoir le guide de la gamelle » en fin d'article (articles sans encart du guide en haut) et en fin de texte des pages race ; un seul encart du guide par page. Mesure : Guide Signup, place `article-fin` et `race-hub`.
 - Inscription au compte : case « Recevoir la lettre et le guide du mois », décochée par défaut ; cochée, l'adresse entre dans la liste de la lettre (source « compte », événement Newsletter Signup place `compte`).
