@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-edgard-cooper-vs-royal-canin',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Whippet (short smooth fawn and white coat, slim deep chest, folded rose ears, dark eyes) sitting calmly on a light wooden kitchen floor between two plain stainless steel bowls filled with small brown kibble of slightly different shapes, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing.",
+    composition:
+      "Full frame, subject edge to edge, dog and both bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-20 pour l'article edgard-cooper-vs-royal-canin.",
+  },
+  {
     id: 'art-avis-real-nature-wilderness-pure-salmon',
     group: 'articles',
     ratio: '3:2',

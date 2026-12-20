@@ -1922,3 +1922,4 @@
 - [ ] `eukanuba-vs-pro-plan` · nouvel article 2026-12-18
 - [ ] `chien-peut-manger-saucisson` · nouvel article 2026-12-18
 - [ ] `avis-real-nature-wilderness-pure-salmon` · nouvel article 2026-12-19
+- [ ] `edgard-cooper-vs-royal-canin` · nouvel article 2026-12-20
