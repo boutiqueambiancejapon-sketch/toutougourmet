@@ -5,7 +5,8 @@
 //
 // Garde-fous :
 //   - rien ne part sans WELCOME_EMAIL_ENABLED=1 ni WELCOME_SEQUENCE_START=AAAA-MM-JJ (vide = rien) ;
-//   - les 3 rappels ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 (textes à valider) ;
+//   - les 2 rappels « chien » ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 ; le J4 « compte »
+//     part à tout inscrit sans compte (validé le 20/12/2026) ;
 //   - seuls les contacts et les comptes créés ce jour-là ou après sont concernés ;
 //   - trace par étape dans analytics.welcome_sends (empreinte HMAC, jamais l'adresse), posée
 //     avant l'envoi, retirée si l'envoi échoue ;

@@ -4,6 +4,8 @@ import { AuthorBox } from '@/components/blog/AuthorBox'
 import { getArticleSlot } from '@/components/blog/blog-categories'
 import { ArticleMeta, type BreadcrumbItem } from '@/components/article/ArticleHeader'
 import { PrenomInvite } from '@/components/cro/PrenomInvite'
+import { GuideOffer } from '@/components/guide/GuideOffer'
+import { bookSummary } from '@/lib/guide/book'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { PageRail } from '@/components/rail/PageRail'
 import { RaceFoodSection, RACE_FOOD_ID } from '@/components/race/RaceFoodSection'
@@ -92,6 +94,8 @@ export async function BreedHubLayout({ article, breed, breadcrumb, dateDisplay, 
             <h2 id={GUIDE_ID} className="v2 m-0 scroll-mt-32 font-display text-[clamp(21px,2.3vw,25px)] font-black leading-tight text-ink">{`L'alimentation du ${breed.name}, en détail`}</h2>
             <div className="mt-4"><ArticleTldr items={tldrItems} /></div>
             <div className="mdx-content mt-6">{children}</div>
+            {/* @cdc guide — page race : le guide en fin de texte, seul encart du guide de la page (mission du 20/12/2026). */}
+            <GuideOffer place="race-hub" summary={bookSummary()} slug={slug} />
             <AuthorBox author={DEFAULT_AUTHOR} />
           </section>
         </div>

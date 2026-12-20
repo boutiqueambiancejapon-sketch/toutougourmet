@@ -22,6 +22,8 @@ import { VerdictHero } from '@/components/article/VerdictHero'
 import { FoodPortionCalc } from '@/components/article/FoodPortionCalc'
 import { GuideFicheLink } from '@/components/guide/GuideFicheLink'
 import { UrgenceSuite } from '@/components/guide/UrgenceSuite'
+import { GuideOffer } from '@/components/guide/GuideOffer'
+import { bookSummary } from '@/lib/guide/book'
 import type { Article } from '@/lib/mdx'
 import { answerCardFor, answerCardPath, ANSWER_CARD_SIZE } from '@/lib/answer-card'
 import { dogChefFits } from '@/lib/rail-topic'
@@ -153,6 +155,8 @@ export function ArticleLayout({
             {/* Aliments et recettes : le guide n'apparaît qu'une fois, en haut de l'article (GuideTop) ;
                 urgences et « danger » : un lien discret seulement (lib/article-cro.ts). */}
             {endCta === 'fiche-link' ? (urgent ? <UrgenceSuite /> : <GuideFicheLink />) : null}
+            {/* @cdc guide — autres articles : le guide en fin d'article (mission du 20/12/2026), un seul encart du guide par page. */}
+            {endCta === null && !urgent ? <GuideOffer place="article-fin" summary={bookSummary()} slug={slug} /> : null}
             {/* @cdc audit mobile 2026-11-04 — après l'article : avant, il invitait à quitter la page au moment de lire. */}
             {urgent ? null : <SummarizeWithAI title={frontmatter.title} url={canonicalUrl} domain="toutou-gourmet.com" />}
             {urgent ? (

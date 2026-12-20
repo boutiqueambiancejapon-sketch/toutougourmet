@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-20 soir — Jules (dev)
+- Liste e-mail (mission validée le 20/12) : encart « Recevoir le guide de la gamelle » en fin d'article (articles sans encart du guide en haut) et en fin de texte des pages race ; un seul encart du guide par page. Mesure : Guide Signup, place `article-fin` et `race-hub`.
+- Inscription au compte : case « Recevoir la lettre et le guide du mois », décochée par défaut ; cochée, l'adresse entre dans la liste de la lettre (source « compte », événement Newsletter Signup place `compte`).
+- E-mail J4 « compte » refait (un bénéfice, capture de l'accueil du compte, un bouton « Créer mon compte gratuit », utm_campaign=bienvenue-compte) ; il part désormais à tout inscrit sans compte, même rappels « chien » coupés. Un e-mail par jour au plus, désinscrits exclus.
+- Reste (Jules) : contrôle en ligne. À suivre (Inès ou propriétaire) : inscriptions par place et clics de l'e-mail dans 7 jours.
+
 ## 2026-12-20 — Jules (dev)
 - Bandeau « Le guide du mois » de l'accueil du chien : le bouton « Lire le guide » ouvre `/compte/bibliotheque` au lieu de l'article (validé par la Secrétaire). Rien d'autre changé.
 - Types, lint et construction passés. Fusion 2dc167b5, étiquette sauvegarde-2026-12-20-guide-bibliotheque.

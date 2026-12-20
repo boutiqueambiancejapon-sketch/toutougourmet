@@ -3,7 +3,6 @@ import { CONFIRMED_DISCOUNTS, type OfferSlug } from '@/data/partner-discounts'
 import { getPromoPage, promoPath } from '@/data/promo-codes'
 import { FREE_MONTHLY_SCANS } from '@/lib/scanner/config'
 import { button, divider, linkItem, paragraph, renderEmail, siteUrl, smallPrint, type RenderedEmail } from './layout'
-import { accountRemindersEnabled } from './account-reminders'
 import { offerCard } from './offer-card'
 
 // @cdc e-mails — suite de bienvenue, après l'e-mail du jour 0 (bienvenue ou guide) : J2 la
@@ -24,9 +23,9 @@ export const STEP_LABEL: Record<WelcomeStep, string> = {
   j10: 'Jour 10 : le scanner',
 }
 
-/** Pied des e-mails : avec le rappel J4 activé, la suite compte 4 e-mails pour un inscrit sans compte. */
+/** Pied des e-mails : un inscrit sans compte reçoit 4 e-mails de bienvenue (J4 « compte » compris, depuis le 20/12/2026). */
 const reason = (): string =>
-  `Tu reçois cet e-mail parce que tu t'es inscrit à la lettre de Toutou Gourmet (${accountRemindersEnabled() ? "les e-mails de bienvenue, sur dix jours" : '3 e-mails de bienvenue'}, puis un par mois).`
+  "Tu reçois cet e-mail parce que tu t'es inscrit à la lettre de Toutou Gourmet (les e-mails de bienvenue, sur dix jours, puis un par mois)."
 
 export function rationEmail(unsubscribeUrl: string): RenderedEmail {
   return renderEmail({

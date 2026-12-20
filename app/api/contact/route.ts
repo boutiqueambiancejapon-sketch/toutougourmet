@@ -58,6 +58,8 @@ export async function POST(req: NextRequest) {
         after(() => sendGuideOnce(email, ip).then(() => undefined))
         return NextResponse.json({ ok: true })
       }
+      // Case cochée à la création du compte : l'e-mail de confirmation du compte part déjà ce jour-là, pas de bienvenue en plus.
+      if (source === 'compte') return NextResponse.json({ ok: true })
       // Bienvenue automatique : seulement quand le propriétaire l'a activée (WELCOME_EMAIL_ENABLED=1).
       if (process.env.WELCOME_EMAIL_ENABLED === '1' && !process.env.BREVO_DOI_TEMPLATE_ID) after(() => sendWelcomeOnce(email).then(() => undefined))
       return NextResponse.json({ ok: true })

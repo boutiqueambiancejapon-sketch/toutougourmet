@@ -27,6 +27,8 @@ export const GUIDE_PLACES = {
   popup: 'Panneau du guide',
   'inline-guide': 'Haut d’article',
   'urgence-fin': 'Fin de page d’urgence',
+  'article-fin': 'Fin d’article',
+  'race-hub': 'Page race',
 } as const
 
 export type GuidePlace = keyof typeof GUIDE_PLACES
