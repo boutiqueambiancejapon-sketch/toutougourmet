@@ -6,7 +6,9 @@ import { currentYear } from '@/lib/title-year'
 // (prix, type, fabrication, livraison), comme la fiche race (audit design-cro §3). Rendu serveur.
 
 /** Complément du H1 pour les pages mères qui portent aussi la requête prix (20/12/2026). */
-const H1_SUFFIX: Record<string, string> = { 'dog-chef': ' : prix et recettes notées' }
+const H1_SUFFIX: Record<string, string> = Object.fromEntries(
+  ['dog-chef', 'franklin', 'elmut', 'dogfy-diet', 'ultra-premium-direct'].map((slug) => [slug, ' : prix et recettes notées']),
+)
 
 export function BrandHero({ brand }: { brand: Brand }) {
   const forWho = brand.animal.includes('chat') ? 'chiens et chats' : 'chiens uniquement'
