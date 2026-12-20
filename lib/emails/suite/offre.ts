@@ -41,7 +41,7 @@ export function dogChefBudgetEmail(unsubscribeUrl: string, day: string): Rendere
       ...(moment ? [paragraph(moment.intro)] : []),
       paragraph(`Le repas frais paraît hors de prix jusqu'au moment où on le compte par jour. Chez Dog Chef, le plan 100 % frais commence à ${DOG_CHEF_PRICE.fresh} par jour, et le plan mixte, moitié frais moitié croquettes, à ${DOG_CHEF_PRICE.mixed} par jour, selon le profil du chien.`),
       paragraph("Le prix exact dépend de son poids, de son âge et de son activité : Dog Chef le calcule après un court questionnaire, avant toute commande."),
-      button('Calculer son prix chez Dog Chef', partnerUrl('dog-chef'), 'sponsored nofollow'),
+      button('Voir le prix Dog Chef', partnerUrl('dog-chef'), 'sponsored nofollow'),
       linkItem('Comparer avec ses croquettes actuelles', siteUrl('/outils/budget'), 'Le coût par mois selon la marque et son poids.'),
     ],
     unsubscribeUrl,

@@ -73,7 +73,7 @@ export function treatsEmail(unsubscribeUrl: string): RenderedEmail {
     [
       paragraph('Salut,'),
       paragraph("Une friandise s'ajoute à la ration du jour. Le repère courant des vétérinaires : pas plus de 10 % des calories. Les meilleures tiennent en un seul ingrédient, un poisson séché ou un bâton de carotte. Je suis pour, en quantité raisonnable. Raisonnable selon moi."),
-      button('Le guide des friandises naturelles', siteUrl('/chien/alimentation-quotidienne/friandises-naturelles-chien-guide')),
+      button('Lire le guide friandises', siteUrl('/chien/alimentation-quotidienne/friandises-naturelles-chien-guide')),
       linkItem('Le classement des friandises', siteUrl('/meilleures-friandises'), 'Les friandises notées avec leur propre barème.'),
       paragraph('Côté partenaires :'),
       brandLine('dog-chef', "Friandises 100 % viande (filets de poulet séchés, tendons de bœuf) et bois d'olivier à mâcher, en complément de la box."),
