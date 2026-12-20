@@ -24,7 +24,7 @@ export async function BoutiqueRayons({ actif }: { actif: 'croquettes' }) {
     { id: 'patees', label: 'Pâtées', n: compte('patee'), unite: 'recettes notées', href: segmentBySlug('patees')?.path ?? '/meilleures-patees/senior' },
     { id: 'friandises', label: 'Friandises', n: compte('friandise'), unite: 'friandises notées', href: '/meilleures-friandises' },
     { id: 'complements', label: 'Compléments', n: complements.length, unite: 'produits notés', href: COMPLEMENTS_PATH },
-    { id: 'accessoires', label: 'Gamelles et accessoires', n: acc.reduce((a, b) => a + b, 0), unite: 'modèles comparés', href: ACCESSOIRES_PATH },
+    { id: 'accessoires', label: 'Accessoires', n: acc.reduce((a, b) => a + b, 0), unite: 'modèles comparés', href: ACCESSOIRES_PATH },
   ].filter((r) => r.n > 0)
   return (
     <nav aria-label="Rayons de la boutique">
@@ -34,10 +34,10 @@ export async function BoutiqueRayons({ actif }: { actif: 'croquettes' }) {
             <Link
               href={r.href}
               aria-current={r.id === actif ? 'page' : undefined}
-              className={`flex h-full min-w-[10rem] flex-col gap-0.5 rounded-card border px-4 py-3 !text-ink !no-underline hover:!underline ${r.id === actif ? 'border-ink bg-paper' : `border-transparent ${FONDS[i % FONDS.length]}`}`}
+              className={`flex h-full min-w-[10rem] md:min-w-0 flex-col gap-0.5 rounded-card border px-4 py-3 !text-ink !no-underline hover:!underline ${r.id === actif ? 'border-ink bg-paper' : `border-transparent ${FONDS[i % FONDS.length]}`}`}
             >
-              <span className="whitespace-nowrap text-[16px] font-bold">{r.label}</span>
-              <span className="whitespace-nowrap text-[13px] text-ink-3">{`${r.n} ${r.unite}`}</span>
+              <span className="text-[16px] font-bold leading-tight md:whitespace-normal whitespace-nowrap">{r.label}</span>
+              <span className="text-[13px] text-ink-3 md:whitespace-normal whitespace-nowrap">{`${r.n} ${r.unite}`}</span>
             </Link>
           </li>
         ))}
