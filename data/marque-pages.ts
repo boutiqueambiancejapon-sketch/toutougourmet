@@ -7,6 +7,8 @@ export interface MarquePage {
   nom: string
   href: string
   noms?: string[]
+  /** Gammes que la page mère couvre en titre : l'ancre des fiches de la gamme la nomme (« avis Real Nature Wilderness »). */
+  gammes?: string[]
 }
 
 const avis = (slug: string) => `/chien/avis-marques/${slug}`
@@ -40,7 +42,7 @@ export const MARQUE_PAGES: MarquePage[] = [
   { nom: 'Pedigree', href: avis('avis-pedigree') },
   { nom: 'Premiere', href: avis('avis-premiere') },
   { nom: 'Purina Pro Plan', href: avis('avis-purina-pro-plan'), noms: ['Pro Plan', 'Purina'] },
-  { nom: 'Real Nature', href: avis('avis-real-nature') },
+  { nom: 'Real Nature', href: avis('avis-real-nature'), gammes: ['Wilderness'] },
   { nom: 'Royal Canin', href: avis('avis-royal-canin') },
   { nom: 'Select Gold', href: avis('avis-select-gold') },
   { nom: 'Taste of the Wild', href: avis('avis-taste-of-the-wild') },
@@ -54,4 +56,11 @@ export function marquePage(brand: string | null): MarquePage | undefined {
   if (!brand) return undefined
   const b = fold(brand)
   return MARQUE_PAGES.find((m) => fold(m.nom) === b || m.noms?.some((n) => fold(n) === b))
+}
+
+/** Ancre du lien fiche → page mère : la gamme quand le nom du produit la contient, sinon la marque seule. */
+export function ancreMere(mere: MarquePage, product: string | null): string {
+  const p = product ? fold(product) : ''
+  const gamme = mere.gammes?.find((g) => p.includes(fold(g)))
+  return gamme ? `avis ${mere.nom} ${gamme}` : `avis ${mere.nom}`
 }
