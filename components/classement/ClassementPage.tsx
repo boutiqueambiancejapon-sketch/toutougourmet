@@ -15,6 +15,8 @@ import { ClassementCas, ClassementDogChef } from './ClassementCas'
 import { ClassementListe } from './ClassementListe'
 import { ClassementTexte } from './ClassementTexte'
 import { ClassementTop3 } from './ClassementTop3'
+import { FilleCroquettes, SelonTonChien } from '@/components/cluster/ClusterCroquettes'
+import { profilParPage } from '@/lib/cluster-croquettes'
 
 // @cdc V3 classement — gabarit des pages /meilleures-… (maquette toutou-v3/classement.html validée le 19/12/2026) :
 // deux colonnes, top 3, tableau filtrable, choix par profil, Dog Chef discret, texte coupé, une seule FAQ.
@@ -64,6 +66,7 @@ export async function ClassementPage({ segment }: { segment: RankSegment }) {
                 {[`Mis à jour le ${dateMaj(list)}`, `${list.length} recettes lues`, 'Liens partenaires signalés'].map((t) => <li key={t} className="whitespace-nowrap rounded-pill border border-line bg-cream-2 px-2.5 py-1">{t}</li>)}
               </ul>
             ) : null}
+            {profilParPage(segment.path) ? <FilleCroquettes profil={profilParPage(segment.path)!} /> : null}
           </header>
           <ClassementTop3 lignes={lignes} />
           {mobileProfil}
@@ -80,6 +83,7 @@ export async function ClassementPage({ segment }: { segment: RankSegment }) {
             ) : null}
             <p className="mt-2 mb-0 text-xs leading-relaxed text-ink-3">{"Liens partenaires : on touche une commission si tu commandes, sans surcoût pour toi. Prix Amazon relevés dans l'heure, ils peuvent avoir changé ; en tant que Partenaire Amazon, on réalise un bénéfice sur les achats remplissant les conditions requises. Le rang ne dépend que de l'étiquette."}</p>
           </section>
+          {segment.slug === 'tous' ? <SelonTonChien /> : null}
           {croquettes ? <ClassementDogChef shown={shown} /> : null}
           {segment.slug === 'tous' ? <ClassementCas cas={casParProfil(capByBrand(list, 3), shown)} /> : null}
           <ClassementTexte content={content} criteres={croquettes} />

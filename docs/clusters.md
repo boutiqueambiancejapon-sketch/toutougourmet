@@ -58,6 +58,27 @@ sont pas des filles de ce cluster, on ne les touche pas pendant X.
    « croquettes chiot » (décision de l'architecte après lecture des requêtes), l'autre devient « prix » ou redirige.
 3. Grand chien, senior, petit chien : même traitement, un par semaine, en regardant l'effet du précédent.
 
+### Doublons traités (20/12/2026)
+Règle : une intention « croquettes <profil> » = une seule page (colonne « porte l'intention » du tableau). Carte du cluster
+dans `lib/cluster-croquettes.ts` (pilier, 8 profils, voisins, satellites) ; liens dans `components/cluster/ClusterCroquettes.tsx`.
+
+| Profil | Page qui porte l'intention | Doublon | Traitement |
+|---|---|---|---|
+| Chiot | /meilleures-croquettes/chiot | /croquettes-chien/chiot | Facette boutique passée en intention « prix » : « Croquettes chiot pas cher : le prix du jour au kilo », H1 « Croquettes pour chiot au meilleur prix », lien vers le classement en tête. Pas de canonique : la page sert une autre requête (achat, prix). |
+| Chiot | idem | croquettes-chiot-grande-race, croquettes-chiot-petite-race | Gardées (intention « grande race » / « petite race », titres déjà distincts) ; lien en tête vers la page chiot et le pilier. |
+| Stérilisé | /chien/alimentation-quotidienne/croquettes-chien-sterilise | /croquettes-chien/sterilise | Facette en intention « prix » (« … pas cher : prix au kilo »), lien vers l'article. |
+| Senior | /chien/avis-marques/meilleures-croquettes-chien-senior | /croquettes-chien/senior | Idem. |
+| Petit chien | /chien/avis-marques/meilleures-croquettes-petit-chien | /croquettes-chien/petit-chien | Idem. |
+| Grand chien | /meilleures-croquettes/grand-chien | /croquettes-chien/grand-chien | Idem (« le gros sac au meilleur prix »). |
+| Sans céréales | /chien/alimentation-quotidienne/croquettes-sans-cereales-chien | /croquettes-chien/sans-cereales ; croquettes-chien-intolerant-cereales | Facette en intention « prix » ; l'article « intolérant » garde l'angle intolérance et renvoie vers la page sans céréales. |
+| Hypoallergéniques | /chien/alimentation-quotidienne/croquettes-chien-allergique | /croquettes-chien/hypoallergeniques ; chien-allergique-poulet-dinde | Facette en intention « prix » ; l'article poulet-dinde (position 6,3) garde son intention et renvoie vers la page allergique. |
+| Surpoids | /chien/sante/croquettes-chien-surpoids | aucun | Lien pilier et voisins seulement. |
+
+Aucune redirection ni canonique croisée : chaque doublon garde une requête propre (prix, sous-profil), et les adresses restent.
+Maillage : le pilier a le bloc « Selon ton chien » (8 liens) ; chaque page qui porte un profil affiche sous son titre
+« Toutes les croquettes notées » + ses 2 voisins ; chaque facette affiche en tête « Pas encore décidé ? <question du profil> ».
+Notes et ordres de classement inchangés. À relire le 19/01/2027 avec le reste du cluster.
+
 ### Pages manquantes
 - « Quelle quantité de croquettes pour un chiot ? » (260 + 210 par mois ; aujourd'hui une section de alimentation-chiot-2-6-mois :
   vérifier d'abord si la section suffit, sinon page fille).

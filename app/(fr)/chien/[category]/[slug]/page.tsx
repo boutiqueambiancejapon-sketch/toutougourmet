@@ -18,6 +18,8 @@ import { StickyOffer } from '@/components/blog/StickyOffer'
 import { getStickyCtaForArticle, getStickyOffer, stickyAllowed } from '@/lib/sticky-cta-config'
 import { getMidCta } from '@/lib/mid-cta'
 import { remarkMidCta } from '@/lib/remark-mid-cta'
+import { profilDuSatellite, profilParPage } from '@/lib/cluster-croquettes'
+import { FilleCroquettes } from '@/components/cluster/ClusterCroquettes'
 import { remarkFormula } from '@/lib/remark-formula'
 import { MidArticleCta } from '@/components/article/MidArticleCta'
 import { ArticleLayout, ArticleTldr } from '@/components/blog/ArticleLayout'
@@ -252,6 +254,8 @@ export default async function ArticleCategoryPage({ params }: Props) {
   const classement = extractClassement(content)
   const hasSticky = Boolean(stickyOffer) || (showSticky && Boolean(explicitDouble || explicitSingle || intentSelection?.kind === 'single'))
 
+  const profilCluster = profilParPage(`/chien/${category}/${slug}`)
+  const satellite = profilCluster ? undefined : profilDuSatellite(`/chien/${category}/${slug}`)
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
@@ -304,7 +308,7 @@ export default async function ArticleCategoryPage({ params }: Props) {
           currentSlug={slug}
           categorySlug={category}
           mobileBar={!hasSticky}
-          classementBefore={classement.segment && classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
+          classementBefore={profilCluster || satellite || (classement.segment && classement.beforeTldr) ? <>{profilCluster ? <FilleCroquettes profil={profilCluster} /> : satellite ? <FilleCroquettes profil={satellite} satellite /> : null}{classement.segment && classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : null}</> : undefined}
           classementAfter={classement.segment && !classement.beforeTldr ? <Classement segment={classement.segment as SegmentSlug} /> : undefined}
         >
           <MDXRemote
