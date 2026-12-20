@@ -98,7 +98,7 @@ export function summarize(rows: TrackingRow[], returned: number, since: Date, no
 
 /** Libellé d'une étape de la suite ou des rappels (« j2 » s'écrit « suite-j2 » dans le journal). */
 export function stepLabel(step: string): string {
-  const kind = /^j\d+$/.test(step) ? `suite-${step}` : step
+  const kind = /^[jm]\d+$/.test(step) ? `suite-${step}` : step
   return Object.hasOwn(EMAIL_KIND_LABEL, kind) ? EMAIL_KIND_LABEL[kind as EmailKind] : step
 }
 

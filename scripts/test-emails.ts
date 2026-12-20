@@ -3,12 +3,15 @@ import assert from 'node:assert/strict'
 import { getAllArticles, type Article } from '../lib/mdx'
 import { BREVO_UNSUBSCRIBE_TAG, OFFER_ROTATION, buildMonthlyNewsletter, offerForMonth, pickGuides } from '../lib/emails/monthly'
 import { SEASONAL_TIPS } from '../lib/emails/seasonal'
-import { isFirstTuesday, nextFirstTuesday, sendInstant } from '../lib/emails/schedule'
+import { addDays, isFirstTuesday, nextFirstTuesday, sendInstant } from '../lib/emails/schedule'
 import { buildUnsubscribeUrl, unsubscribeToken, verifyUnsubscribeToken } from '../lib/emails/unsubscribe'
 import { WELCOME_SUBJECT, welcomeEmail } from '../lib/emails/welcome'
 import { getBrandBySlug } from '../data/brands'
 import { CONFIRMED_DISCOUNTS } from '../data/partner-discounts'
-import { WELCOME_STEPS, offerSlugFor, welcomeStepEmail, type WelcomeStep } from '../lib/emails/welcome-sequence'
+import { OFFER_STEPS, WELCOME_STEPS, welcomeStepEmail, type WelcomeStep } from '../lib/emails/welcome-sequence'
+import { momentFor } from '../lib/emails/suite/common'
+import { serviceOptInEmail } from '../lib/emails/suite/relance'
+import { buildOptInUrl, verifyOptInToken } from '../lib/emails/optin'
 import { afterStart, capOnePerDay, daysSince, dueStep, emailHash, sequenceStart, stepForAddress, type AddressFacts, type SequenceStep } from '../lib/server/welcome-sequence'
 import { REMINDER_STEPS, reminderEmail } from '../lib/emails/account-reminders'
 import { buildTrackingRows, filterTracking, UNKNOWN_ADDRESS } from '../lib/dashboard/email-tracking'
@@ -123,22 +126,17 @@ test("choix des guides : 30 derniers jours, pas d'article futur", () => {
 
 test('suite de bienvenue : étape due, délai de grâce, jamais de retour en arrière', () => {
   const none = new Set<WelcomeStep>()
-  assert.equal(dueStep(0, none), null)
-  assert.equal(dueStep(1, none), null)
-  assert.equal(dueStep(2, none), 'j2')
-  assert.equal(dueStep(5, none), 'j2') // J7 pas encore atteint, J2 encore dans son délai de grâce
-  assert.equal(dueStep(6, none), null)
-  assert.equal(dueStep(7, none), 'j5')
-  assert.equal(dueStep(5, new Set<WelcomeStep>(['j2'])), null)
-  assert.equal(dueStep(7, new Set<WelcomeStep>(['j2'])), 'j5')
-  assert.equal(dueStep(10, new Set<WelcomeStep>(['j2', 'j5'])), 'j10')
-  assert.equal(dueStep(13, none), 'j10')
-  assert.equal(dueStep(14, none), null)
-  assert.equal(dueStep(6, new Set<WelcomeStep>(['j5'])), null)
-  // Ligne j5 écrite avant le passage à J7 (envoyée au jour 5) : jamais de second envoi.
-  assert.equal(dueStep(7, new Set<WelcomeStep>(['j2', 'j5'])), null)
-  assert.equal(dueStep(9, new Set<WelcomeStep>(['j5'])), null)
-  assert.equal(dueStep(10, new Set<WelcomeStep>(['j10'])), null)
+  assert.equal(dueStep(0, none), 'm0')
+  assert.equal(dueStep(1, none), 'm0')
+  assert.equal(dueStep(2, none), 'm2')
+  assert.equal(dueStep(4, new Set<WelcomeStep>(['m2'])), null)
+  assert.equal(dueStep(5, new Set<WelcomeStep>(['m2'])), 'm5')
+  assert.equal(dueStep(9, new Set<WelcomeStep>(['m5'])), 'm9')
+  assert.equal(dueStep(31, new Set<WelcomeStep>(['m18'])), 'm28', 'délai de grâce de 3 jours')
+  assert.equal(dueStep(32, new Set<WelcomeStep>(['m18'])), null, 'étape manquée sautée')
+  assert.equal(dueStep(28, new Set<WelcomeStep>(['m38'])), null, 'jamais de retour en arrière')
+  assert.equal(dueStep(88, new Set<WelcomeStep>(['m78'])), 'm88')
+  assert.equal(dueStep(92, new Set<WelcomeStep>(['m88'])), null)
 })
 
 test('suite de bienvenue : jours civils à Paris, date de départ, empreinte', () => {
@@ -154,65 +152,99 @@ test('suite de bienvenue : jours civils à Paris, date de départ, empreinte', (
   assert.ok(!emailHash('marie@example.com', SECRET).includes('marie'))
 })
 
-test('suite de bienvenue : désinscription, remise exacte à J7 (code j5), pas de « undefined »', () => {
+test('suite de bienvenue : désinscription, mention lien partenaire, pas de « undefined », aucune fausse urgence', () => {
   const unsub = buildUnsubscribeUrl('marie@example.com', SECRET)
   for (const step of WELCOME_STEPS) {
-    const mail = welcomeStepEmail(step, unsub)
+    const mail = welcomeStepEmail(step, unsub, '2027-03-10')
     assert.ok(mail.html.includes('Se désinscrire'), step)
     assert.ok(mail.text.includes(unsub), step)
-    assert.ok(!/undefined|null/.test(mail.html + mail.text), step)
+    assert.ok(/Lien partenaire/.test(mail.text), `${step} : mention lien partenaire`)
+    assert.ok(!/undefined|null|NaN/.test(mail.html + mail.text), step)
+    assert.ok(!/testé|notre test|plus que \d+|dernière chance|expire|guéri|soigne/i.test(mail.text), `${step} : allégation ou urgence`)
+    assert.ok(!/’/.test(mail.subject), `${step} : apostrophe droite`)
   }
-  const slug = offerSlugFor()
-  const j5 = welcomeStepEmail('j5', unsub)
-  const discount = CONFIRMED_DISCOUNTS[slug] ?? ''
-  assert.ok(discount && j5.text.includes(discount))
-  assert.ok(j5.html.includes('rel="sponsored nofollow"'))
-  assert.ok(j5.text.includes(`/codes-promo/${slug}`))
+  const discount = CONFIRMED_DISCOUNTS['dog-chef'] ?? ''
+  for (const step of ['m5', 'm18', 'm58'] as const) {
+    const mail = welcomeStepEmail(step, unsub, '2027-03-10')
+    assert.ok(discount && mail.text.includes(discount), step)
+    assert.ok(mail.html.includes('rel="sponsored nofollow"'), step)
+    assert.ok(mail.text.includes('/codes-promo/dog-chef'), step)
+  }
+  assert.ok(welcomeStepEmail('m5', unsub, '2027-03-10').text.includes('1,16 €'))
+  assert.ok(welcomeStepEmail('m38', unsub).text.includes(CONFIRMED_DISCOUNTS.franklin ?? '?'))
+  // Dog Chef cité en premier dans chaque e-mail d'information qui cite des marques.
+  for (const step of ['m2', 'm9', 'm48', 'm68'] as const) {
+    const text = welcomeStepEmail(step, unsub).text
+    const first = ['Dog Chef', 'Franklin', 'Elmut', 'Dogfy', 'Ultra Premium'].map((n) => [n, text.indexOf(`- ${n}`)] as const).filter(([, i]) => i >= 0).sort((x, y) => x[1] - y[1])[0]
+    assert.equal(first?.[0], 'Dog Chef', step)
+  }
+  // Alternance : informer puis pousser, Dog Chef un e-mail d'offre sur deux au moins.
+  assert.deepEqual([...OFFER_STEPS], ['m5', 'm18', 'm38', 'm58', 'm78'])
 })
 
-test('suite de bienvenue : le J7 propose Dog Chef', () => {
-  assert.equal(offerSlugFor(), 'dog-chef')
+test('e-mail de service : lien d’accord signé, distinct de la désinscription, aucune publicité', () => {
+  const url = new URL(buildOptInUrl('Marie@Example.com', SECRET))
+  assert.equal(url.pathname, '/newsletter/oui')
+  const e = url.searchParams.get('e') ?? ''
+  const t = url.searchParams.get('t') ?? ''
+  assert.ok(verifyOptInToken(e, t, SECRET))
+  assert.ok(!verifyOptInToken('autre@example.com', t, SECRET))
+  assert.ok(!verifyOptInToken(e, unsubscribeToken(e, SECRET), SECRET), 'un jeton de désinscription ne vaut pas accord')
+  const mail = serviceOptInEmail(url.toString())
+  assert.ok(mail.html.includes('Oui, je veux le guide du mois'))
+  assert.ok(!/sponsored|Dog Chef|Franklin|codes-promo|remise/i.test(mail.html + mail.text), 'aucune publicité')
 })
 
-// Calendrier par adresse : inscription le 1er novembre, jour N = 2026-11-(1+N).
+test('suite de bienvenue : temps forts sans compte à rebours', () => {
+  const unsub = buildUnsubscribeUrl('marie@example.com', SECRET)
+  assert.equal(momentFor('2026-12-10')?.lead, 'Pour Noël')
+  assert.equal(momentFor('2027-02-12')?.lead, 'Pour la Saint-Valentin')
+  assert.equal(momentFor('2026-12-26'), null)
+  assert.equal(momentFor('2027-03-01'), null)
+  assert.match(welcomeStepEmail('m5', unsub, '2027-02-10').subject, /^Pour la Saint-Valentin/)
+  assert.doesNotMatch(welcomeStepEmail('m5', unsub, '2027-03-10').subject, /Saint-Valentin|Noël/)
+})
+
+// Calendrier par adresse, nouveau flux : inscription le 1er février 2027, jour N = 2027-02-(1+N).
 const START = '2026-11-01'
-const SIGNUP = '2026-11-01T09:30:00+01:00'
-const onDay = (n: number) => `2026-11-${String(1 + n).padStart(2, '0')}`
+const SIGNUP = '2027-02-01T09:30:00+01:00'
+const onDay = (n: number) => addDays('2027-02-01', n)
 const contact = { createdAt: SIGNUP, blacklisted: false }
 const facts = (over: Partial<AddressFacts>): AddressFacts => ({ contact: null, account: null, sent: new Set<SequenceStep>(), optedOut: false, ...over })
 const on = (day: number, f: AddressFacts, reminders = true) => stepForAddress(f, { today: onDay(day), start: START, reminders })
+const sent = (...s: SequenceStep[]) => new Set<SequenceStep>(s)
 
-test('calendrier sans compte : J2, J4 créer un compte, J7, J10', () => {
-  const sent = (...s: SequenceStep[]) => new Set<SequenceStep>(s)
-  assert.equal(on(1, facts({ contact })), null)
-  assert.equal(on(2, facts({ contact })), 'j2')
-  assert.equal(on(3, facts({ contact, sent: sent('j2') })), null)
-  assert.equal(on(4, facts({ contact, sent: sent('j2') })), 'compte-j4')
-  assert.equal(on(7, facts({ contact, sent: sent('j2', 'compte-j4') })), 'j5')
-  assert.equal(on(10, facts({ contact, sent: sent('j2', 'compte-j4', 'j5') })), 'j10')
+test('calendrier sans compte : m2, m5, m9, m14 compte, m18, puis tous les 10 jours', () => {
+  assert.equal(on(0, facts({ contact })), null, 'nouveau : J0 parti à l’inscription')
+  assert.equal(on(2, facts({ contact })), 'm2')
+  assert.equal(on(3, facts({ contact, sent: sent('m2') })), null)
+  assert.equal(on(5, facts({ contact, sent: sent('m2') })), 'm5')
+  assert.equal(on(9, facts({ contact, sent: sent('m2', 'm5') })), 'm9')
+  assert.equal(on(14, facts({ contact, sent: sent('m9') })), 'm14')
+  assert.equal(on(18, facts({ contact, sent: sent('m14') })), 'm18')
+  for (const d of [28, 38, 48, 58, 68, 78, 88]) assert.equal(on(d, facts({ contact, sent: sent('m18') })), `m${d}`, `jour ${d}`)
 })
 
-test('rappels coupés sans la variable : J4 « compte » part quand même, pas les rappels chien', () => {
-  assert.equal(on(4, facts({ contact, sent: new Set<SequenceStep>(['j2']) }), false), 'compte-j4')
-  assert.equal(on(7, facts({ contact, sent: new Set<SequenceStep>(['j2']) }), false), 'j5')
-  const account = { createdAt: SIGNUP, verified: true, hasDog: false }
-  assert.equal(on(1, facts({ account }), false), null)
-  assert.equal(on(4, facts({ account }), false), null)
+test('anciens inscrits : tous repartent au jour 0 le 22/12/2026 avec « On a tout refait »', () => {
+  const old = { createdAt: '2026-11-15T10:00:00Z', blacklisted: false }
+  const day = (d: string) => stepForAddress(facts({ contact: old, sent: new Set(['j2', 'j5', 'j10', 'compte-j4'] as unknown as SequenceStep[]) }), { today: d, start: START, reminders: true })
+  assert.equal(day('2026-12-21'), null)
+  assert.equal(day('2026-12-22'), 'm0')
+  assert.equal(stepForAddress(facts({ contact: old, sent: sent('m0') }), { today: '2026-12-24', start: START, reminders: true }), 'm2')
+  assert.equal(welcomeStepEmail('m0', buildUnsubscribeUrl('a@example.com', SECRET)).subject, 'On a tout refait, voici ce qui change pour toi')
+  const fresh = { createdAt: '2026-12-21T10:00:00Z', blacklisted: false }
+  assert.equal(stepForAddress(facts({ contact: fresh }), { today: '2026-12-21', start: START, reminders: true }), null, 'inscrit le 21 : pas de m0')
+  assert.equal(stepForAddress(facts({ contact: fresh }), { today: '2026-12-23', start: START, reminders: true }), 'm2')
 })
 
-test('relance sautée : J4 si compte, chien dès qu\'il est ajouté, suite gardée pour un inscrit à la liste', () => {
-  const j2 = new Set<SequenceStep>(['j2'])
-  const pending = { createdAt: SIGNUP, verified: false, hasDog: false }
-  assert.equal(on(4, facts({ contact, sent: j2, account: pending })), null)
-  assert.equal(on(7, facts({ contact, sent: j2, account: pending })), 'j5')
+test('compte : pas de m14, suite gardée pour un inscrit à la liste, rien sans accord', () => {
   const withDog = { createdAt: SIGNUP, verified: true, hasDog: true }
-  // Inscrit à la liste puis compte ouvert : il garde la suite, sans l'invitation à créer un compte.
-  assert.equal(on(2, facts({ contact, account: withDog })), 'j2')
-  assert.equal(on(4, facts({ contact, sent: j2, account: withDog })), null)
-  assert.equal(on(7, facts({ contact, sent: j2, account: withDog })), 'j5')
-  assert.equal(on(10, facts({ contact, sent: new Set<SequenceStep>(['j2', 'j5']), account: withDog })), 'j10')
-  // Compte sans inscription à la liste : aucune étape de la suite.
-  for (const day of [2, 7, 10]) assert.equal(on(day, facts({ account: withDog })), null, `jour ${day}`)
+  assert.equal(on(2, facts({ contact, account: withDog })), 'm2')
+  assert.equal(on(14, facts({ contact, sent: sent('m9'), account: withDog })), null)
+  assert.equal(on(18, facts({ contact, sent: sent('m9'), account: withDog })), 'm18')
+  for (const d of [2, 5, 18, 88]) assert.equal(on(d, facts({ account: withDog })), null, `jour ${d}`)
+  const pending = { createdAt: SIGNUP, verified: false, hasDog: false }
+  assert.equal(on(14, facts({ contact, sent: sent('m9'), account: pending })), null)
 })
 
 test('compte sans chien : J1 et J4, adresse confirmée, puis plus rien', () => {

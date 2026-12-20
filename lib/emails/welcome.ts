@@ -1,4 +1,5 @@
 import { button, linkItem, paragraph, renderEmail, siteUrl, type RenderedEmail } from './layout'
+import { partnerNote } from './suite/common'
 
 // @cdc e-mails — e-mail de bienvenue après une inscription à la lettre (voix de Milo, validée par le
 // propriétaire le 2026-11-04, plus le lien vers tous les outils). Envoyé une fois par adresse.
@@ -18,10 +19,11 @@ export function welcomeEmail(unsubscribeUrl: string): RenderedEmail {
     preheader: 'Je renifle tout, je refuse la moitié, et j\'ai un avis sur la gamelle de ton chien.',
     blocks: [
       paragraph("Salut, moi c'est Milo, Shiba Inu et mascotte de Toutou Gourmet. Je renifle tout, je refuse la moitié de ce qu'on me sert, et j'ai donc un avis sur la gamelle de ton chien."),
-      paragraph("Merci de t'être inscrit. Je t'envoie quelques conseils les premiers jours, puis une lettre par mois avec les nouveaux guides et les offres qui valent le coup."),
+      paragraph("Merci de t'être inscrit. Pendant trois mois, je t'écris tous les dix jours environ : un conseil, puis une offre d'un de nos partenaires, à tour de rôle. Ensuite, une lettre par mois."),
       paragraph('En attendant, trois outils à garder sous la patte :'),
       ...WELCOME_TOOLS.map((t) => linkItem(t.title, siteUrl(t.path), t.note)),
       button('Voir tous les outils', siteUrl('/outils')),
+      partnerNote(),
       paragraph('Milo'),
     ],
     unsubscribeUrl,

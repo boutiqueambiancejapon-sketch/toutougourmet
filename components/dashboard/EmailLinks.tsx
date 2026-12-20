@@ -1,18 +1,16 @@
 import Link from 'next/link'
+import { OFFER_STEPS, STEP_LABEL, WELCOME_STEPS } from '@/lib/emails/welcome-sequence'
 
 // @cdc e-mails — liens de l’onglet « E-mails » du tableau de bord : liens vers les aperçus privés.
 
 const LINKS = [
   { href: '/tableau-de-bord/emails/bienvenue', title: 'E-mail de bienvenue', note: 'Envoyé une fois après chaque inscription à la lettre.' },
-  { href: '/tableau-de-bord/emails/suite/j2', title: 'Suite de bienvenue, jour 2', note: 'La ration. Préparée, envoyée seulement si WELCOME_SEQUENCE_START est posé.' },
-  { href: '/tableau-de-bord/emails/suite/j5', title: 'Suite de bienvenue, jour 7', note: 'L’offre partenaire du mois, même carte que la lettre.' },
-  { href: '/tableau-de-bord/emails/suite/j10', title: 'Suite de bienvenue, jour 10', note: 'Le scanner : croquettes, pâtées, friandises.' },
-  { href: '/tableau-de-bord/emails/relances/compte-j4', title: 'Rappel, jour 4 : créer un compte', note: 'À valider. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' },
+  ...WELCOME_STEPS.map((step) => ({ href: `/tableau-de-bord/emails/suite/${step}`, title: `Suite, ${STEP_LABEL[step].charAt(0).toLowerCase()}${STEP_LABEL[step].slice(1)}`, note: OFFER_STEPS.includes(step) ? 'Offre partenaire.' : 'Information, puis les marques à acheter.' })),
   { href: '/tableau-de-bord/emails/relances/chien-j1', title: 'Rappel, jour 1 : ajouter son chien', note: 'À valider. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' },
   { href: '/tableau-de-bord/emails/relances/chien-j4', title: 'Rappel, jour 4 : ajouter son chien', note: 'À valider. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' },
   { href: '/tableau-de-bord/emails/lettre', title: 'Lettre mensuelle', note: 'Prochaine lettre, envois programmés et annulation.' },
   { href: '/tableau-de-bord/emails/hebdo', title: 'Résumé hebdomadaire', note: 'Chiffres de la semaine, envoyés au propriétaire chaque lundi à 8 h 40.' },
-] as const
+]
 
 export function EmailLinks() {
   return (

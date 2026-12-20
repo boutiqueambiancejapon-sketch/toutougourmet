@@ -314,3 +314,11 @@ ALTER TABLE analytics.revenue_sales OWNER TO toutou;
 -- ni référent, sans Accept-Language ou par un navigateur sans tête ; balises de robots renommées « Pageview (robot) ».
 -- Recopie des ventes du centre de contrôle (compte administrator, seul à lire sa base).
 GRANT SELECT, INSERT, UPDATE, DELETE ON analytics.revenue_sales TO administrator;
+
+-- Stratégie e-mail du 20/12/2026 : nouvelle suite m0 à m88 (lib/emails/welcome-sequence.ts) et
+-- e-mail de service unique aux comptes sans accord (service-optin). Les anciennes étapes restent
+-- valides pour l'historique.
+ALTER TABLE analytics.welcome_sends DROP CONSTRAINT IF EXISTS welcome_sends_step_check;
+ALTER TABLE analytics.welcome_sends ADD CONSTRAINT welcome_sends_step_check
+  CHECK (step IN ('j2', 'j5', 'j10', 'compte-j4', 'chien-j1', 'chien-j4', 'confirmation-rappel',
+    'm0', 'm2', 'm5', 'm9', 'm14', 'm18', 'm28', 'm38', 'm48', 'm58', 'm68', 'm78', 'm88', 'service-optin'));
