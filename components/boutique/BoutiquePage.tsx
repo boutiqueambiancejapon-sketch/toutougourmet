@@ -20,6 +20,8 @@ import { AutourGamelle, BoutiqueRayons } from './BoutiqueRayons'
 import { ProfilBandeau } from '@/components/rail/ProfilBandeau'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
 import { GROUPES_TYPE_PROTEINE, tagsTypeProteine } from '@/lib/boutique/types-proteines'
+import { GuideDuProfil } from '@/components/cluster/ClusterCroquettes'
+import { profilCroquettes } from '@/lib/cluster-croquettes'
 
 // @cdc boutique — page rayon « Croquettes pour chien » et ses pages filles (maquette scanner-boutique.html#boutique) :
 // tête citable, bandeau « Pour ton chien », tuiles qui filtrent, bons plans du jour, filtres à gauche et grille, bandeau
@@ -98,6 +100,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
       <div className="flex flex-col gap-3">
         <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, ...(facette ? [{ label: 'Croquettes', href: BOUTIQUE_PATH }, { label: facette.label }] : [{ label: 'Croquettes' }])]} />
         <BoutiqueTete h1={conf.h1} chapo={fill(conf.chapo, n)} n={n} />
+        {facette && profilCroquettes(facette.slug) ? <GuideDuProfil profil={profilCroquettes(facette.slug)!} /> : null}
       </div>
       {facette ? null : <BoutiqueRayons actif="croquettes" />}
       <ProfilBandeau nom="croquettes" />
