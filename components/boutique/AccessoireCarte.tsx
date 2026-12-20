@@ -10,11 +10,11 @@ import { photoProduit } from '@/lib/image-produit'
 
 const heure = (iso: string) => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(iso))
 
-export function AccessoireCarte({ a, tag }: { a: Accessoire; tag: string }) {
+export function AccessoireCarte({ a, tag, rayon }: { a: Accessoire; tag: string; rayon?: string }) {
   const c = contenance(a.titre)
   const taille = [c.litres ? `${String(c.litres).replace('.', ',')} L` : null, c.kilos ? `${String(c.kilos).replace('.', ',')} kg` : null].filter(Boolean).join(' · ')
   return (
-    <li className="flex flex-col overflow-hidden rounded-card border border-line bg-paper">
+    <li data-rayon={rayon} className="flex flex-col overflow-hidden rounded-card border border-line bg-paper">
       <div className="grid aspect-[5/4] place-items-center bg-white">
         {a.image ? <Image src={photoProduit(a.image).src} alt="" width={260} height={260} unoptimized className="h-[82%] w-[70%] object-contain" /> : null}
       </div>

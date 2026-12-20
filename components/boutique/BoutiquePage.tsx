@@ -17,6 +17,7 @@ import { DogChefBandeau } from './DogChefBandeau'
 import { AutourGamelle, BoutiqueRayons } from './BoutiqueRayons'
 import { ProfilBandeau } from '@/components/rail/ProfilBandeau'
 import { MobileActionBar } from '@/components/rail/MobileActionBar'
+import { GROUPES_TYPE_PROTEINE, tagsTypeProteine } from '@/lib/boutique/types-proteines'
 
 // @cdc boutique — page rayon « Croquettes pour chien » et ses pages filles (maquette scanner-boutique.html#boutique) :
 // tête citable, bandeau « Pour ton chien », tuiles qui filtrent, bons plans du jour, filtres à gauche et grille, bandeau
@@ -59,7 +60,7 @@ function item(r: RankedRecipe, offres: Map<string, OffrePartenaire>): BoutiqueIt
     marchands: [...marchands],
     promo: Boolean((p?.prixAncien && p.prixAncien > p.prix) || o?.ancien),
     offre: o && o.prix !== null ? { prix: o.prix, ancien: o.ancien, kg: o.kg } : null,
-    tags: SEGS.filter((s) => s.match(r)).map((s) => s.slug),
+    tags: [...SEGS.filter((s) => s.match(r)).map((s) => s.slug), ...tagsTypeProteine(r.brand, r.name, r.ingredients[0])],
     remise: partner ? compactDiscount(partner) : null,
   }
 }
@@ -71,7 +72,7 @@ export async function BoutiquePage({ facette }: { facette: Facette | null }) {
   const faq = conf.faq
   const items = list.map((r) => item(r, offres))
   const premium = facette?.slug === 'pas-cher' ? (await croquettesDe(null)).map((r) => item(r, offres)).find((i) => i.jour) ?? null : null
-  const groupes = GROUPES.map((g) => ({ titre: g.titre, choix: g.slugs.filter((s) => s !== facette?.segment).map((s) => ({ id: s as string, label: SEGMENTS.find((x) => x.slug === s)?.label ?? s })) })).filter((g) => g.choix.length)
+  const groupes = GROUPES.map((g) => ({ titre: g.titre, choix: g.slugs.filter((s) => s !== facette?.segment).map((s) => ({ id: s as string, label: SEGMENTS.find((x) => x.slug === s)?.label ?? s })) })).filter((g) => g.choix.length).concat(GROUPES_TYPE_PROTEINE)
   const profils = facette ? [] : await Promise.all(FACETTES.map(async (f) => ({ f, n: (await croquettesDe(f)).length })))
   const tuiles: Tuile[] = profils.filter((p) => p.n >= 8).map(({ f, n: c }) => ({ slug: f.slug, label: f.label, n: c, href: `${BOUTIQUE_PATH}/${f.slug}`, ...(f.segment ? { tag: f.segment } : { budget: f.maxKg }) }))
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: frTypo(q.q), acceptedAnswer: { '@type': 'Answer', text: frTypo(q.a) } })) }
