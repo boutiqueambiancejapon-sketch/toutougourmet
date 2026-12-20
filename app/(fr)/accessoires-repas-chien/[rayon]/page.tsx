@@ -6,7 +6,7 @@ import { fill } from '@/lib/boutique/facettes'
 import { accessoiresDe } from '@/lib/server/accessoires'
 import { rayonIndexable } from '@/lib/boutique/indexable'
 
-// @cdc boutique — rayon d'accessoires (boîte, distributeur, gamelle, pochette). Indexé au-delà du seuil (lib/boutique/indexable.ts).
+// @cdc boutique — rayon d'accessoires (boîte, distributeur, gamelles, tapis de léchage, jouet à remplir, fontaine, pochette). Indexé au-delà du seuil (lib/boutique/indexable.ts).
 
 export const revalidate = 3600
 export const dynamicParams = false

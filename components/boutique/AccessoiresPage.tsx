@@ -52,10 +52,10 @@ export async function AccessoiresAccueil() {
       <div className="flex flex-col gap-3">
         <BreadcrumbNav items={[{ label: 'Accueil', href: '/' }, { label: 'Accessoires' }]} />
         <h1 className="m-0 font-display text-[clamp(2.1rem,5vw,3.2rem)] font-black leading-[1.02] tracking-tight text-ink">Accessoires pour les <span className="rounded-[12px] bg-rose px-[0.12em]">repas</span> du chien</h1>
-        <p className="m-0 max-w-[40rem] text-[17px] leading-relaxed text-ink-2">Ranger les croquettes au sec, servir à heure fixe, ralentir un chien glouton, récompenser en promenade : les modèles comparés sur leurs critères et leur prix Amazon du jour.</p>
+        <p className="m-0 max-w-[40rem] text-[17px] leading-relaxed text-ink-2">Une gamelle qui ne glisse pas, un tapis de léchage pour les après-midi seul, une fontaine pour le chien qui boit peu, une boîte pour garder le sac frais : les modèles comparés sur leurs critères et leur prix Amazon du jour.</p>
       </div>
       <ul role="list" className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-4">
-        {rayons.map(({ r, n }, i) => (
+        {rayons.filter(({ n }) => n > 0).map(({ r, n }, i) => (
           <li key={r.slug}><Link href={`${ACCESSOIRES_PATH}/${r.slug}`} className={`flex min-h-24 flex-col justify-center gap-0.5 rounded-card px-4 py-3.5 !text-ink !no-underline hover:!underline ${fonds[i % 4]}`}><span className="font-semibold">{r.label}</span><span className="text-[13px] text-ink-2">{`${n} modèles comparés`}</span></Link></li>
         ))}
       </ul>

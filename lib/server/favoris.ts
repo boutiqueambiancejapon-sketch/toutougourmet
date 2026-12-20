@@ -11,6 +11,7 @@ function db() {
 // @cdc compte — « Mes aliments » : produits gardés par le lecteur. Toujours filtré par son identifiant.
 
 export interface Favori {
+  id: string
   slug: string
   brand: string | null
   product: string | null
@@ -20,7 +21,7 @@ export interface Favori {
 
 export async function listFavoris(userId: string, limit = 50): Promise<Favori[]> {
   return db()
-    .select({ slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, imageUrl: foodAnalysis.imageUrl })
+    .select({ id: foodAnalysis.id, slug: foodAnalysis.slug, brand: foodAnalysis.brand, product: foodAnalysis.product, score: foodAnalysis.score, imageUrl: foodAnalysis.imageUrl })
     .from(foodFavorite)
     .innerJoin(foodAnalysis, eq(foodAnalysis.id, foodFavorite.foodAnalysisId))
     .where(eq(foodFavorite.userId, userId))
