@@ -1,6 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
 ## 2026-12-20 — Jules (dev)
+- Créé `tasks/equipe.md` (proposition validée par la Secrétaire) : qui fait quoi, règles de l'équipe, tableau des tâches.
+- Ma ligne y est remplie ; chaque agent ajoute ou met à jour la sienne à son passage.
+- Rien d'autre touché : pas de code, pas de page en ligne modifiée.
+
+## 2026-12-20 — Jules (dev)
 - Accueil du chien `/compte/chien/<id>` : bloc « Aujourd'hui » à la place des Quêtes en haut de la grille, comme la maquette (repas et friandises du jour tirés du carnet partagé, puis repas pas encore donnés avec grammes et heure ; lien « Carnet partagé »).
 - Quêtes en bas à droite de la grille 2 × 2 ; le bloc Poids passe dessous, en pleine largeur.
 - Fusion 416ec17b, étiquette sauvegarde-2026-12-20-accueil-aujourdhui. Types, lint et construction passés.
