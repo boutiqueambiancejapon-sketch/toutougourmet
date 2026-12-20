@@ -4,6 +4,9 @@ import { breedMidWeight } from '../breed-size'
 import { activityRows, ageRows, ACTIVITY_OF, KIBBLE_KCAL_KG, type RationRow } from './breed-ration'
 import { BreedRationSlider } from './BreedRationSlider'
 import { HubSection } from './HubSection'
+import { PartnerLink } from '@/components/outils/partners'
+import { computeRation } from '@/lib/calculators'
+import { rationOffer } from '@/lib/ration-offer'
 
 // @cdc V3 hub de race — « Combien de croquettes pour un {race} ? » : curseur, puis tableaux par âge et par activité,
 // tous calculés avec lib/calculators.ts (rendu serveur, indexable). Pas de fourchette de poids : bloc masqué.
@@ -33,6 +36,20 @@ function Table({ head, rows }: { head: string; rows: RationRow[] }) {
   )
 }
 
+/** « Sa ration en repas frais » (20/12/2026) : Dog Chef, calculé pour le poids moyen de la race, prix publié par la marque. */
+function FreshOffer({ breed, mid }: { breed: Breed; mid: number }) {
+  const activityLevel = breed.activity ? ACTIVITY_OF[breed.activity] : 'normal'
+  const { gFresh } = computeRation({ animal: 'chien', weightKg: mid, ageGroup: 'adulte', activityLevel, sterilized: false })
+  const offer = rationOffer({ grams: gFresh, fresh: true, dogName: `un ${breed.name} adulte de ${mid.toLocaleString("fr-FR")} kg` })
+  if (!offer) return null
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="m-0 font-display text-lg font-black text-ink">Sa ration en repas frais</h3>
+      <PartnerLink partner={{ ...offer, label: `Voir l'offre ${offer.brand}` }} tool="race-ration" />
+    </div>
+  )
+}
+
 export function BreedRation({ breed, prixKg }: { breed: Breed; prixKg: number | null }) {
   const [min, max] = breed.weightKg
   const mid = breedMidWeight(breed)
@@ -48,6 +65,7 @@ export function BreedRation({ breed, prixKg }: { breed: Breed; prixKg: number | 
         <Table head="Âge" rows={ageRows(breed)} />
         <Table head="Activité, adulte" rows={activityRows(breed)} />
       </div>
+      <FreshOffer breed={breed} mid={mid} />
       <p className="m-0 text-sm text-ink-2">
         {'Chiot : sa ration dépend de son poids du moment, pas de son poids adulte. '}
         <Link href={`/outils/ration?poids=${mid}`} className="font-semibold text-orange-ink underline underline-offset-2">Calculer sa ration au gramme</Link>

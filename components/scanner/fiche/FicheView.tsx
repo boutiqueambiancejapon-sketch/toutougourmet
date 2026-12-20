@@ -33,7 +33,7 @@ import { FicheSimple } from './FicheSimple'
 import { currentYear } from '@/lib/title-year'
 import { titleTypo } from '@/lib/title-typo'
 
-import { marquePage } from '@/data/marque-pages'
+import { ancreMere, marquePage } from '@/data/marque-pages'
 import type { FoodAnalysis } from '@/db/schema'
 import { displayBrand } from '@/lib/scanner/rankings'
 import { nomRecette, type FicheIndexee } from '@/lib/scanner/fiches-indexees'
@@ -129,7 +129,7 @@ export async function FicheView({ row, indexee, path }: { row: FoodAnalysis; ind
       {mere ? (
         <p className="m-0 text-[15px] leading-relaxed text-ink-2">
           Toute la gamme :{' '}
-          <Link href={mere.href} className="font-semibold text-orange-ink underline underline-offset-2">{`avis ${mere.nom}`}</Link>
+          <Link href={mere.href} className="font-semibold text-orange-ink underline underline-offset-2">{ancreMere(mere, a.product)}</Link>
           .
         </p>
       ) : null}
