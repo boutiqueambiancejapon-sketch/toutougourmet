@@ -34,8 +34,9 @@ export function PromoPageView({ page, brand }: { page: PromoPage; brand: Brand }
             items={[
               { label: 'Accueil', href: '/' },
               { label: 'Marques', href: '/chien/marque' },
-              { label: 'Codes promo', href: PROMO_HUB_PATH },
-              { label: brand.name },
+              // @cdc seo — la page code promo est une fille de la page marque (20/12/2026) : le fil y remonte.
+              { label: brand.name, href: `/chien/marque/${page.slug}` },
+              { label: 'Code promo' },
             ]}
           />
           <header className="flex max-w-prose flex-col gap-3">

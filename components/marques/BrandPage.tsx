@@ -14,6 +14,7 @@ import { BrandPresentation, BrandProsCons, BrandRecipes } from './BrandDetails'
 import { BrandHub } from './BrandHub'
 import { BrandVerdict } from './BrandVerdict'
 import { StickyOffer } from '@/components/blog/StickyOffer'
+import { RecettesPartenaire } from '@/components/promo/RecettesPartenaire'
 import { STOP_BRAND_PAGE } from '@/lib/sticky-cta-config'
 
 // @cdc 04-pages — fiche marque V2 (/chien/marque/[slug]) : en-tête, bande encre d'identité,
@@ -24,7 +25,7 @@ const SITE = 'https://www.toutou-gourmet.com'
 
 // @cdc 04-pages — « code promo » retiré du titre de ces fiches, qui passaient devant /codes-promo/<marque> (SEO 2026-11-25).
 // En échange, un lien visible vers la page code promo en haut de la fiche.
-export const NO_PROMO_IN_TITLE = ['franklin', 'elmut']
+export const NO_PROMO_IN_TITLE = ['franklin', 'elmut', 'dog-chef']
 
 export function BrandPage({ brand }: { brand: Brand }) {
   // Une question déjà traitée par une section de la page (data/brand-hub.ts) ne revient pas dans la FAQ (2026-11-07).
@@ -73,6 +74,15 @@ export function BrandPage({ brand }: { brand: Brand }) {
         <BrandPresentation brand={brand} paragraphs={brandDescriptions[brand.slug] ?? []} />
         <BrandProsCons brand={brand} />
         <BrandRecipes brand={brand} recipes={brandRecipes[brand.slug] ?? []} />
+        {/* @cdc seo — page mère de la marque (20/12/2026) : la note de chaque recette, chacune reliée à sa fiche. */}
+        {isOfferSlug(brand.slug) ? (
+          <RecettesPartenaire
+            brandName={brand.name}
+            max={12}
+            title={`Quelle note pour chaque recette ${brand.name} ?`}
+            intro={`Chaque recette ${brand.name} notée sur 100 d'après son étiquette, de la mieux notée à la moins bien notée. Le nom ouvre sa fiche complète.`}
+          />
+        ) : null}
         <BrandHub brand={brand} />
         <BrandVerdict brand={brand} verdict={frTypo(verdict)} />
 

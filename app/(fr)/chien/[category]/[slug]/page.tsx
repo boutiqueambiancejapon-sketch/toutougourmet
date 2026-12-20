@@ -218,6 +218,7 @@ export default async function ArticleCategoryPage({ params }: Props) {
     categorySlug: category,
     verdict: frontmatter.verdict,
     hasOwnAffiliate: Boolean(frontmatter.affiliateA),
+    ownBrands: [frontmatter.affiliateA?.name, frontmatter.affiliateB?.name].filter((n): n is string => Boolean(n)),
     hasBrandCompare: rawContent.includes('<BreedBrandCompare'),
   })
   // @cdc cro-carte — bandeau collant : pages de choix d'achat sans autre offre visible (lib/sticky-cta-config).
