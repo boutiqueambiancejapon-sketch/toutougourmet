@@ -28,7 +28,7 @@ export function Prix({ ligne }: { ligne: Ligne }) {
       {ligne.moinsCher === 'principal' ? <span className="ml-1 whitespace-nowrap rounded-pill bg-green-bg px-1.5 py-0.5 text-[11px] font-bold text-green-ink">Moins cher</span> : null}
       {ligne.prix !== null ? <span className="block whitespace-nowrap text-xs text-ink-3">{euros(ligne.prix)}</span> : null}
       {ligne.autreHref && ligne.autreStore && ligne.autreKg !== null ? (
-        <a href={toGo(ligne.autreHref)} rel="sponsored nofollow noopener" target="_blank" data-cta={ligne.autreStore === 'Amazon' ? 'classement-produit-amazon' : 'classement-produit'} data-rang="secondaire" className="block whitespace-nowrap text-xs text-ink-3 underline">
+        <a href={toGo(ligne.autreHref)} rel="sponsored nofollow noopener" target="_blank" data-cta={ligne.autreStore === 'Amazon' ? 'classement-produit-amazon' : 'classement-produit'} data-rang="secondaire" className="block text-xs leading-snug text-ink-3 underline">
           {`${ligne.autreStore} : ${euros(ligne.autreKg)}/kg${ligne.moinsCher === 'secondaire' ? ', moins cher' : ''}`}
         </a>
       ) : null}
