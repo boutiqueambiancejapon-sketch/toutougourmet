@@ -5,7 +5,7 @@ import { button, divider, heading, image, label, paragraph, renderEmail, siteUrl
 // page de vente », un bouton « Créer un compte » et un bouton vers « Mon compte »). Envoyé aux listes lettre et actus,
 // seules adresses qui ont accepté nos e-mails. Toutes les fonctions citées sont en ligne au 20/12/2026.
 
-export const NOUVEAUTES_SUBJECT = 'Qui a nourri le chien ce matin ? Ton téléphone le sait'
+export const NOUVEAUTES_SUBJECT = 'Qui a nourri le chien ce matin ? Ton compte gratuit le sait'
 export const NOUVEAUTES_PREVIEW = 'Le compte gratuit de Toutou a changé : sa ration, son carnet, ses rappels et toute la famille.'
 
 const INSCRIPTION = siteUrl('/compte/inscription?utm_source=brevo&utm_medium=email&utm_campaign=nouveautes-compte')
@@ -18,14 +18,14 @@ export function buildNouveautesEmail(unsubscribeUrl = BREVO_UNSUBSCRIBE_TAG): Re
     preheader: NOUVEAUTES_PREVIEW,
     kicker: 'Nouveau compte gratuit',
     blocks: [
-      heading('Ton chien a enfin sa page à lui', 1),
+      heading('Ton chien a enfin sa page à lui, et elle est gratuite', 1),
       paragraph(
         'Le vaccin, c’était en mars ou en avril ? Quelqu’un lui a donné à manger ce matin, ou il fait encore les yeux doux pour un deuxième bol ? Et ce sac de croquettes, il tient jusqu’à vendredi ?',
       ),
       paragraph(
         'Chez la plupart des maîtres, ces réponses traînent entre un post-it, trois conversations WhatsApp et la mémoire de celui qui est parti travailler. On a reconstruit le compte gratuit de Toutou Gourmet pour les réunir sur une seule page, celle de ton chien.',
       ),
-      button('Créer le compte de mon chien', INSCRIPTION),
+      button('Créer mon compte gratuit', INSCRIPTION),
       paragraph('Tu as déjà un compte ? Tout est déjà dedans, ouvre-le.', true),
       button('Ouvrir mon compte', COMPTE),
       divider(),
@@ -63,9 +63,9 @@ export function buildNouveautesEmail(unsubscribeUrl = BREVO_UNSUBSCRIBE_TAG): Re
         'Tu crées le groupe, chaque maître reçoit en secret le chien à qui il offre un cadeau. Les copains du parc ont jusqu’au 25 pour se préparer.',
       ),
       divider(),
-      heading('Le compte est gratuit, et il marche dans ton navigateur'),
-      paragraph('Pas d’application à installer. Tu crées le profil de ton chien et sa ration s’affiche tout de suite.'),
-      button('Créer le compte de mon chien', INSCRIPTION),
+      heading('Gratuit aujourd’hui, gratuit demain'),
+      paragraph('Toutes les fonctions de cet e-mail sont gratuites, sans carte bancaire ni application à installer. Tu crées le profil de ton chien et sa ration s’affiche tout de suite.'),
+      button('Créer mon compte gratuit', INSCRIPTION),
       button('Ouvrir mon compte', COMPTE),
       paragraph('À bientôt,\nMathias, de Toutou Gourmet'),
       smallPrint(
