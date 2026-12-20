@@ -26,4 +26,4 @@ Règles communes à tous les agents : `~/docs/regles-usine.md`. Règles du proje
 
 | Agent | Dernier passage | En cours | Suite | Attend |
 |---|---|---|---|---|
-| Jules | 20/12/2026 | Police du site dans 3 blocs (fusion ac86445a) | Contrôle en ligne de la police ; capture connectée à 390 px de l'accueil du chien | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |
+| Jules | 20/12/2026 | Bandeau « Le guide du mois » vers la bibliothèque (fusion 2dc167b5) | Contrôle en ligne du bandeau et de la police ; capture connectée à 390 px de l'accueil du chien | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |

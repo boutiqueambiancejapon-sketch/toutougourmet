@@ -1,6 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
 ## 2026-12-20 — Jules (dev)
+- Bandeau « Le guide du mois » de l'accueil du chien : le bouton « Lire le guide » ouvre `/compte/bibliotheque` au lieu de l'article (validé par la Secrétaire). Rien d'autre changé.
+- Types, lint et construction passés. Fusion 2dc167b5, étiquette sauvegarde-2026-12-20-guide-bibliotheque.
+- Reste (Jules) : contrôle en ligne après la mise à jour automatique de l'heure.
+
+## 2026-12-20 — Jules (dev)
 - Police corrigée dans 3 blocs (validé par la Secrétaire) : carnet (pastille « Bientôt »), bandeaux de l'accueil (« box d'essai »), bandeau Dog Chef (sous-titre). `font-sans` remplacé par `font-body` (DM Sans) ; il n'en reste plus aucun.
 - Types, lint et construction passés. Fusion ac86445a, étiquette sauvegarde-2026-12-20-police-blocs.
 - Reste (Jules) : contrôle en ligne après la mise à jour automatique de l'heure.
