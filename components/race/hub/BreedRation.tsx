@@ -40,7 +40,7 @@ function Table({ head, rows }: { head: string; rows: RationRow[] }) {
 function FreshOffer({ breed, mid }: { breed: Breed; mid: number }) {
   const activityLevel = breed.activity ? ACTIVITY_OF[breed.activity] : 'normal'
   const { gFresh } = computeRation({ animal: 'chien', weightKg: mid, ageGroup: 'adulte', activityLevel, sterilized: false })
-  const offer = rationOffer({ grams: gFresh, fresh: true, dogName: `un ${breed.name} adulte de ${mid} kg` })
+  const offer = rationOffer({ grams: gFresh, fresh: true, dogName: `un ${breed.name} adulte de ${mid.toLocaleString("fr-FR")} kg` })
   if (!offer) return null
   return (
     <div className="flex flex-col gap-2">
