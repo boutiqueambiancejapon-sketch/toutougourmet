@@ -5,6 +5,7 @@ import { toGo } from '@/lib/go'
 import { euros } from '@/lib/scanner/prix'
 import type { RankedRecipe } from '@/lib/server/rankings'
 import { titleTypo } from '@/lib/title-typo'
+import { libelleMarchand } from '@/lib/scanner/ordre-marchands'
 import { nomRecette, premierIngredient, prixKgOf, toLigne, type Cas } from './classement-data'
 import { Note, Vignette } from './ClassementLigne'
 
@@ -33,8 +34,8 @@ export function ClassementCas({ cas }: { cas: Cas[] }) {
               </div>
               {c.texte ? <p className="m-0 text-sm leading-normal text-ink-2">{c.texte}</p> : null}
               {l.buyHref && l.store ? (
-                <a href={toGo(l.buyHref)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-cas" className="self-start whitespace-nowrap text-sm font-semibold !text-orange-ink">
-                  {`Voir chez ${l.store}`}
+                <a href={toGo(l.buyHref)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-cas" data-rang="principal" className="self-start whitespace-nowrap text-sm font-semibold !text-orange-ink">
+                  {libelleMarchand(l.store)}
                 </a>
               ) : null}
             </div>

@@ -2,6 +2,7 @@ import { BAND_CLASSES } from '@/components/scanner/ScoreBadge'
 import { bandFor } from '@/lib/scanner/score'
 import { capByBrand, displayBrand, displayName, fold, segmentBySlug, type SegmentSlug } from '@/lib/scanner/rankings'
 import type { RankedRecipe } from '@/lib/server/rankings'
+import { ordreMarchands } from '@/lib/scanner/ordre-marchands'
 
 // @cdc V3 classement — données sérialisables du tableau filtrable (maquette toutou-v3/classement.html) :
 // les filtres sont des étiquettes calculées côté serveur avec les mêmes règles que les pages de classement.
@@ -23,8 +24,11 @@ export interface Ligne {
   prixKg: number | null
   store: string | null
   buyHref: string | null
-  amazonKg: number | null
-  amazonHref: string | null
+  /** Second marchand (Maxi Zoo quand Amazon passe devant, Amazon sinon), avec « Moins cher » au kilo. */
+  autreStore: string | null
+  autreKg: number | null
+  autreHref: string | null
+  moinsCher: 'principal' | 'secondaire' | null
   tags: Tag[]
 }
 
@@ -48,12 +52,11 @@ export function tagsOf(r: RankedRecipe): Tag[] {
 }
 
 export function prixKgOf(r: RankedRecipe): number | null {
-  if (r.buy?.amazon) return r.amazon?.prixKg ?? null
-  return r.buy?.prix?.prixKg ?? null
+  return ordreMarchands(r.buy, r.amazon)?.principal.prixKg ?? null
 }
 
 export function toLigne(r: RankedRecipe, rang: number): Ligne {
-  const amazonAside = r.amazon && r.buy && !r.buy.amazon ? r.amazon : null
+  const o = ordreMarchands(r.buy, r.amazon)
   return {
     key: r.key,
     rang,
@@ -65,12 +68,14 @@ export function toLigne(r: RankedRecipe, rang: number): Ligne {
     premier: premierIngredient(r),
     protein: r.protein,
     fat: r.fat,
-    prix: r.buy?.amazon ? (r.amazon?.prix ?? null) : (r.buy?.prix?.prix ?? null),
-    prixKg: prixKgOf(r),
-    store: r.buy?.store ?? null,
-    buyHref: r.buy?.href ?? null,
-    amazonKg: amazonAside?.prixKg ?? null,
-    amazonHref: amazonAside?.href ?? null,
+    prix: o?.principal.prix ?? null,
+    prixKg: o?.principal.prixKg ?? null,
+    store: o?.principal.store ?? null,
+    buyHref: o?.principal.href ?? null,
+    autreStore: o?.secondaire?.store ?? null,
+    autreKg: o?.secondaire?.prixKg ?? null,
+    autreHref: o?.secondaire?.href ?? null,
+    moinsCher: o?.moinsCher ?? null,
     tags: tagsOf(r),
   }
 }
