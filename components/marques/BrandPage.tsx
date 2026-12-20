@@ -15,6 +15,7 @@ import { BrandHub } from './BrandHub'
 import { BrandVerdict } from './BrandVerdict'
 import { StickyOffer } from '@/components/blog/StickyOffer'
 import { RecettesPartenaire } from '@/components/promo/RecettesPartenaire'
+import { DogChefExtras } from './DogChefExtras'
 import { STOP_BRAND_PAGE } from '@/lib/sticky-cta-config'
 
 // @cdc 04-pages — fiche marque V2 (/chien/marque/[slug]) : en-tête, bande encre d'identité,
@@ -83,6 +84,7 @@ export function BrandPage({ brand }: { brand: Brand }) {
             intro={`Chaque recette ${brand.name} notée sur 100 d'après son étiquette, de la mieux notée à la moins bien notée. Le nom ouvre sa fiche complète.`}
           />
         ) : null}
+        {brand.slug === 'dog-chef' ? <DogChefExtras /> : null}
         <BrandHub brand={brand} />
         <BrandVerdict brand={brand} verdict={frTypo(verdict)} />
 
