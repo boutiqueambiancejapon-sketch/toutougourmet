@@ -1,6 +1,12 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
 ## 2026-12-20 — Jules (dev)
+- Accueil du chien `/compte/chien/<id>` : bloc « Aujourd'hui » à la place des Quêtes en haut de la grille, comme la maquette (repas et friandises du jour tirés du carnet partagé, puis repas pas encore donnés avec grammes et heure ; lien « Carnet partagé »).
+- Quêtes en bas à droite de la grille 2 × 2 ; le bloc Poids passe dessous, en pleine largeur.
+- Fusion 416ec17b, étiquette sauvegarde-2026-12-20-accueil-aujourdhui. Types, lint et construction passés.
+- Reste (Jules) : capture connectée à 390 px après la mise à jour automatique (mot de passe du compte fictif absent de ma session).
+
+## 2026-12-20 — Jules (dev)
 - Contrôle demandé après le déploiement groupé : `/compte/chien/<id>/carnet` et `/famille` à 390 px avec le compte fictif Pixel. Les deux pages répondent 200, rien ne déborde.
 - Boutons verts lisibles : « Je le donne maintenant » et « Envoyer sur WhatsApp » en vert foncé, texte blanc, contraste 5,4:1, sur une seule ligne.
 - Barre de ration : bien orange (rgb 232, 98, 42), mais vide aujourd'hui (rien de donné à Pixel). Aucun retour en arrière nécessaire.
