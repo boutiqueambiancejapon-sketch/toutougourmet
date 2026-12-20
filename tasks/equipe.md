@@ -26,4 +26,4 @@ Règles communes à tous les agents : `~/docs/regles-usine.md`. Règles du proje
 
 | Agent | Dernier passage | En cours | Suite | Attend |
 |---|---|---|---|---|
-| Jules | 20/12/2026 | Bandeau « Le guide du mois » vers la bibliothèque (fusion 2dc167b5) | Contrôle en ligne du bandeau et de la police ; capture connectée à 390 px de l'accueil du chien | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |
+| Jules | 20/12/2026 | Liste e-mail : guide en fin d'article et page race, case lettre à l'inscription, e-mail J4 « compte » | Contrôle en ligne ; mesure des inscriptions par place dans 7 jours | Propriétaire : migrations 0029 et 0030 (`sudo /usr/local/sbin/toutou-migrate`) ; accord pour l'envoi du guide du mois |

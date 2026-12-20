@@ -614,3 +614,8 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 ## 2026-12-20 : article transactionnel de 7 h
 - Complété : `edgard-cooper-vs-royal-canin` (duel, « edgard cooper ou royal canin »). Dix fiches Maxi Zoo lues le 20/12 (notes 72-74 contre 50-62, prix au kilo), bloc SourceCitable, couverture whippet. Liens ajoutés depuis avis-edgard-cooper et avis-royal-canin. Liste « Avis marques » vide ce jour (J % 4 = 2) : premier duel non coché pris à la place.
 - Le flux Maxi Zoo local (`~/tools/maxizoo-feed.csv.gz`) date du 5 novembre : prix revérifiés sur les pages Maxi Zoo, identiques ce jour.
+
+## 2026-12-20 soir : faire grandir la liste e-mail (Jules, dev)
+- Guide de la gamelle en fin d'article (`ArticleLayout`, articles sans GuideTop ni urgence) et en fin de texte des pages race (`BreedHubLayout`) avec `GuideOffer` ; places `article-fin` et `race-hub` dans `lib/guide/config.ts`. Un encart du guide par page ; le bloc du pied de page s'efface déjà (`data-guide-on-page`).
+- `SignUpForm` : case lettre décochée par défaut ; cochée, `/api/contact` source « compte » (pas d'e-mail de bienvenue en plus le jour de la création du compte).
+- `compte-j4` part à tout contact de la liste sans compte, sans `ACCOUNT_REMINDERS_ENABLED` (qui ne garde que les rappels chien). E-mail court : image `public/images/emails/compte-accueil.jpg` (recadrage de l'écran d'accueil du compte), un bouton, utm `bienvenue-compte`. Tests : `npx tsx scripts/test-emails.ts`.
