@@ -26,12 +26,15 @@ function headerOf(request: { headers?: Headers; request?: Request } | null | und
   return request?.headers?.get(name) ?? request?.request?.headers.get(name) ?? null
 }
 
-async function insertEvent(name: ServerEvent, place: string, ua: string | null): Promise<void> {
+/** Mention affichée sous le bouton d'inscription (20/12/2026 : « bonus », pour comparer le taux avant et après). */
+export const SIGNUP_MENTION = 'bonus'
+
+async function insertEvent(name: ServerEvent, place: string, ua: string | null, extra: Record<string, string> = {}): Promise<void> {
   const pool = getPool()
   if (!pool) return
   await pool.query(
     'INSERT INTO analytics.events (name, page, props, device) VALUES ($1, $2, $3, $4)',
-    [name, '/compte/inscription', JSON.stringify({ place }), ua ? deviceOf(ua) : null],
+    [name, '/compte/inscription', JSON.stringify({ place, ...extra }), ua ? deviceOf(ua) : null],
   )
 }
 
@@ -45,7 +48,7 @@ export async function recordSignup(userId: string, ctx: { headers?: Headers; req
       'INSERT INTO analytics.signup_sources (user_id, place) VALUES ($1, $2) ON CONFLICT (user_id) DO NOTHING',
       [userId, place],
     )
-    await insertEvent('Account Created', place, headerOf(ctx, 'user-agent'))
+    await insertEvent('Account Created', place, headerOf(ctx, 'user-agent'), { mention: SIGNUP_MENTION })
   } catch (err) {
     // La mesure ne bloque jamais l'inscription.
     console.error('[signup-source] création', err instanceof Error ? err.message : err)

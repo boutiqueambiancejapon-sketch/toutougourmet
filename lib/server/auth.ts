@@ -12,6 +12,7 @@ import { clientIp, overLimit } from './rate-window'
 import { accountDeletedEmail, resetPasswordEmail, verificationEmail } from './auth-emails'
 import { sendTransactionalEmail } from './mailer'
 import { recordSignup, recordVerified } from './signup-source'
+import { inscrireNouveauCompte } from './optin-compte'
 
 // @cdc lot 4 — Better Auth : e-mail + mot de passe (scrypt, haché dans notre base), adresse à
 // vérifier avant la première connexion, mot de passe oublié. E-mails via Brevo (lib/server/mailer).
@@ -72,7 +73,15 @@ function createAuth(db: Db) {
     databaseHooks: {
       session: { create: { before: async (data) => ({ data: { ...data, ipAddress: null } }) } },
       // @cdc mesure — emplacement d'origine du compte (?source= de la page d'inscription).
-      user: { create: { after: async (created, ctx) => recordSignup(created.id, ctx) } },
+      // @cdc lettre — l'inscription vaut accord pour la lettre, annoncé sous le bouton (propriétaire, 20/12/2026).
+      user: {
+        create: {
+          after: async (created, ctx) => {
+            await recordSignup(created.id, ctx)
+            await inscrireNouveauCompte(created.email, ctx?.request?.headers ?? ctx?.headers ?? null)
+          },
+        },
+      },
     },
     rateLimit: {
       enabled: true,

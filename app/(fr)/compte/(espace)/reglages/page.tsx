@@ -9,6 +9,8 @@ import { PremiumPanel } from '@/components/compte/PremiumPanel'
 import { SignOutButton } from '@/components/compte/SignOutButton'
 import { IconDownload, IconTrash } from '@/components/icons'
 import { getSessionUser } from '@/lib/server/auth'
+import { MesEmails } from '@/components/compte/optin/MesEmails'
+import { isOnLetterList } from '@/lib/server/optin-compte'
 import { getMembership, premiumMissing } from '@/lib/server/membership'
 
 export const metadata: Metadata = { title: 'Réglages du compte' }
@@ -16,7 +18,7 @@ export const metadata: Metadata = { title: 'Réglages du compte' }
 export default async function SettingsPage() {
   const user = await getSessionUser()
   if (!user) redirect('/compte/connexion?retour=/compte/reglages')
-  const [membership, missing] = await Promise.all([getMembership(user.id), premiumMissing(user.id)])
+  const [membership, missing, inscrit] = await Promise.all([getMembership(user.id), premiumMissing(user.id), isOnLetterList(user.email)])
   const premium = membership?.plan === 'premium'
   return (
     <>
@@ -43,6 +45,9 @@ export default async function SettingsPage() {
       <Panel id="mot-de-passe" title="Mot de passe">
         <p className="m-0 text-base leading-relaxed text-ink-2">On t&apos;envoie un lien pour choisir un nouveau mot de passe.</p>
         <PasswordLinkButton email={user.email} />
+      </Panel>
+      <Panel id="mes-emails" title="Mes e-mails">
+        <MesEmails inscrit={inscrit} />
       </Panel>
       <PremiumPanel premium={premium} activatedAt={membership?.activatedAt ?? null} missing={missing} />
       <Panel id="mes-donnees" title="Mes données">
