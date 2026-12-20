@@ -25,7 +25,7 @@ export function DogChefBandeau() {
       </div>
       <div className="flex flex-col gap-2 md:items-end">
         <p className="m-0 font-display text-[30px] font-black leading-none text-amber md:text-right">
-          {court}<small className="mt-1 block font-sans text-[13px] font-semibold text-[#D8CFC4]">{sur}</small>
+          {court}<small className="mt-1 block font-body text-[13px] font-semibold text-[#D8CFC4]">{sur}</small>
         </p>
         <a href={toGo(brand.affiliateUrl)} target="_blank" rel="sponsored noopener" data-cta="boutique-dogchef" className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-control bg-orange px-5 font-bold !text-ink !no-underline hover:!underline">Voir la box d&apos;essai</a>
         <span className="text-[13px] text-[#A89B8E]">Lien partenaire : il ne change pas la note.</span>

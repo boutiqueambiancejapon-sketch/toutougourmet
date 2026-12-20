@@ -44,7 +44,7 @@ export function HomeDogChef() {
         {remise ? (
           <p className="absolute left-4 top-4 m-0 rounded-[14px] bg-amber px-3.5 py-2.5 font-display text-2xl font-black leading-none text-ink shadow-[3px_3px_0_var(--ink)]">
             {remise}
-            <small className="mt-1 block font-sans text-xs font-semibold">box d’essai</small>
+            <small className="mt-1 block font-body text-xs font-semibold">box d’essai</small>
           </p>
         ) : null}
         <span className="absolute bottom-2 right-3 text-[11px] text-white/80">Photo d’illustration</span>

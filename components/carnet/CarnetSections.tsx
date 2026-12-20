@@ -7,7 +7,7 @@ import { COMPARATIF, ETAPES, FONCTIONS } from './carnet-data'
 // « exemple », et les fonctions pas encore ouvertes la pastille « Bientôt ».
 
 export function Bientot() {
-  return <span className="ml-2 inline-block rounded-pill bg-ink px-2 py-0.5 align-middle font-sans text-xs font-semibold text-cream">Bientôt</span>
+  return <span className="ml-2 inline-block rounded-pill bg-ink px-2 py-0.5 align-middle font-body text-xs font-semibold text-cream">Bientôt</span>
 }
 
 export function Ecran({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
