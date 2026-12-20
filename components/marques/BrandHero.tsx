@@ -7,7 +7,7 @@ import { currentYear } from '@/lib/title-year'
 
 /** Complément du H1 pour les pages mères qui portent aussi la requête prix (20/12/2026). */
 const H1_SUFFIX: Record<string, string> = Object.fromEntries(
-  ['dog-chef', 'franklin', 'elmut', 'dogfy-diet', 'ultra-premium-direct'].map((slug) => [slug, ' : prix et recettes notées']),
+  ['dog-chef', 'franklin', 'elmut', 'ultra-premium-direct'].map((slug) => [slug, ' : prix et recettes notées']),
 )
 
 export function BrandHero({ brand }: { brand: Brand }) {

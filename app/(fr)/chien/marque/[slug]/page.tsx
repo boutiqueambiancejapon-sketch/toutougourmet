@@ -16,7 +16,6 @@ const PILIER_DESC: Record<string, string> = {
   'dog-chef': 'la note de chaque recette, le prix par jour selon le gabarit, la livraison et la résiliation.',
   franklin: "la note de chaque recette de croquettes, le prix selon la taille du chien et l'abonnement.",
   elmut: 'la note de chaque repas frais, le prix par jour selon le gabarit, la conservation et la livraison.',
-  'dogfy-diet': 'la note de chaque menu frais, le prix, la cuisson vapeur et l\'abonnement.',
   'ultra-premium-direct': 'la note de chaque recette, le prix au kilo, la livraison et l\'abonnement.',
 }
 
