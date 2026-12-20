@@ -1,5 +1,12 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-20 00 h 45 — Jules (dev)
+- V3 lot 5 fini côté code, en ligne (release 1e3a771f, mise à jour automatique de 00 h 20) : anniversaire `/compte/chien/<id>/anniversaire` + page publique `/k/<prénom>-xxxx` + e-mail J-7 ; carte d'identité story `/compte/chien/<id>/carte` ; bibliothèque `/compte/bibliotheque` + guide PDF « Le spitz nain en hiver » (4 pages, page du chien personnalisée).
+- Vérifié en ligne avec le compte fictif Pixel : 6 pages en 200 à 1440 et 390 px, aucun bouton sur 2 lignes, image PNG 1080 × 1920 et PDF de 4 pages servis. Captures : /tmp/jules-cap/lot5/.
+- Bloqué : migrations 0029 (anniversaire) et 0030 (envoi du guide) refusées à l'agent. Tant qu'elles ne passent pas, l'anniversaire affiche « pas encore prête » et /k répond 404 ; rien ne casse. À passer par le propriétaire : `sudo /usr/local/sbin/toutou-migrate`.
+- Envoi du guide aux comptes qui ont un spitz nain : pas lancé, accord du propriétaire attendu (`tsx scripts/guide-du-mois.ts 2026-12-spitz-nain-hiver --envoi`).
+- Étiquettes : sauvegarde-2026-12-20-anniversaire, -carte, -bibliotheque. Correctif carte (ligne vide) fusionné en f6001fc7.
+
 ## 2026-12-19 23 h 50 — Jules (dev)
 - Accueil du chien comparé à la maquette (compte.html#accueil) à 1440 et 390 px : fiche à gauche, grille 2 × 2, guide du mois, 3 graphiques, « Ajouter sa photo », barre dans l'ordre de la maquette, un seul bouton « Scanner son paquet » : déjà en ligne.
 - Corrigé (65a7a062, fusion 8e36c057) : titres des graphiques en police système (`font-sans` absent de la charte, remplacé par `font-body`) ; blocs d'une même rangée à la même hauteur, comme la maquette.
