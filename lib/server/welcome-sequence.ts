@@ -106,6 +106,8 @@ export function stepForAddress(facts: AddressFacts, { today, start, reminders }:
     if (step) return step
   }
   if (!contact || !afterStart(suiteBase(contact.createdAt), start)) return null
+  // Propriétaire, 20/12/2026 : pas de relance des anciens inscrits, la nouvelle suite démarre seulement pour les nouveaux contacts (comparaison).
+  if (isLegacyContact(contact.createdAt)) return null
   return dueStep(daysSince(suiteBase(contact.createdAt), today), sent, suiteSteps(contact, account))
 }
 

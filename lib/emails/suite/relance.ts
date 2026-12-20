@@ -36,7 +36,7 @@ export function serviceOptInEmail(optInUrl: string): RenderedEmail {
       paragraph("Ton compte Toutou Gourmet a de nouvelles pages : le carnet partagé (qui a donné quoi, et à quelle heure), les rappels de soins, la courbe de poids et une bibliothèque avec un guide PDF par mois."),
       linkItem('Ouvrir mon compte', siteUrl('/compte')),
       paragraph("Tu ne reçois de nous que les e-mails de ton compte. Si tu veux aussi le guide du mois et nos conseils par e-mail, il suffit de le dire :"),
-      button('Oui, je veux le guide du mois', optInUrl),
+      button('Oui, je veux le guide', optInUrl),
       smallPrint("Sans réponse, rien ne change : on ne t'écrira pas d'autre e-mail de ce genre."),
     ],
     reason: 'Tu reçois cet e-mail une seule fois, parce que tu as un compte sur toutou-gourmet.com.',

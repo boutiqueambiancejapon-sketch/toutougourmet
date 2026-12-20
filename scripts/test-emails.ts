@@ -191,7 +191,7 @@ test('e-mail de service : lien d’accord signé, distinct de la désinscription
   assert.ok(!verifyOptInToken('autre@example.com', t, SECRET))
   assert.ok(!verifyOptInToken(e, unsubscribeToken(e, SECRET), SECRET), 'un jeton de désinscription ne vaut pas accord')
   const mail = serviceOptInEmail(url.toString())
-  assert.ok(mail.html.includes('Oui, je veux le guide du mois'))
+  assert.ok(mail.html.includes('Oui, je veux le guide'))
   assert.ok(!/sponsored|Dog Chef|Franklin|codes-promo|remise/i.test(mail.html + mail.text), 'aucune publicité')
 })
 
@@ -225,12 +225,12 @@ test('calendrier sans compte : m2, m5, m9, m14 compte, m18, puis tous les 10 jou
   for (const d of [28, 38, 48, 58, 68, 78, 88]) assert.equal(on(d, facts({ contact, sent: sent('m18') })), `m${d}`, `jour ${d}`)
 })
 
-test('anciens inscrits : tous repartent au jour 0 le 22/12/2026 avec « On a tout refait »', () => {
+test('anciens inscrits : aucune relance (propriétaire 20/12, on démarre sur les nouveaux)', () => {
   const old = { createdAt: '2026-11-15T10:00:00Z', blacklisted: false }
   const day = (d: string) => stepForAddress(facts({ contact: old, sent: new Set(['j2', 'j5', 'j10', 'compte-j4'] as unknown as SequenceStep[]) }), { today: d, start: START, reminders: true })
   assert.equal(day('2026-12-21'), null)
-  assert.equal(day('2026-12-22'), 'm0')
-  assert.equal(stepForAddress(facts({ contact: old, sent: sent('m0') }), { today: '2026-12-24', start: START, reminders: true }), 'm2')
+  assert.equal(day('2026-12-22'), null)
+  assert.equal(day('2027-01-15'), null)
   assert.equal(welcomeStepEmail('m0', buildUnsubscribeUrl('a@example.com', SECRET)).subject, 'On a tout refait, voici ce qui change pour toi')
   const fresh = { createdAt: '2026-12-21T10:00:00Z', blacklisted: false }
   assert.equal(stepForAddress(facts({ contact: fresh }), { today: '2026-12-21', start: START, reminders: true }), null, 'inscrit le 21 : pas de m0')
