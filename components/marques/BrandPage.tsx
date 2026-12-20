@@ -26,7 +26,7 @@ const SITE = 'https://www.toutou-gourmet.com'
 
 // @cdc 04-pages — « code promo » retiré du titre de ces fiches, qui passaient devant /codes-promo/<marque> (SEO 2026-11-25).
 // En échange, un lien visible vers la page code promo en haut de la fiche.
-export const NO_PROMO_IN_TITLE = ['franklin', 'elmut', 'dog-chef']
+export const NO_PROMO_IN_TITLE = ['franklin', 'elmut', 'dog-chef', 'dogfy-diet', 'ultra-premium-direct']
 
 export function BrandPage({ brand }: { brand: Brand }) {
   // Une question déjà traitée par une section de la page (data/brand-hub.ts) ne revient pas dans la FAQ (2026-11-07).

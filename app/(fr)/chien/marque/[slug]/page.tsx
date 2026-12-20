@@ -11,6 +11,15 @@ import { currentYear } from '@/lib/title-year'
 
 export const revalidate = 3600
 
+/** Marques partenaires dont la fiche est la page mère, et l'accroche de leur description Google. */
+const PILIER_DESC: Record<string, string> = {
+  'dog-chef': 'la note de chaque recette, le prix par jour selon le gabarit, la livraison et la résiliation.',
+  franklin: "la note de chaque recette de croquettes, le prix selon la taille du chien et l'abonnement.",
+  elmut: 'la note de chaque repas frais, le prix par jour selon le gabarit, la conservation et la livraison.',
+  'dogfy-diet': 'la note de chaque menu frais, le prix, la cuisson vapeur et l\'abonnement.',
+  'ultra-premium-direct': 'la note de chaque recette, le prix au kilo, la livraison et l\'abonnement.',
+}
+
 interface Props {
   params: Promise<{ slug: string }>
 }
@@ -41,11 +50,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const brand = getBrandBySlug(slug)
   if (!brand) return {}
-  // @cdc seo — Dog Chef : page mère de la marque, titre sur « Dog Chef avis » + prix (20/12/2026, anti-cannibalisation).
-  if (brand.slug === 'dog-chef') {
+  // @cdc seo — pages mères des marques partenaires : titre sur « <marque> avis » + prix (20/12/2026, anti-cannibalisation).
+  // Les pages filles (code promo, comparatifs, articles par recette) gardent leur propre intention et renvoient ici.
+  const mere = PILIER_DESC[brand.slug]
+  if (mere) {
     return {
-      title: { absolute: `Dog Chef avis ${currentYear()} : prix et recettes notées` },
-      description: `Avis Dog Chef : la note de chaque recette, le prix par jour selon le gabarit, la livraison et la résiliation. ${brandOfferLabel(brand)}.`,
+      title: { absolute: `${brand.name} avis ${currentYear()} : prix et recettes notées` },
+      description: `Avis ${brand.name} : ${mere} ${brandOfferLabel(brand)}.`,
       alternates: { canonical: `https://www.toutou-gourmet.com/chien/marque/${slug}` },
     }
   }
