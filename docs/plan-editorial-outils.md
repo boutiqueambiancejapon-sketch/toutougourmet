@@ -8,6 +8,25 @@ Règles :
 - Un outil absent de `components/outils/tool-list.ts` (ex. fiche de garde tant qu'elle n'est pas en ligne) : sauter ses sujets jusqu'à sa mise en ligne.
 - Liens internes : vers l'outil, vers 2 à 4 articles proches, et depuis 1 à 2 articles existants vers le nouvel article (ajout d'une phrase naturelle).
 
+## Cluster actif : « Quelles croquettes pour mon chien ? » (20/12/2026 → 19/01/2027)
+
+Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, doublons et chiffres : `docs/clusters.md`. Tant que cette section a un sujet non coché, les articles de 7 h et de 20 h la prennent d'abord (`deploy/new-article-prompt.md`, « Choisir le sujet »). Mêmes règles que le reste du fichier : requête réelle vérifiée, `grep -ril` avant d'écrire ; doublon → `[~]` avec le slug existant. Chaque article du cluster : lien vers `/meilleures-croquettes` dans le TL;DR ou la première section, lien vers le classement du profil (`lib/scanner/rankings.ts`), lien vers 2 profils voisins, `<ToolCta tool="scanner" />`.
+
+### Transactionnel (7 h)
+- [ ] Croquettes pour chien stérilisé ou light : quelle différence ? (croquettes light ou stérilisé, croquette light pour chien 320/mois) → guide qui relie `croquettes-chien-sterilise` et `croquettes-chien-surpoids`, `<Classement segment="sterilise" />`
+- [ ] Croquettes hypoallergéniques : lesquelles pour un chien allergique ? (croquettes hypoallergéniques pour chien 1 900/mois) → seulement si `croquettes-chien-allergique` ne vise pas déjà ce mot ; sinon `[~]` et noter « optimiser » dans le compte rendu
+- [ ] Puis, chaque matin, le premier sujet non coché de « Avis modèles » dont le modèle vise un profil du cluster (chiot, stérilisé, senior, petit ou grand chien, light, sans céréales, digestion sensible) ; les autres modèles attendent le cluster « Avis et marques »
+
+### Informatif (20 h)
+- [ ] Quelle quantité de croquettes pour un chiot ? (quelle quantité de croquettes pour un chiot de 3 mois 260/mois, quantite croquette pour chiot 210/mois) → vérifier d'abord `alimentation-chiot-2-6-mois` ; s'il répond déjà en tête, `[~]`, outil `ration`
+- [ ] À partir de quel âge donner des croquettes senior à son chien ? (croquettes senior à partir de quel âge) → relie `meilleures-croquettes-chien-senior`, pas de classement en tête
+- [ ] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien`
+- [ ] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration`
+- [ ] Croquettes grand chien : ce qui change pour les articulations et l'estomac (croquettes grand chien) → relie `/meilleures-croquettes/grand-chien` ; jamais de dose de médicament
+- [ ] Croquettes sans céréales pour chiot : bonne idée ? (croquettes sans céréales pour chiot 260/mois) → vérifier `croquettes-sans-cereales-chien` ; si une section suffit, `[~]` et la signaler à optimiser
+
+Liste vide : prendre une question de `milo-sujets.txt` ou `gsc-longues.txt` qui parle de croquettes selon le profil du chien ; sinon le sujet suivant du même type ailleurs dans ce fichier, et le dire dans le compte rendu.
+
 ## Avis + Maxi Zoo (`scanner`)
 
 Demande du propriétaire (2026-11-05). Deux étages à relier : l'avis sur une marque et l'avis sur un modèle précis de cette marque. Requêtes relevées dans les suggestions Google le 2026-11-05 : 198 modèles de croquettes sur 373 y figurent. Ce test dit que Google connaît la requête, pas son volume. Toutes les pages vivent sous `/chien/avis-marques/`. Article transactionnel de 7 h (`deploy/new-article-prompt.md`).
