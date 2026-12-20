@@ -86,7 +86,7 @@ export function PromoHub() {
           <h2 id="choisir" className={H2}>Croquettes ou repas frais&nbsp;: quelle offre pour ton chien&nbsp;?</h2>
           <p className="m-0 leading-relaxed text-ink">
             {frTypo(
-              "Dog Chef, Dogfy Diet et Elmut livrent des repas frais, plus chers que des croquettes : environ 1,50 à 5,50 € par jour chez Dog Chef selon le gabarit. Franklin Pet Food et Ultra Premium Direct vendent des croquettes en direct, de 3 à 9 € le kilo selon la marque et la recette.",
+              "Dog Chef, Dogfy Diet et Elmut livrent des repas frais, plus chers que des croquettes : dès 1,50 € par jour chez Dog Chef en repas frais, dès 1,16 € en plan mixte, selon le profil du chien. Franklin Pet Food et Ultra Premium Direct vendent des croquettes en direct, de 3 à 9 € le kilo selon la marque et la recette.",
             )}
           </p>
           <p className="m-0 leading-relaxed text-ink">

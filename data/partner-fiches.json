@@ -189,6 +189,23 @@
   "kcal100g": null
  },
  {
+  "brand": "Dog Chef",
+  "product": "Croquettes à l’agneau frais",
+  "url": "https://www.dogchef.com/fr/croquettes/croquette-agneau",
+  "type": "sec",
+  "composition": "Agneau frais désossé 50 %, agneau déshydraté 20 %, sarrasin, pommes de terre, patates douces 3 %, pois séchés, protéines de pomme de terre, graisse de volaille, jus végétarien, graines de lin 1 %, levure, minéraux 1 %, chicorée séchée, brocoli séché, huile d’algues (source naturelle d’EPA et de DHA) 0,5 %, enveloppes de psyllium, pommes séchées 0,3 %, framboises séchées 0,3 %, carottes séchées 0,2 %, mannan-oligosaccharides, chardon-Marie séché 0,1 %, sulfate de chondroïtine 100 mg/kg, sulfate de glucosamine 100 mg/kg",
+  "constituants": {
+   "proteines": 30.0,
+   "matieresGrasses": 18.0,
+   "cendres": 8.5,
+   "cellulose": 3.0,
+   "humidite": 8.5,
+   "calcium": 1.8,
+   "phosphore": 1.2
+  },
+  "kcal100g": null
+ },
+ {
   "brand": "Elmut",
   "product": "Repas frais au poulet",
   "url": "https://elmut.fr/produits-chien/frais/poulet",

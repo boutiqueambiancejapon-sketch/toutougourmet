@@ -18,7 +18,7 @@ Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, dou
 - [ ] Puis, chaque matin, le premier sujet non coché de « Avis modèles » dont le modèle vise un profil du cluster (chiot, stérilisé, senior, petit ou grand chien, light, sans céréales, digestion sensible) ; les autres modèles attendent le cluster « Avis et marques »
 
 ### Informatif (20 h)
-- [ ] Quelle quantité de croquettes pour un chiot ? (quelle quantité de croquettes pour un chiot de 3 mois 260/mois, quantite croquette pour chiot 210/mois) → vérifier d'abord `alimentation-chiot-2-6-mois` ; s'il répond déjà en tête, `[~]`, outil `ration`
+- [x] Quelle quantité de croquettes pour un chiot ? (quelle quantité de croquettes pour un chiot de 3 mois 260/mois, quantite croquette pour chiot 210/mois) → vérifier d'abord `alimentation-chiot-2-6-mois` ; s'il répond déjà en tête, `[~]`, outil `ration` → quantite-croquettes-chiot
 - [ ] À partir de quel âge donner des croquettes senior à son chien ? (croquettes senior à partir de quel âge) → relie `meilleures-croquettes-chien-senior`, pas de classement en tête
 - [ ] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien`
 - [ ] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration`
