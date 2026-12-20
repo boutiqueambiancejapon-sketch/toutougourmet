@@ -25,10 +25,11 @@ export function Prix({ ligne }: { ligne: Ligne }) {
   return (
     <>
       {ligne.prixKg !== null ? <span className="whitespace-nowrap font-bold">{`${euros(ligne.prixKg)}/kg`}</span> : <span className="text-[13px] text-ink-3">prix sur le site</span>}
+      {ligne.moinsCher === 'principal' ? <span className="ml-1 whitespace-nowrap rounded-pill bg-green-bg px-1.5 py-0.5 text-[11px] font-bold text-green-ink">Moins cher</span> : null}
       {ligne.prix !== null ? <span className="block whitespace-nowrap text-xs text-ink-3">{euros(ligne.prix)}</span> : null}
-      {ligne.amazonHref && ligne.amazonKg !== null ? (
-        <a href={toGo(ligne.amazonHref)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-produit-amazon" className="block whitespace-nowrap text-xs text-ink-3 underline">
-          {`Amazon : ${euros(ligne.amazonKg)}/kg`}
+      {ligne.autreHref && ligne.autreStore && ligne.autreKg !== null ? (
+        <a href={toGo(ligne.autreHref)} rel="sponsored nofollow noopener" target="_blank" data-cta={ligne.autreStore === 'Amazon' ? 'classement-produit-amazon' : 'classement-produit'} data-rang="secondaire" className="block whitespace-nowrap text-xs text-ink-3 underline">
+          {`${ligne.autreStore} : ${euros(ligne.autreKg)}/kg${ligne.moinsCher === 'secondaire' ? ', moins cher' : ''}`}
         </a>
       ) : null}
     </>
@@ -38,7 +39,7 @@ export function Prix({ ligne }: { ligne: Ligne }) {
 export function Bouton({ ligne, small = false }: { ligne: Ligne; small?: boolean }) {
   if (!ligne.buyHref) return null
   return (
-    <a href={toGo(ligne.buyHref)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-produit" className={`inline-flex items-center justify-center whitespace-nowrap rounded-pill bg-ink font-semibold !text-cream !no-underline hover:!underline ${small ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2 text-sm'}`}>
+    <a href={toGo(ligne.buyHref)} rel="sponsored nofollow noopener" target="_blank" data-cta="classement-produit" data-rang="principal" className={`inline-flex items-center justify-center whitespace-nowrap rounded-pill bg-ink font-semibold !text-cream !no-underline hover:!underline ${small ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2 text-sm'}`}>
       Voir l’offre
     </a>
   )

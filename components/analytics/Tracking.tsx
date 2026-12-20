@@ -23,7 +23,9 @@ export function Tracking() {
       if (link instanceof HTMLAnchorElement) {
         const brand = affiliateBrand(link.href)
         if (brand) {
-          track('Affiliate Click', { brand, place: placeOf(link) })
+          // rang (20/12/2026) : bouton principal ou second marchand, pour mesurer l'effet d'Amazon devant Maxi Zoo.
+          const rang = link.closest<HTMLElement>('[data-rang]')?.dataset.rang
+          track('Affiliate Click', { brand, place: placeOf(link), ...(rang ? { rang } : {}) })
         }
       }
     }
