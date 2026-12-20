@@ -5,8 +5,8 @@ import { button, divider, heading, image, label, paragraph, renderEmail, siteUrl
 // page de vente », un bouton « Créer un compte » et un bouton vers « Mon compte »). Envoyé aux listes lettre et actus,
 // seules adresses qui ont accepté nos e-mails. Toutes les fonctions citées sont en ligne au 20/12/2026.
 
-export const NOUVEAUTES_SUBJECT = 'On a refait le compte Toutou : tout ton chien au même endroit'
-export const NOUVEAUTES_PREVIEW = 'Sa ration, son carnet, ses rappels et toute la famille autour de lui. Gratuit.'
+export const NOUVEAUTES_SUBJECT = 'Qui a nourri le chien ce matin ? Ton téléphone le sait'
+export const NOUVEAUTES_PREVIEW = 'Le compte gratuit de Toutou a changé : sa ration, son carnet, ses rappels et toute la famille.'
 
 const INSCRIPTION = siteUrl('/compte/inscription?utm_source=brevo&utm_medium=email&utm_campaign=nouveautes-compte')
 const COMPTE = siteUrl('/compte?utm_source=brevo&utm_medium=email&utm_campaign=nouveautes-compte')
@@ -18,7 +18,7 @@ export function buildNouveautesEmail(unsubscribeUrl = BREVO_UNSUBSCRIBE_TAG): Re
     preheader: NOUVEAUTES_PREVIEW,
     kicker: 'Nouveau compte gratuit',
     blocks: [
-      heading('Ton chien mérite mieux qu’un post-it sur le frigo', 1),
+      heading('Ton chien a enfin sa page à lui', 1),
       paragraph(
         'Le vaccin, c’était en mars ou en avril ? Quelqu’un lui a donné à manger ce matin, ou il fait encore les yeux doux pour un deuxième bol ? Et ce sac de croquettes, il tient jusqu’à vendredi ?',
       ),

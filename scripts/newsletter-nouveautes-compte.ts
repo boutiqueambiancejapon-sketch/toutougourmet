@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs'
 import { BREVO_UNSUBSCRIBE_TAG } from '../lib/emails/monthly'
 import { NOUVEAUTES_PREVIEW, NOUVEAUTES_SUBJECT, buildNouveautesEmail } from '../lib/emails/nouveautes-compte'
-import { createCampaign, sendCampaignTest } from '../lib/server/brevo-newsletter'
+import { createCampaign, sendCampaignTest, suspendCampaign } from '../lib/server/brevo-newsletter'
 
 const SEND_AT = '2026-12-20T10:00:00+01:00'
 const dry = process.argv.includes('--dry')
@@ -20,6 +20,11 @@ async function main(): Promise<void> {
     return
   }
   if (new Date(SEND_AT).getTime() <= Date.now()) throw new Error(`heure d'envoi déjà passée : ${SEND_AT}`)
+  const remplace = process.argv.find((a) => a.startsWith('--remplace='))
+  if (remplace) {
+    await suspendCampaign(Number(remplace.split('=')[1]))
+    console.log(`[nouveautes] campagne ${remplace.split('=')[1]} suspendue`)
+  }
   const actus = Number(process.env.BREVO_ACTUS_LIST_ID)
   const campaignId = await createCampaign({
     name: 'Nouveau compte gratuit (20/12/2026)',
