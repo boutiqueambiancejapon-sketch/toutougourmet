@@ -38,8 +38,8 @@ export function AlerteSwitch({ slug, actif, nom }: { slug: string; actif: boolea
         onClick={bascule}
         className="inline-flex min-h-11 items-center gap-2 self-start whitespace-nowrap text-[14.5px] font-semibold text-ink"
       >
-        <span className={`relative h-6 w-10 rounded-pill transition-colors ${on ? 'bg-green' : 'bg-line'}`}>
-          <span className={`absolute top-0.5 size-5 rounded-full bg-paper shadow transition-transform ${on ? 'translate-x-[1.125rem]' : 'translate-x-0.5'}`} />
+        <span aria-hidden className={`relative block h-6 w-10 shrink-0 rounded-pill transition-colors ${on ? 'bg-green-strong' : 'bg-line'}`}>
+          <span className={`absolute left-0 top-0.5 size-5 rounded-full bg-paper shadow transition-transform ${on ? 'translate-x-[1.125rem]' : 'translate-x-0.5'}`} />
         </span>
         Alerte prix
       </button>
