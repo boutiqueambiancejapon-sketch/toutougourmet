@@ -9,6 +9,8 @@ import { currentYear } from '@/lib/title-year'
 
 // @cdc 04-pages — route /chien/marque/[slug] : fiche marque, duel éditorial MDX ou duel automatique.
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ slug: string }>
 }
@@ -39,6 +41,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const brand = getBrandBySlug(slug)
   if (!brand) return {}
+  // @cdc seo — Dog Chef : page mère de la marque, titre sur « Dog Chef avis » + prix (20/12/2026, anti-cannibalisation).
+  if (brand.slug === 'dog-chef') {
+    return {
+      title: { absolute: `Dog Chef avis ${currentYear()} : prix et recettes notées` },
+      description: `Avis Dog Chef : la note de chaque recette, le prix par jour selon le gabarit, la livraison et la résiliation. ${brandOfferLabel(brand)}.`,
+      alternates: { canonical: `https://www.toutou-gourmet.com/chien/marque/${slug}` },
+    }
+  }
   return {
     title: NO_PROMO_IN_TITLE.includes(brand.slug)
       ? `${brand.name} : avis ${currentYear()}, prix et composition`

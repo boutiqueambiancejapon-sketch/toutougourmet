@@ -1,3 +1,4 @@
+import { CONFIRMED_DISCOUNTS } from '@/data/partner-discounts'
 // @cdc 04-pages — contenu éditorial des fiches marques (/chien/marque/[slug]) : présentation,
 // recettes, FAQ et verdict. Faits repris des fiches existantes et des tests publiés dans la
 // rubrique Avis ; aucun avis client inventé, aucune note sur 5.
@@ -48,11 +49,11 @@ export const brandFaqs: Record<string, BrandFaq[]> = {
     { q: 'Dog Chef convient-il aux chiots et aux seniors ?', a: "Oui. Pour un chiot, Dog Chef adapte le rapport calcium et phosphore à la race et au poids adulte estimé, et propose le Puppy Booster. Pour un senior, le menu Poisson et le Senior Booster (glucosamine et curcuma) visent les chiens de plus de 7 ou 8 ans à la mobilité réduite." },
     { q: 'Combien de temps se conservent les repas Dog Chef ?', a: "Fermés : 7 jours au réfrigérateur et jusqu'à 10 mois au congélateur. Ouverts ou décongelés : 3 jours au réfrigérateur. La box d'essai couvre deux semaines, de quoi faire la transition." },
     { q: 'La livraison Dog Chef est-elle gratuite ?', a: "Oui, en France métropolitaine, comprise dans le prix de l'abonnement. Les repas arrivent en camionnette réfrigérée, en boudins portionnés." },
-    { q: 'Quel est le code promo Dog Chef ?', a: "Le code WZU7090 donne −35 % sur la box d'essai, avec la livraison gratuite et sans engagement. Notre lien partenaire l'applique automatiquement ; tu peux aussi le saisir sur le site Dog Chef." },
+    { q: 'Quel est le code promo Dog Chef ?', a: `Le code WZU7090 donne ${CONFIRMED_DISCOUNTS['dog-chef'] ?? "une remise sur la box d'essai"}, sans engagement. `+"Notre lien partenaire l'applique automatiquement ; tu peux aussi le saisir sur le site Dog Chef." },
     { q: 'Où sont fabriqués les repas Dog Chef ?', a: "Dans l'atelier de Dog Chef à Huldenberg, en Belgique, où travaillent plus de 100 personnes. La marque a été fondée en 2017 et livre depuis ce site la France, la Belgique et le Luxembourg." },
     { q: 'Dog Chef propose-t-il des repas pour chat ?', a: "Non, Dog Chef ne fait que des repas pour chien. Pour un chat, Elmut propose une gamme de repas frais." },
     { q: 'Quels sont les avis négatifs sur Dog Chef ?', a: "Le prix revient le plus souvent : 45 à 165 € par mois selon le gabarit, bien plus que des croquettes classiques. L'inscription demande un profil détaillé (race, poids, activité, santé) avant la première commande. Et il n'existe aucune formule pour chat." },
-    { q: 'Que disent les vétérinaires de Dog Chef ?', a: "Dog Chef n'a pas publié d'étude clinique indépendante sur ses recettes. Pour un chien qui a une maladie diagnostiquée, fais valider le plan par ton vétérinaire avant de commencer." },
+    { q: 'Que disent les vétérinaires de Dog Chef ?', a: "Dog Chef annonce sur son site des recettes formulées avec des vétérinaires spécialisés en nutrition canine. La marque n'a pas publié d'étude clinique indépendante sur ses recettes. Pour un chien qui a une maladie diagnostiquée, fais valider le plan par ton vétérinaire avant de commencer." },
   ],
   'ultra-premium-direct': [
     { q: 'Ultra Premium Direct est-il une bonne marque ?', a: "D'après sa composition, cela dépend de la recette : les 26 recettes pour chien qu'on a lues vont de 75 à 97 sur 100 au barème du scanner. Trustpilot affiche 4,0 sur 5 au 5 novembre 2026, avec des reproches surtout sur la livraison et le service client." },

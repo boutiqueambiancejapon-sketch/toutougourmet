@@ -7,7 +7,7 @@ import { titleTypo } from '@/lib/title-typo'
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+pet food$/, '').trim()
 
-export async function RecettesPartenaire({ brandName, max = 8 }: { brandName: string; max?: number }) {
+export async function RecettesPartenaire({ brandName, max = 8, title, intro }: { brandName: string; max?: number; title?: string; intro?: string }) {
   const cible = norm(brandName)
   const recettes = (await rankedRecipes()).filter((r) => norm(r.brand) === cible).sort((a, b) => b.score - a.score).slice(0, max)
   if (!recettes.length) return null
@@ -15,9 +15,9 @@ export async function RecettesPartenaire({ brandName, max = 8 }: { brandName: st
   return (
     <section aria-labelledby="recettes-partenaire" className="flex max-w-prose flex-col gap-3">
       <h2 id="recettes-partenaire" className="m-0 font-display text-2xl font-black leading-tight text-ink md:text-3xl">
-        {titleTypo(`Quelles recettes ${nom} acheter avec la remise ?`)}
+        {titleTypo(title ?? `Quelles recettes ${nom} acheter avec la remise ?`)}
       </h2>
-      <p className="m-0 text-ink-2">{`Les ${recettes.length} recettes ${nom} notées sur leur étiquette, de la mieux notée à la moins bien notée. Le bouton ouvre le produit exact chez ${nom}, où la remise s'applique.`}</p>
+      <p className="m-0 text-ink-2">{intro ?? `Les ${recettes.length} recettes ${nom} notées sur leur étiquette, de la mieux notée à la moins bien notée. Le bouton ouvre le produit exact chez ${nom}, où la remise s'applique.`}</p>
       <ol role="list" className="m-0 flex list-none flex-col gap-3 p-0">
         {recettes.map((r, i) => <RankRow key={r.key} recipe={r} rank={i + 1} />)}
       </ol>

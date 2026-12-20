@@ -70,6 +70,8 @@ const SCANNER_TOPIC = /etiquette-croquettes|glucides-croquettes|additifs-croquet
 /** Choix ou avis de croquettes : Franklin au milieu (06/12/2026). */
 const KIBBLE_CHOICE = /^avis-croquettes-|^meilleures-croquettes|^croquettes-chien-|-croquettes-chien|^quelles-croquettes/
 const FRESH_FOOD = /butternut|repas-frais|dog-chef|dogfy|elmut/
+/** Santé digestive et poids (20/12/2026) : Dog Chef au milieu de l'article. */
+const DIGEST_OR_WEIGHT = /digesti|diarrh|vomi|transit|estomac|intestin|colite|pancrea|gaz|flatul|surpoids|obes|maigrir|poids|kilos|light|grossi/
 
 interface MidCtaInput {
   slug: string
@@ -78,9 +80,13 @@ interface MidCtaInput {
   hasOwnAffiliate: boolean
   /** L'article contient déjà le comparatif des marques d'une fiche race (BreedBrandCompare). */
   hasBrandCompare?: boolean
+  /** Marques déjà mises en avant par l'article (frontmatter affiliateA / affiliateB). */
+  ownBrands?: string[]
 }
 
-export function getMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBrandCompare = false }: MidCtaInput): MidCtaConfig | null {
+export function getMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBrandCompare = false, ownBrands = [] }: MidCtaInput): MidCtaConfig | null {
+  // 20/12/2026 : un comparatif « X vs Y » qui ne parle pas de Dog Chef reçoit l'encart Dog Chef, même avec ses propres boutons.
+  if (categorySlug === 'avis-marques' && slug.includes('-vs-') && !slug.includes('dog-chef') && !ownBrands.some((b) => /dog chef/i.test(b))) return DOG_CHEF
   // @cdc cro-carte — l'article porte déjà sa propre offre (affiliateA, comparatif race) : pas de doublon.
   if (hasOwnAffiliate || hasBrandCompare) return null
   const type = pageTypeOf(`/chien/${categorySlug}/${slug}`)
@@ -92,7 +98,9 @@ export function getMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBra
   if (type === 'aliments' || verdict) return null
   // @cdc cro-carte — santé, poids, maladies : objectif compte. L'encart de fin demande déjà le compte
   // (lib/article-signup.ts) ; au milieu, l'outil poids, qui mène au compte (pesées gardées).
-  if (type === 'sante') return POIDS
+  // 20/12/2026 (propriétaire : « du Dog Chef partout où on peut, ça convertit ») : digestion et poids → Dog Chef,
+  // dont les portions sont recalculées sur le poids du chien (data/brands.ts). L'outil poids reste pour le reste de la santé.
+  if (type === 'sante') return DIGEST_OR_WEIGHT.test(slug) ? DOG_CHEF : POIDS
   // @cdc cro-carte — avis de marques de croquettes non partenaires : le scanner, aucune marque
   // poussée à côté de l'avis. Avis de repas frais : rien, l'avis porte déjà sa marque.
   // 06/12/2026 : avis et choix de croquettes → Franklin (le scanner passe en lien secondaire de l'encart).
