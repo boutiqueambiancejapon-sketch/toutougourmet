@@ -85,7 +85,7 @@ export default async function ActuPage({ params }: Props) {
         {f.sources && f.sources.length > 0 && (
           <>
             <h2>Sources</h2>
-            <ul>{f.sources.map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="[overflow-wrap:anywhere]">{f.sources.map((s) => <li key={s}>{s}</li>)}</ul>
           </>
         )}
         <div className="not-prose mt-10"><ActusOptin /></div>
