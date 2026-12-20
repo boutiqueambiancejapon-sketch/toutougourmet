@@ -109,6 +109,7 @@ const ALL_BRANDS: Brand[] = [
     },
     pros: [
       "Élu Produit de l'Année 2026, 4,7/5 sur 5 569 avis Trustpilot au 5 novembre 2026",
+      'Recettes formulées avec des vétérinaires nutritionnistes, selon Dog Chef',
       'Ration calculée sur le profil du chien, recalculée quand son poids change',
       'Boosters ciblés : Puppy, Senior, Mobility, Transit',
       'Livraison gratuite incluse',
@@ -123,7 +124,7 @@ const ALL_BRANDS: Brand[] = [
     discountOffer: CONFIRMED_DISCOUNTS["dog-chef"] ?? "",
     discountCode: 'WZU7090',
     facts: {
-      price: 'Environ 1,50 à 5,50 € par jour selon le gabarit',
+      price: 'Repas frais dès 1,50 € par jour, plan mixte dès 1,16 € par jour, selon le profil du chien',
       format: 'Repas frais, ou mixte avec croquettes',
       madeIn: 'Atelier Dog Chef à Huldenberg (Belgique)',
       delivery: 'Camionnette réfrigérée, livraison gratuite',

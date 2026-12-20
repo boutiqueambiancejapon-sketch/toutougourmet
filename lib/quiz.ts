@@ -99,7 +99,7 @@ export function brandReasons(brand: BrandKey, answers: QuizAnswers): string[] {
       if (p.includes('digestion')) r.push('Un booster «\u00a0Transit\u00a0» peut s\u2019ajouter à ses repas.')
       if (answers.age === 'senior') r.push('Un booster «\u00a0Senior\u00a0» peut s\u2019ajouter à ses repas.')
       if (answers.age === 'chiot') r.push('Un booster «\u00a0Puppy\u00a0» existe pour les chiots.')
-      if (highBudget) r.push('Environ 1,50 à 5,50 € par jour selon son gabarit.')
+      if (highBudget) r.push('Dès 1,50 € par jour en repas frais, dès 1,16 € en plan mixte, selon son profil.')
       break
   }
   return r.slice(0, 3)
