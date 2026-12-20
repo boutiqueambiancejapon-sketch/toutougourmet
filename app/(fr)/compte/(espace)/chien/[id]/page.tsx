@@ -5,6 +5,7 @@ import { DogIdCard } from '@/components/compte/chien/DogIdCard'
 import { GamelleCard } from '@/components/compte/chien/GamelleCard'
 import { GuideDuMois } from '@/components/compte/chien/GuideDuMois'
 import { QuestsCard } from '@/components/compte/chien/QuestsCard'
+import { TodayCard } from '@/components/compte/chien/TodayCard'
 import { TrendCards } from '@/components/compte/chien/TrendCards'
 import { WeightCard } from '@/components/compte/chien/WeightCard'
 import { RemindersCard } from '@/components/compte/rappels/RemindersCard'
@@ -12,11 +13,13 @@ import { FormNotice } from '@/components/compte/fields'
 import { WeightAlert } from '@/components/compte/WeightAlert'
 import { getBreedBySlug } from '@/data/breeds'
 import { computeProgress } from '@/lib/compte/progress'
+import { mealSlots, rationLeft } from '@/lib/compte/carnet'
 import { addMonths, occurrences } from '@/lib/compte/rappels'
 import { planOf } from '@/lib/server/membership'
 import { weightTrend } from '@/lib/weight-trend'
 import { getSessionUser } from '@/lib/server/auth'
 import { todayIso } from '@/lib/server/dog-form'
+import { listDay } from '@/lib/server/carnet'
 import { costHistory } from '@/lib/server/cost-history'
 import { photoStamp } from '@/lib/server/dog-photo'
 import { getDog, listWeights } from '@/lib/server/dogs'
@@ -29,8 +32,8 @@ import { addWeightAction } from '@/app/(fr)/compte/actions'
 export const metadata: Metadata = { title: 'Accueil du chien', robots: { index: false } }
 
 // @cdc compte V3 — accueil du chien, fidèle à la maquette toutou-v3/compte.html#accueil : fiche du
-// chien à gauche (290 px), grille 2 × 2 à droite (quêtes, rappels, ce qu'il mange, poids), bandeau
-// du guide du mois, puis trois graphiques. Sous 1 180 px la fiche passe au-dessus, en largeur.
+// chien à gauche (290 px), grille 2 × 2 à droite (aujourd'hui, rappels, ce qu'il mange, quêtes), le
+// poids en largeur dessous, bandeau du guide du mois, puis trois graphiques. Sous 1 180 px la fiche passe au-dessus, en largeur.
 export default async function DogPage({
   params,
   searchParams,
@@ -47,7 +50,8 @@ export default async function DogPage({
     if (await dogAccess(user.id, id)) redirect(`/compte/chien/${id}/carnet`)
     notFound()
   }
-  const [weights, query, plan, gamelle, scans, reminders, photo] = await Promise.all([
+  const today = todayIso()
+  const [weights, query, plan, gamelle, scans, reminders, photo, dayLog] = await Promise.all([
     listWeights(dog.id),
     searchParams,
     planOf(user.id),
@@ -55,8 +59,8 @@ export default async function DogPage({
     listUserScans(user.id, 200).catch(() => []),
     listReminders(user.id, dog.id),
     photoStamp(user.id, dog.id),
+    listDay(dog.id, today),
   ])
-  const today = todayIso()
   const careDates = occurrences(reminders, today, addMonths(today, 12))
   // listWeights : plus récente en premier ; la courbe et l'alerte lisent dans l'ordre des dates.
   const points = [...weights].reverse().map((w) => ({ date: w.date, weightKg: w.weightKg }))
@@ -67,6 +71,7 @@ export default async function DogPage({
     : undefined
   const weightKg = weights[0]?.weightKg ?? dog.weightKg
   const ration = dailyRation({ ...dog, weightKg }, gamelle)
+  const left = rationLeft(ration?.grams ?? null, mealSlots(ration?.meals), dayLog)
   const progress = computeProgress(
     {
       name: dog.name,
@@ -86,19 +91,22 @@ export default async function DogPage({
       <div className="grid items-start gap-5 min-[1180px]:grid-cols-[290px_minmax(0,1fr)]">
         <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} photo={photo} />
         <div className="grid gap-4 lg:grid-cols-2">
-          <QuestsCard quests={progress.quests} openPoints={progress.openPoints} />
+          <TodayCard dogId={dog.id} entries={dayLog} left={left} />
           <RemindersCard dogId={dog.id} occ={careDates} today={today} />
           <GamelleCard dogId={dog.id} name={dog.name} food={dog.food} gamelle={gamelle} ration={ration} allergies={dog.allergies} />
-          <WeightCard
-            name={dog.name}
-            weightKg={weightKg}
-            points={points}
-            entries={weights}
-            ideal={ideal}
-            premium={plan === 'premium'}
-            today={today}
-            action={addWeightAction.bind(null, dog.id)}
-          />
+          <QuestsCard quests={progress.quests} openPoints={progress.openPoints} />
+          <div className="min-w-0 lg:col-span-2">
+            <WeightCard
+              name={dog.name}
+              weightKg={weightKg}
+              points={points}
+              entries={weights}
+              ideal={ideal}
+              premium={plan === 'premium'}
+              today={today}
+              action={addWeightAction.bind(null, dog.id)}
+            />
+          </div>
         </div>
       </div>
       <GuideDuMois />
