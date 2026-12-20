@@ -49,7 +49,7 @@ export async function dogStoryData(userId: string, dogId: string, opts: StoryOpt
   const jpeg = photo ? await sharp(photo).resize(968, 1040, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer() : null
   return {
     name: dog.name,
-    line: [breedName(dog.breedSlug), formatAge(dog.birthDate, dog.birthDateEstimated)].filter(Boolean).join(' · ') || 'Toutou Gourmet',
+    line: [breedName(dog.breedSlug), formatAge(dog.birthDate, dog.birthDateEstimated)].filter(Boolean).join(' · '),
     level: `Niveau ${progress.level} · ${progress.title}`,
     photo: jpeg ? `data:image/jpeg;base64,${jpeg.toString('base64')}` : null,
     stats,

@@ -27,7 +27,7 @@ export function DogStoryCard({ name, line, level, photo, stats, badges }: DogSto
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: 52, color: C.cream }}>
         <div style={{ display: 'flex', fontFamily: 'Fraunces', fontWeight: 900, fontSize: name.length > 10 ? 110 : 150, lineHeight: 1 }}>{name}</div>
-        <div style={{ display: 'flex', marginTop: 18, fontSize: 46, color: C.line2 }}>{line}</div>
+        {line ? <div style={{ display: 'flex', marginTop: 18, fontSize: 46, color: C.line2 }}>{line}</div> : null}
         {stats.length ? (
           <div style={{ display: 'flex', gap: 24, marginTop: 48 }}>
             {stats.map((s) => (
