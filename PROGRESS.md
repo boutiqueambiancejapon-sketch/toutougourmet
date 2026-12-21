@@ -629,3 +629,6 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 - Comptes sans accord : e-mail de service unique sans publicité, bouton « Oui, je veux le guide du mois » vers `/newsletter/oui` (lien signé distinct de la désinscription, inscription au clic seulement, source Brevo `compte-oui`, guide PDF envoyé). Script : `scripts/email-service-optin.ts` (à blanc par défaut, `--envoi` pour envoyer).
 - Remise Dog Chef corrigée de −30 % à −35 % dans 15 articles et une FAQ de `/codes-promo/dog-chef` (remise vérifiée le 06/12).
 - Tests : `npx tsx scripts/test-emails.ts` (21) et `scripts/test-crm.ts`.
+
+## 2026-12-21 : article transactionnel de 7 h
+- Complété : `croquettes-light-ou-sterilise-chien` (guide d'achat, « croquettes light ou stérilisé », « croquette light pour chien »), premier sujet transactionnel du cluster actif. Cinq fiches Maxi Zoo lues le 21/12 (Royal Canin Light Weight Care et Sterilised en Medium et Mini, Pro Plan Light/Sterilised : notes, analyse, prix au kilo), bloc SourceCitable, `<Classement segment="sterilise" />`, outil scanner, Franklin Light en premier choix, couverture labrador. Liens ajoutés depuis `croquettes-chien-sterilise` et `croquettes-chien-surpoids`. Valeurs caloriques Royal Canin non citées (introuvables sur les pages françaises). `titres.py` : 0 titre hors règle.

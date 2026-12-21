@@ -13,7 +13,7 @@ Règles :
 Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, doublons et chiffres : `docs/clusters.md`. Tant que cette section a un sujet non coché, les articles de 7 h et de 20 h la prennent d'abord (`deploy/new-article-prompt.md`, « Choisir le sujet »). Mêmes règles que le reste du fichier : requête réelle vérifiée, `grep -ril` avant d'écrire ; doublon → `[~]` avec le slug existant. Chaque article du cluster : lien vers `/meilleures-croquettes` dans le TL;DR ou la première section, lien vers le classement du profil (`lib/scanner/rankings.ts`), lien vers 2 profils voisins, `<ToolCta tool="scanner" />`.
 
 ### Transactionnel (7 h)
-- [ ] Croquettes pour chien stérilisé ou light : quelle différence ? (croquettes light ou stérilisé, croquette light pour chien 320/mois) → guide qui relie `croquettes-chien-sterilise` et `croquettes-chien-surpoids`, `<Classement segment="sterilise" />`
+- [x] Croquettes pour chien stérilisé ou light : quelle différence ? (croquettes light ou stérilisé, croquette light pour chien 320/mois) → guide qui relie `croquettes-chien-sterilise` et `croquettes-chien-surpoids`, `<Classement segment="sterilise" />` → croquettes-light-ou-sterilise-chien
 - [ ] Croquettes hypoallergéniques : lesquelles pour un chien allergique ? (croquettes hypoallergéniques pour chien 1 900/mois) → seulement si `croquettes-chien-allergique` ne vise pas déjà ce mot ; sinon `[~]` et noter « optimiser » dans le compte rendu
 - [ ] Puis, chaque matin, le premier sujet non coché de « Avis modèles » dont le modèle vise un profil du cluster (chiot, stérilisé, senior, petit ou grand chien, light, sans céréales, digestion sensible) ; les autres modèles attendent le cluster « Avis et marques »
 

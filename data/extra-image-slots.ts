@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-croquettes-light-ou-sterilise-chien',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult yellow Labrador Retriever (short dense pale yellow coat, broad head, kind brown eyes, slim fit waist) sitting calmly on a light wooden kitchen floor between two plain stainless steel bowls filled with small brown kibble, one bowl slightly fuller than the other, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, dog and both bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-21 pour l'article croquettes-light-ou-sterilise-chien.",
+  },
+  {
     id: 'art-quantite-croquettes-chiot',
     group: 'articles',
     ratio: '3:2',

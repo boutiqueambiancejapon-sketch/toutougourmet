@@ -159,6 +159,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'quantite-croquettes-chiot': 'art-quantite-croquettes-chiot',
+  'croquettes-light-ou-sterilise-chien': 'art-croquettes-light-ou-sterilise-chien',
   'avis-real-nature-wilderness-pure-salmon': 'art-avis-real-nature-wilderness-pure-salmon',
   'chien-peut-manger-saucisson': 'art-chien-peut-manger-saucisson',
   'chien-maigrit-perte-de-poids': 'art-chien-maigrit-perte-de-poids',
