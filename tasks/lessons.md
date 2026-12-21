@@ -70,3 +70,7 @@ Le propriétaire a trouvé l'avis Edgard & Cooper « ultra scientifique ». Les 
 ## 2026-12-06 — « Prévoir » n'est pas « tout produire maintenant »
 Le propriétaire a demandé de prévoir les sujets d'hiver de QRT ; j'ai lancé une mission qui écrivait et publiait une dizaine de pages d'un coup. Il voulait un plan injecté dans le rythme habituel : « un site c'est long terme, on produit du contenu sur le long terme ».
 Règle : quand il dit « prévoir », « penser à », « il faudra », j'ajoute le sujet aux consignes de l'agent qui tourne déjà à son rythme (une page par passage), je ne lance pas de mission de production en masse. Une mission seulement pour du code ou une structure demandée explicitement.
+
+## 2026-12-21 — Chemins périmés et diagnostic faussé
+- Le cockpit lisait la literie dans `~/sites-src/literie`, un miroir de mise en ligne dont les fichiers avaient 12 jours ; j'ai aussi conclu à 5 versions divergentes du moteur produits en comparant à une branche locale périmée. Cause commune : des copies qui ressemblent à la source sans l'être.
+- Correctifs : les miroirs suivent la version mise en ligne (`deploy/sites/deploy-site.sh`), le registre `~/controle/projects.json` est la seule adresse du code de chaque site, le ménage du soir remet les branches de mise en ligne à jour, et on compare toujours à `origin/...`.
