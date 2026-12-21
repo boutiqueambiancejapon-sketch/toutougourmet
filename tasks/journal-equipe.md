@@ -1,5 +1,11 @@
 # Journal de l'équipe Toutou Gourmet (plus récent en haut)
 
+## 2026-12-21 — Jules (dev)
+- Relecture programmée (proposition validée par la Secrétaire) : le 27/12, soit 7 jours après la mise en ligne du 20/12.
+- À relire ce jour-là : inscriptions au guide (événement Guide Signup) par place `article-fin`, `race-hub` et `compte`, et clics de l'e-mail « compte » (`utm_campaign=bienvenue-compte`).
+- Décision attendue : garder les places qui rapportent des adresses, signaler les autres.
+- Rien d'autre touché : ni code ni page en ligne. Ligne de Jules mise à jour dans `tasks/equipe.md`.
+
 ## 2026-12-20 nuit — Jules (dev)
 - Stratégie e-mail du 20/12 en ligne (fusion 43f1a6d8, étiquette sauvegarde-2026-12-20-strategie-email) : suite de 3 mois m0 à m88, conseil puis offre à tour de rôle, Dog Chef cité en premier, mention « lien partenaire » partout, temps forts Noël et Saint-Valentin sans compte à rebours.
 - Relance : les 45 contacts de la liste repartent au jour 0 le 22/12 à 10 h 17 avec « On a tout refait » (plan à blanc : 40 le 22, 5 reportés au 23 par la règle d'un e-mail par jour).
