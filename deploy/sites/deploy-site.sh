@@ -25,6 +25,9 @@ if [[ "$FORCE" != "--force" ]]; then
 fi
 [[ -d "$SRC/.git" ]] || git clone -q "https://github.com/boutiqueambiancejapon-sketch/$REPO.git" "$SRC"
 git -C "$SRC" fetch -q origin "$BRANCH"
+# Miroir à jour (21/12/2026) : le dossier de travail suit la version téléchargée, pour qu'un agent ou le cockpit qui lit
+# ~/sites-src/<site> ne tombe jamais sur une version périmée. Ne touche pas un dossier qui a des changements suivis.
+if [[ -z "$(git -C "$SRC" status --porcelain --untracked-files=no)" ]]; then git -C "$SRC" checkout -q --detach "origin/$BRANCH" || true; fi
 SHA=$(git -C "$SRC" rev-parse --short=12 "origin/$BRANCH")
 CUR=$(basename "$(readlink -f "$ROOT/current" 2>/dev/null || echo none)")
 if [[ "$SHA" == "$CUR" && "$FORCE" != "--force" ]]; then echo "$NAME déjà à jour ($SHA)."; exit 0; fi
