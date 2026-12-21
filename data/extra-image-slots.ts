@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-sterilise-changer-croquettes',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Brittany Spaniel (épagneul breton: orange and white coat with freckles on the muzzle, short tail, floppy ears, amber eyes, fit athletic body) lying calmly on a soft beige cushion on a light wooden kitchen floor next to one plain stainless steel bowl filled with brown kibble and a small white kitchen scale, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers, no cone, no bandage.",
+    composition:
+      "Full frame, subject edge to edge, dog, cushion, scale and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the scale or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-21 pour l'article chien-sterilise-changer-croquettes.",
+  },
+  {
     id: 'art-croquettes-senior-quel-age',
     group: 'articles',
     ratio: '3:2',

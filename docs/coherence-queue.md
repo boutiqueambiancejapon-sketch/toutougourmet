@@ -1926,3 +1926,4 @@
 - [ ] `quantite-croquettes-chiot` · nouvel article 2026-12-20
 - [ ] `croquettes-light-ou-sterilise-chien` · nouvel article 2026-12-21
 - [ ] `croquettes-senior-quel-age` · nouvel article 2026-12-21
+- [ ] `chien-sterilise-changer-croquettes` · nouvel article 2026-12-21

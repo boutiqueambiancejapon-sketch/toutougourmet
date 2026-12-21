@@ -20,8 +20,8 @@ Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, dou
 ### Informatif (20 h)
 - [x] Quelle quantité de croquettes pour un chiot ? (quelle quantité de croquettes pour un chiot de 3 mois 260/mois, quantite croquette pour chiot 210/mois) → vérifier d'abord `alimentation-chiot-2-6-mois` ; s'il répond déjà en tête, `[~]`, outil `ration` → quantite-croquettes-chiot
 - [x] À partir de quel âge donner des croquettes senior à son chien ? (croquettes senior à partir de quel âge) → relie `meilleures-croquettes-chien-senior`, pas de classement en tête → croquettes-senior-quel-age
-- [ ] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien`
-- [ ] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration`
+- [~] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien` → déjà couvert par choisir-taille-croquettes-chien et meilleures-croquettes-petit-chien (21/12)
+- [x] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration` → chien-sterilise-changer-croquettes
 - [ ] Croquettes grand chien : ce qui change pour les articulations et l'estomac (croquettes grand chien) → relie `/meilleures-croquettes/grand-chien` ; jamais de dose de médicament
 - [ ] Croquettes sans céréales pour chiot : bonne idée ? (croquettes sans céréales pour chiot 260/mois) → vérifier `croquettes-sans-cereales-chien` ; si une section suffit, `[~]` et la signaler à optimiser
 
