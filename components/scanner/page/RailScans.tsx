@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { FicheLien } from '../FicheLien'
 import { isPublicFiche, isRealScan, latestPool } from '@/lib/scanner/fiche-lists'
 import { recipeName } from '@/lib/scanner/rankings'
 import { timeAgo } from '@/lib/scanner/time'
@@ -23,7 +23,7 @@ export async function RailScans() {
       <ul role="list" className="m-0 mt-2 flex list-none flex-col p-0">
         {items.map((f) => (
           <li key={f.slug} className="border-t border-line first:border-t-0">
-            <Link href={`/croquettes/${f.slug}`} className="grid grid-cols-[1fr_auto] items-center gap-2.5 py-2 text-sm text-ink no-underline hover:underline">
+            <FicheLien slug={f.slug} className="grid grid-cols-[1fr_auto] items-center gap-2.5 py-2 text-sm text-ink no-underline hover:underline">
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{f.brand ?? 'Marque illisible'}</span>
                 <small className="block truncate text-[12.5px] text-ink-3">
@@ -31,7 +31,7 @@ export async function RailScans() {
                 </small>
               </span>
               <ScoreBadge score={f.score} />
-            </Link>
+            </FicheLien>
           </li>
         ))}
       </ul>

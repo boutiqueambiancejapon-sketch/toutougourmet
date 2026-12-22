@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { FicheLien } from '../FicheLien'
 import { toGo } from '@/lib/go'
 import { euros } from '@/lib/scanner/prix'
 import type { MemePrix } from '@/lib/server/meme-prix'
@@ -23,7 +23,7 @@ export function FicheMemePrix({ items, score, prixKg, mot }: { items: MemePrix[]
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-green-bg font-display text-lg font-black text-green-ink">{i.score}</span>
                 <ProductPhoto src={i.imageUrl} />
               </p>
-              <Link href={`/croquettes/${i.slug}`} className="font-semibold leading-snug text-ink underline-offset-2 hover:underline [overflow-wrap:anywhere]">{i.nom}</Link>
+              <FicheLien slug={i.slug} className="font-semibold leading-snug text-ink underline-offset-2 hover:underline [overflow-wrap:anywhere]">{i.nom}</FicheLien>
               <p className="m-0 text-sm text-ink-2">
                 <span className="font-semibold text-green-ink">{`+${i.score - score} points`}</span>
                 {` · ${euros(i.prixKg)} le kg${d === 0 ? ', même prix' : `, ${euros(Math.abs(d))} de ${d < 0 ? 'moins' : 'plus'}`}`}

@@ -14,6 +14,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/chien/alimentation-quotidienne', label: 'Bien nourrir son chien' },
       { href: '/chien/sante', label: 'Santé et alimentation' },
       { href: '/chien/race', label: 'Alimentation par race' },
+      { href: '/actualites', label: 'Actualités nutrition' },
       { href: '/guide-alimentation', label: 'Le guide gratuit (PDF)' },
       { href: '/carnet-de-sante-chien', label: 'Carnet de santé du chien en ligne' },
       { href: '/mon-chien', label: 'Mon chien : ton espace gratuit' },

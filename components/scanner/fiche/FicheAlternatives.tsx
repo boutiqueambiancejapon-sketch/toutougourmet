@@ -1,3 +1,4 @@
+import { FicheLien } from '../FicheLien'
 import { brandPath } from '@/data/brands'
 import Link from 'next/link'
 import type { Alternative } from '@/lib/scanner/seo'
@@ -30,9 +31,9 @@ export function FicheAlternatives({ alternatives, better = null, category = null
               <a href={toGo(better.buyUrl)} rel="sponsored nofollow noopener" target="_blank" data-cta="scan-alternative-maxizoo" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-control bg-ink px-4 font-semibold text-cream no-underline hover:underline">
                 Voir chez Maxi Zoo
               </a>
-              <Link href={`/croquettes/${better.slug}`} className="text-sm text-ink-2 underline underline-offset-2">
+              <FicheLien slug={better.slug} className="text-sm text-ink-2 underline underline-offset-2">
                 Voir sa fiche
-              </Link>
+              </FicheLien>
             </div>
           </li>
         ) : null}
