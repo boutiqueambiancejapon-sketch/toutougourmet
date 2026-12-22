@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { FicheLien } from './FicheLien'
 import { CATEGORY_PHRASE } from '@/lib/scanner/food-noun'
 import { recipeName } from '@/lib/scanner/rankings'
 import type { ReviewedItem } from '@/lib/server/scanner-catalog'
@@ -12,7 +12,7 @@ export function RankingList({ items, start = 1, showBrand = true, showCategory =
     <ol role="list" className="m-0 flex list-none flex-col divide-y divide-line border-y border-line p-0">
       {items.map((it, i) => (
         <li key={it.slug}>
-          <Link href={`/croquettes/${it.slug}`} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
+          <FicheLien slug={it.slug} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
             <span className="w-7 shrink-0 text-right text-sm font-semibold text-ink-2">{start + i}</span>
             <ProductPhoto src={it.imageUrl} />
             <ScoreBadge score={it.score} />
@@ -21,7 +21,7 @@ export function RankingList({ items, start = 1, showBrand = true, showCategory =
               {showBrand ? <span className="truncate text-[15px] text-ink-2">{it.product ? recipeName(it.product) : 'Produit sans nom'}</span> : null}
               {showCategory && CATEGORY_PHRASE[it.noun] ? <span className="text-xs text-ink-2">{`${it.score}/100 ${CATEGORY_PHRASE[it.noun]}`}</span> : null}
             </span>
-          </Link>
+          </FicheLien>
         </li>
       ))}
     </ol>

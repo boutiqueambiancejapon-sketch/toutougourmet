@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { FicheLien } from '../FicheLien'
 import { ficheMeta, type ListFiche } from '@/lib/scanner/fiche-lists'
 import { recipeName } from '@/lib/scanner/rankings'
 import { ProductPhoto } from '../ProductPhoto'
@@ -14,7 +14,7 @@ export function FicheRows({ items, ranked = false, showNoun = false }: { items: 
     <Tag role="list" className="m-0 flex list-none flex-col divide-y divide-line border-y border-line p-0">
       {items.map((f, i) => (
         <li key={f.slug}>
-          <Link href={`/croquettes/${f.slug}`} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
+          <FicheLien slug={f.slug} className="group flex min-h-16 items-center gap-3 py-3 text-ink no-underline">
             {ranked ? <span className="w-5 shrink-0 text-right font-display font-black text-ink-2">{i + 1}</span> : null}
             <ProductPhoto src={f.imageUrl} />
             <ScoreBadge score={f.score} />
@@ -23,7 +23,7 @@ export function FicheRows({ items, ranked = false, showNoun = false }: { items: 
               <span className="truncate text-[15px] text-ink-2">{f.product ? recipeName(f.product) : 'Produit sans nom lisible'}</span>
               <span className="text-xs leading-snug text-ink-2">{ficheMeta(f, { now, showNoun })}</span>
             </span>
-          </Link>
+          </FicheLien>
         </li>
       ))}
     </Tag>
