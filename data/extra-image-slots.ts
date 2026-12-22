@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-croquettes-grand-chien',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Bernese Mountain Dog (bouvier bernois: tricolour coat, black body, rust legs and cheeks, white blaze and chest, broad head, dark kind eyes, large sturdy body) lying calmly on a light wooden kitchen floor beside one large plain stainless steel bowl placed on the floor and filled with large brown kibble, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers, no raised bowl stand.",
+    composition:
+      "Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-22 pour l'article croquettes-grand-chien.",
+  },
+  {
     id: 'art-avis-ultima-petit-junior-poulet',
     group: 'articles',
     ratio: '3:2',

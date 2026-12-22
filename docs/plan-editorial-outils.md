@@ -22,7 +22,7 @@ Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, dou
 - [x] À partir de quel âge donner des croquettes senior à son chien ? (croquettes senior à partir de quel âge) → relie `meilleures-croquettes-chien-senior`, pas de classement en tête → croquettes-senior-quel-age
 - [~] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien` → déjà couvert par choisir-taille-croquettes-chien et meilleures-croquettes-petit-chien (21/12)
 - [x] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration` → chien-sterilise-changer-croquettes
-- [ ] Croquettes grand chien : ce qui change pour les articulations et l'estomac (croquettes grand chien) → relie `/meilleures-croquettes/grand-chien` ; jamais de dose de médicament
+- [x] Croquettes grand chien : ce qui change pour les articulations et l'estomac (croquettes grand chien) → relie `/meilleures-croquettes/grand-chien` ; jamais de dose de médicament → croquettes-grand-chien
 - [ ] Croquettes sans céréales pour chiot : bonne idée ? (croquettes sans céréales pour chiot 260/mois) → vérifier `croquettes-sans-cereales-chien` ; si une section suffit, `[~]` et la signaler à optimiser
 
 Liste vide : prendre une question de `milo-sujets.txt` ou `gsc-longues.txt` qui parle de croquettes selon le profil du chien ; sinon le sujet suivant du même type ailleurs dans ce fichier, et le dire dans le compte rendu.

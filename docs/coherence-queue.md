@@ -1928,3 +1928,4 @@
 - [ ] `croquettes-senior-quel-age` · nouvel article 2026-12-21
 - [ ] `chien-sterilise-changer-croquettes` · nouvel article 2026-12-21
 - [ ] `avis-ultima-petit-junior-poulet` · nouvel article 2026-12-22
+- [ ] `croquettes-grand-chien` · nouvel article 2026-12-22
