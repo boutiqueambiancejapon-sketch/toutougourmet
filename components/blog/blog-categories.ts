@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'avis-ultima-petit-junior-poulet': 'art-avis-ultima-petit-junior-poulet',
   'chien-sterilise-changer-croquettes': 'art-chien-sterilise-changer-croquettes',
   'croquettes-senior-quel-age': 'art-croquettes-senior-quel-age',
   'quantite-croquettes-chiot': 'art-quantite-croquettes-chiot',

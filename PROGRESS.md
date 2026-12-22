@@ -643,3 +643,7 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 
 ## 2026-12-22 : migrations 0029 et 0030 passées (nuit)
 - `toutou-migrate` lancé à 1 h 20 (sauvegarde `/srv/toutou/backups/toutou-2026-12-22.dump`, aucun déploiement en cours, 0 page vue humaine dans les 10 minutes précédentes). Tables créées dans `app` : `birthday_message`, `dog_birthday`, `guide_send`. Accueil et `/mon-chien` en 200 après coup.
+
+## 2026-12-22 : article transactionnel de 7 h
+- Complété : `avis-ultima-petit-junior-poulet` (avis modèle, « ultima petit junior poulet »), premier sujet « Avis modèles » du cluster actif (chiot, petit chien). Fiche Maxi Zoo lue à la main (composition illisible pour `maxizoo-lookup`, donc pas de note du scanner ; la fiche Auchan donne d'autres pourcentages de blé et de pois, celle de Maxi Zoo est retenue). Bloc SourceCitable « croquettes chiot mini » (Select Gold 86, Nature's Variety 80, Royal Canin Mini Chiot 58, prix Maxi Zoo du 22/12), tableau de ration du fabricant, ProductPicks, scanner, Franklin puis Dog Chef, couverture shih tzu chiot. Ligne ajoutée dans « Quel modèle Ultima choisir ? » de `avis-ultima` ; clé ajoutée dans `data/model-reviews.ts`.
+- « Croquettes hypoallergéniques » coché `[~]` : `croquettes-chien-allergique` vise déjà le mot et porte le classement, page à optimiser. « Eukanuba Breed Specific Rottweiler » coché `[~]` (fiche indexée). `titres.py` : 0 titre hors règle.

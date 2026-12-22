@@ -14,7 +14,7 @@ Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, dou
 
 ### Transactionnel (7 h)
 - [x] Croquettes pour chien stérilisé ou light : quelle différence ? (croquettes light ou stérilisé, croquette light pour chien 320/mois) → guide qui relie `croquettes-chien-sterilise` et `croquettes-chien-surpoids`, `<Classement segment="sterilise" />` → croquettes-light-ou-sterilise-chien
-- [ ] Croquettes hypoallergéniques : lesquelles pour un chien allergique ? (croquettes hypoallergéniques pour chien 1 900/mois) → seulement si `croquettes-chien-allergique` ne vise pas déjà ce mot ; sinon `[~]` et noter « optimiser » dans le compte rendu
+- [~] Croquettes hypoallergéniques : lesquelles pour un chien allergique ? (croquettes hypoallergéniques pour chien 1 900/mois) → seulement si `croquettes-chien-allergique` ne vise pas déjà ce mot ; sinon `[~]` et noter « optimiser » dans le compte rendu → déjà visé par croquettes-chien-allergique (porte `<Classement segment="hypoallergeniques" />`), à optimiser (22/12)
 - [ ] Puis, chaque matin, le premier sujet non coché de « Avis modèles » dont le modèle vise un profil du cluster (chiot, stérilisé, senior, petit ou grand chien, light, sans céréales, digestion sensible) ; les autres modèles attendent le cluster « Avis et marques »
 
 ### Informatif (20 h)
@@ -130,8 +130,8 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Acana Senior (acana senior) → fiche indexée (acana-senior)
 - [~] Hill's Puppy Medium Breed (hill's puppy medium breed) → fiche indexée (hills-science-plan-canine-puppy-medium-breed)
 - [x] Real Nature Wilderness Adulte Pure Salmon (real nature wilderness adulte pure salmon) → avis-real-nature-wilderness-pure-salmon
-- [ ] Eukanuba Breed Specific Rottweiler (eukanuba breed specific rottweiler)
-- [ ] Ultima Petit Junior Poulet (ultima petit junior poulet)
+- [~] Eukanuba Breed Specific Rottweiler (eukanuba breed specific rottweiler) → fiche indexée (22/12)
+- [x] Ultima Petit Junior Poulet (ultima petit junior poulet) → avis-ultima-petit-junior-poulet
 - [ ] Royal Canin Golden Retriever Chiot (royal canin golden retriever chiot)
 - [ ] Pro Plan Adult Small & Mini (pro plan adult small & mini)
 - [ ] Orijen Chiot Grande Race (orijen chiot grande race)

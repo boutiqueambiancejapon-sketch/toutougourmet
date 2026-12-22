@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-ultima-petit-junior-poulet',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy Shih Tzu puppy about three months old (soft gold and white fluffy coat, short muzzle, round dark eyes, small floppy ears, tiny body) sitting calmly on a light wooden kitchen floor next to one small plain stainless steel bowl filled with very small brown puppy kibble, looking at the viewer with a gentle closed-mouth expression, in a bright warm kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, puppy and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-22 pour l'article avis-ultima-petit-junior-poulet.",
+  },
+  {
     id: 'art-chien-sterilise-changer-croquettes',
     group: 'articles',
     ratio: '3:2',

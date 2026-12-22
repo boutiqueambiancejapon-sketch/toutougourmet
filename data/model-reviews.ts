@@ -20,6 +20,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   'select gold|complete croquettes chien adulte medium poulet': '/chien/avis-marques/avis-select-gold-complete-adulte-medium-poulet',
   'select gold|complete croquettes chien senior maxi poulet': '/chien/avis-marques/avis-select-gold-complete-senior-maxi-poulet',
   'franklin pet food|croquettes dinde patate douce epinards': '/chien/avis-marques/avis-franklin-light-dinde-patate-douce-epinards',
+  'ultima|ultima petit junior avec du poulet': '/chien/avis-marques/avis-ultima-petit-junior-poulet',
 }
 
 /** Adresse du produit dans un classement : son avis s'il existe, sinon sa fiche. */
