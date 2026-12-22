@@ -632,3 +632,14 @@ File `docs/coherence-queue.md` vidée : 2 articles relus (huîtres : 2 correctio
 
 ## 2026-12-21 : article transactionnel de 7 h
 - Complété : `croquettes-light-ou-sterilise-chien` (guide d'achat, « croquettes light ou stérilisé », « croquette light pour chien »), premier sujet transactionnel du cluster actif. Cinq fiches Maxi Zoo lues le 21/12 (Royal Canin Light Weight Care et Sterilised en Medium et Mini, Pro Plan Light/Sterilised : notes, analyse, prix au kilo), bloc SourceCitable, `<Classement segment="sterilise" />`, outil scanner, Franklin Light en premier choix, couverture labrador. Liens ajoutés depuis `croquettes-chien-sterilise` et `croquettes-chien-surpoids`. Valeurs caloriques Royal Canin non citées (introuvables sur les pages françaises). `titres.py` : 0 titre hors règle.
+
+## 2026-12-21 : article informatif de 20 h
+- Complété : `croquettes-senior-quel-age` (guide pratique, « croquettes senior à partir de quel âge »), deuxième sujet informatif du cluster actif. Âges par gabarit avec races, signes qui justifient le changement, bloc SourceCitable « ration adulte ou senior » (outil de ration et calculateur d'âge : Yorkshire, Beagle, Labrador, Bouvier bernois, tous autour de 50 ans humains au passage), transition sur 7 jours, outils âge et scanner, couverture cavalier King Charles. Pas de classement en tête (consigne du plan) ; lien vers `meilleures-croquettes-chien-senior`, surpoids et arthrose.
+- À noter : l'outil d'âge (`lib/calculators.ts`) fait passer senior à 8 ans les petits et moyens chiens, les articles disent 9 à 10 ans pour un petit : écart à trancher un jour.
+
+## 2026-12-21 : article informatif de 20 h (passage de 0 h 15)
+- Complété : `chien-sterilise-changer-croquettes` (guide pratique, « chien stérilisé changer croquettes »), sujet informatif du cluster actif. Premier soir (demi-repas, mêmes croquettes), changement vers 10 à 15 jours ou transition avant l'opération, risque de surpoids concentré sur les 2 ans qui suivent (Lefebvre 2013), chiot stérilisé, bloc SourceCitable « ration avant et après stérilisation » (outil de ration : Shih Tzu, Beagle, Golden, Berger allemand), outils ration et scanner, Franklin en premier choix, couverture épagneul breton. Liens vers croquettes-chien-sterilise, light-ou-sterilise, quantite-croquettes-chiot, /meilleures-croquettes et /meilleures-croquettes/chiot.
+- « Croquettes pour petit chien : pourquoi une croquette plus petite ? » coché `[~]` : déjà couvert par `choisir-taille-croquettes-chien` et `meilleures-croquettes-petit-chien`. `titres.py` : 0 titre hors règle.
+
+## 2026-12-22 : migrations 0029 et 0030 passées (nuit)
+- `toutou-migrate` lancé à 1 h 20 (sauvegarde `/srv/toutou/backups/toutou-2026-12-22.dump`, aucun déploiement en cours, 0 page vue humaine dans les 10 minutes précédentes). Tables créées dans `app` : `birthday_message`, `dog_birthday`, `guide_send`. Accueil et `/mon-chien` en 200 après coup.
