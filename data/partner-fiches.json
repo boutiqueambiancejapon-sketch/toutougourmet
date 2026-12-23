@@ -955,5 +955,22 @@
    "phosphore": null
   },
   "kcal100g": 389
+ },
+ {
+  "brand": "Franklin Pet Food",
+  "product": "Pâtée chiot Dinde, truite, carotte",
+  "url": "https://franklinpetfood.com/products/patee-chiot",
+  "type": "humide",
+  "composition": "Dinde 60 %, eau, truite 10%, carotte 3 %, farine de pois 2 %, huile de saumon 1 %, lignocellulose 0,7 %, carbonate de calcium 0,3 %, mannan-oligosaccharides (prébiotiques) 300mg/kg, sulfate de chondroïtine 0,02 %, sulfate de glucosamine 0,02 %, fructo-oligosaccharides (prébiotiques) 100mg/kg.",
+  "constituants": {
+   "proteines": 9.0,
+   "matieresGrasses": 8.5,
+   "cendres": 2.2,
+   "cellulose": 0.8,
+   "humidite": 77.0,
+   "calcium": 0.3,
+   "phosphore": 0.2
+  },
+  "kcal100g": 115.5
  }
 ]
