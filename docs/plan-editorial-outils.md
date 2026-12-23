@@ -132,7 +132,7 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [x] Real Nature Wilderness Adulte Pure Salmon (real nature wilderness adulte pure salmon) → avis-real-nature-wilderness-pure-salmon
 - [~] Eukanuba Breed Specific Rottweiler (eukanuba breed specific rottweiler) → fiche indexée (22/12)
 - [x] Ultima Petit Junior Poulet (ultima petit junior poulet) → avis-ultima-petit-junior-poulet
-- [ ] Royal Canin Golden Retriever Chiot (royal canin golden retriever chiot)
+- [x] Royal Canin Golden Retriever Chiot (royal canin golden retriever chiot) → avis-royal-canin-golden-retriever-chiot
 - [ ] Pro Plan Adult Small & Mini (pro plan adult small & mini)
 - [ ] Orijen Chiot Grande Race (orijen chiot grande race)
 - [ ] Acana Adult Dog (acana adult dog)

@@ -160,6 +160,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'croquettes-grand-chien': 'art-croquettes-grand-chien',
   'avis-ultima-petit-junior-poulet': 'art-avis-ultima-petit-junior-poulet',
+  'avis-royal-canin-golden-retriever-chiot': 'art-avis-royal-canin-golden-retriever-chiot',
   'chien-sterilise-changer-croquettes': 'art-chien-sterilise-changer-croquettes',
   'croquettes-senior-quel-age': 'art-croquettes-senior-quel-age',
   'quantite-croquettes-chiot': 'art-quantite-croquettes-chiot',
