@@ -46,7 +46,7 @@ export const AUTHORS: Record<string, Author> = {
       },
     ],
     url: '/auteurs/mathias-c',
-    linkedin: 'https://www.linkedin.com/in/mathiascetani/',
+    // LinkedIn retiré le 23/12/2026 (propriétaire : trop d'empreinte, son nom renvoyait vers le réseau de sites).
     knowsAbout: [
       'alimentation chien',
       'nutrition canine',
