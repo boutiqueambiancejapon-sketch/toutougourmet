@@ -23,7 +23,8 @@ Règle du propriétaire du 20/12/2026 (cluster par cluster). Pilier, filles, dou
 - [~] Croquettes pour petit chien : pourquoi une croquette plus petite ? (croquette pour petit chien 390/mois) → vérifier `choisir-taille-croquettes-chien` d'abord ; relie `meilleures-croquettes-petit-chien` → déjà couvert par choisir-taille-croquettes-chien et meilleures-croquettes-petit-chien (21/12)
 - [x] Mon chien est stérilisé : faut-il changer ses croquettes tout de suite ? (chien stérilisé changer croquettes) → relie `croquettes-chien-sterilise`, outil `ration` → chien-sterilise-changer-croquettes
 - [x] Croquettes grand chien : ce qui change pour les articulations et l'estomac (croquettes grand chien) → relie `/meilleures-croquettes/grand-chien` ; jamais de dose de médicament → croquettes-grand-chien
-- [ ] Croquettes sans céréales pour chiot : bonne idée ? (croquettes sans céréales pour chiot 260/mois) → vérifier `croquettes-sans-cereales-chien` ; si une section suffit, `[~]` et la signaler à optimiser
+- [~] Croquettes sans céréales pour chiot : bonne idée ? (croquettes sans céréales pour chiot 260/mois) → vérifier `croquettes-sans-cereales-chien` ; si une section suffit, `[~]` et la signaler à optimiser → section à ajouter dans croquettes-sans-cereales-chien (docs/clusters.md : « section, pas une page »), à optimiser (24/12)
+- [x] Croquettes pour chien moyen : lesquelles et combien par jour ? (croquettes chien moyen, croquettes chien taille moyenne) → sujet ajouté le 24/12, profil sans article d'information → croquettes-chien-moyen
 
 Liste vide : prendre une question de `milo-sujets.txt` ou `gsc-longues.txt` qui parle de croquettes selon le profil du chien ; sinon le sujet suivant du même type ailleurs dans ce fichier, et le dire dans le compte rendu.
 

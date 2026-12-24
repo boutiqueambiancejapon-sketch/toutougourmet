@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'croquettes-chien-moyen': 'art-croquettes-chien-moyen',
   'avis-eukanuba-west-highland': 'art-avis-eukanuba-west-highland',
   'croquettes-grand-chien': 'art-croquettes-grand-chien',
   'avis-ultima-petit-junior-poulet': 'art-avis-ultima-petit-junior-poulet',
