@@ -5,6 +5,7 @@ import { ficheIndexeePath, parCle, type FicheIndexee } from '@/lib/scanner/fiche
 
 export const MODEL_REVIEWS: Record<string, string> = {
   'dog chef|croquettes au canard frais': '/chien/avis-marques/avis-dog-chef-croquettes-canard-frais',
+  'eukanuba|breed specific west highland white terrier': '/chien/avis-marques/avis-eukanuba-west-highland',
   'eukanuba|croquettes chien breed specific berger allemand adulte': '/chien/avis-marques/avis-eukanuba-berger-allemand',
   'edgard & cooper|barquette chien adulte dinde poulet': '/chien/avis-marques/avis-edgard-cooper-barquette',
   "nature's variety|healthy grain mini poulet": '/chien/avis-marques/avis-natures-variety-healthy-grains-mini',

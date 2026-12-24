@@ -133,12 +133,12 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Eukanuba Breed Specific Rottweiler (eukanuba breed specific rottweiler) → fiche indexée (22/12)
 - [x] Ultima Petit Junior Poulet (ultima petit junior poulet) → avis-ultima-petit-junior-poulet
 - [x] Royal Canin Golden Retriever Chiot (royal canin golden retriever chiot) → avis-royal-canin-golden-retriever-chiot
-- [ ] Pro Plan Adult Small & Mini (pro plan adult small & mini)
-- [ ] Orijen Chiot Grande Race (orijen chiot grande race)
+- [~] Pro Plan Adult Small & Mini (pro plan adult small & mini) → fiche indexée (purina-pro-plan-small-mini-adult-everyday)
+- [~] Orijen Chiot Grande Race (orijen chiot grande race) → fiche indexée (orijen-puppy-large)
 - [ ] Acana Adult Dog (acana adult dog)
-- [ ] Hill's Chiot Grande Race Poulet (hill's chiot grande race poulet)
+- [~] Hill's Chiot Grande Race Poulet (hill's chiot grande race poulet) → fiche indexée (hills-chiot-de-grande-race-science-plan-au-poulet)
 - [ ] Real Nature Wilderness Fresh Meat Beef (real nature wilderness fresh meat beef)
-- [ ] Eukanuba Breed Specific West Highland (eukanuba breed specific west highland)
+- [x] Eukanuba Breed Specific West Highland (eukanuba breed specific west highland) → avis-eukanuba-west-highland
 - [ ] Royal Canin Maxi Adulte (royal canin maxi adulte)
 - [ ] Pro Plan Adulte Large Athletic Sensitive (pro plan adulte large athletic sensitive)
 - [ ] Orijen Regional Red (orijen regional red)
