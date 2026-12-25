@@ -140,7 +140,7 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Hill's Chiot Grande Race Poulet (hill's chiot grande race poulet) → fiche indexée (hills-chiot-de-grande-race-science-plan-au-poulet)
 - [ ] Real Nature Wilderness Fresh Meat Beef (real nature wilderness fresh meat beef)
 - [x] Eukanuba Breed Specific West Highland (eukanuba breed specific west highland) → avis-eukanuba-west-highland
-- [ ] Royal Canin Maxi Adulte (royal canin maxi adulte)
+- [x] Royal Canin Maxi Adulte (royal canin maxi adulte) → avis-royal-canin-maxi-adulte
 - [ ] Pro Plan Adulte Large Athletic Sensitive (pro plan adulte large athletic sensitive)
 - [ ] Orijen Regional Red (orijen regional red)
 - [ ] Acana Adult Small Breed (acana adult small breed)
