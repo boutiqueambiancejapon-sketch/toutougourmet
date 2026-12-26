@@ -161,6 +161,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'croquettes-chien-moyen': 'art-croquettes-chien-moyen',
   'avis-eukanuba-west-highland': 'art-avis-eukanuba-west-highland',
   'avis-royal-canin-maxi-adulte': 'art-avis-royal-canin-maxi-adulte',
+  'avis-acana-adult-small-breed': 'art-avis-acana-adult-small-breed',
   'croquettes-grand-chien': 'art-croquettes-grand-chien',
   'avis-ultima-petit-junior-poulet': 'art-avis-ultima-petit-junior-poulet',
   'avis-royal-canin-golden-retriever-chiot': 'art-avis-royal-canin-golden-retriever-chiot',

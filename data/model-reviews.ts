@@ -4,6 +4,7 @@ import { ficheIndexeePath, parCle, type FicheIndexee } from '@/lib/scanner/fiche
 // que vers la fiche. Clé : recipeKey(marque, produit) de lib/scanner/rankings.ts. À compléter à chaque avis de modèle.
 
 export const MODEL_REVIEWS: Record<string, string> = {
+  'acana|acana adult small breed': '/chien/avis-marques/avis-acana-adult-small-breed',
   'dog chef|croquettes au canard frais': '/chien/avis-marques/avis-dog-chef-croquettes-canard-frais',
   'eukanuba|breed specific west highland white terrier': '/chien/avis-marques/avis-eukanuba-west-highland',
   'eukanuba|croquettes chien breed specific berger allemand adulte': '/chien/avis-marques/avis-eukanuba-berger-allemand',

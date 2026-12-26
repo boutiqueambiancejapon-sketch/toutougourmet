@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-acana-adult-small-breed',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult smooth-haired miniature Dachshund (teckel nain: short glossy red coat, long low body, short legs, long floppy ears, dark brown eyes) lying calmly on a light wooden kitchen floor beside one plain small stainless steel bowl filled with small brown kibble, looking at the viewer with a gentle closed-mouth expression, in a bright kitchen with soft daylight. Mouth closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-26 pour l'article avis-acana-adult-small-breed.",
+  },
+  {
     id: 'art-avis-royal-canin-maxi-adulte',
     group: 'articles',
     ratio: '3:2',

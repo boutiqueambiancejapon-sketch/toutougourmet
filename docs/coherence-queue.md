@@ -1933,3 +1933,4 @@
 - [ ] `avis-eukanuba-west-highland` · nouvel article 2026-12-24
 - [ ] `croquettes-chien-moyen` · nouvel article 2026-12-24
 - [ ] `avis-royal-canin-maxi-adulte` · nouvel article 2026-12-25
+- [ ] `avis-acana-adult-small-breed` · nouvel article 2026-12-26
