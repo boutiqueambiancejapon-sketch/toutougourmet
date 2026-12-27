@@ -1935,3 +1935,4 @@
 - [ ] `avis-royal-canin-maxi-adulte` · nouvel article 2026-12-25
 - [ ] `avis-acana-adult-small-breed` · nouvel article 2026-12-26
 - [ ] `chien-peut-manger-quinoa` · nouvel article 2026-12-26
+- [ ] `avis-royal-canin-medium-starter` · nouvel article 2026-12-27

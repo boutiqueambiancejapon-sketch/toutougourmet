@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-royal-canin-medium-starter',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult female English Springer Spaniel (liver and white coat with ticking, long feathered floppy ears, gentle brown eyes) lying calmly on a soft light grey blanket on a light wooden floor, with three sleeping six-week-old English Springer Spaniel puppies (liver and white) curled against her belly, and one plain small stainless steel bowl of small brown kibble softened with a little water placed in front of her, the mother looking at the viewer with a soft closed-mouth expression, bright room with soft daylight. Mouths closed. No humans, no packaging, no bag, no logo, no brand name, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, mother dog, puppies and bowl filling the whole width, no empty band. Photographic dogs with no drawn lines at all on their bodies, no outline, no contour strokes on the dogs or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-27 pour l'article avis-royal-canin-medium-starter.",
+  },
+  {
     id: 'art-chien-peut-manger-quinoa',
     group: 'articles',
     ratio: '3:2',
