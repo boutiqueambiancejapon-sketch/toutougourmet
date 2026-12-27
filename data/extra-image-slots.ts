@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-a-bu-alcool-urgence',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Whippet (short smooth fawn and white coat, slender build, folded rose ears, gentle dark eyes) lying calmly on a soft cream rug in a living room on New Year's Eve, looking at the viewer, with a low wooden side table behind it holding one closed green champagne bottle and two empty champagne flutes placed well out of the dog's reach, a few gold paper streamers on the floor, warm soft evening light. Mouth closed. No humans, no label, no logo, no writing, no numbers.",
+    composition:
+      "Full frame, subject edge to edge, dog and side table filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the bottle or the glasses. Exactly 8 small confetti, only in the corners, one small orange star, no text, no numbers, no humans.",
+    decorations: ['confetti', 'sparkle'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-27 pour l'article chien-a-bu-alcool-urgence.",
+  },
+  {
     id: 'art-avis-royal-canin-medium-starter',
     group: 'articles',
     ratio: '3:2',
