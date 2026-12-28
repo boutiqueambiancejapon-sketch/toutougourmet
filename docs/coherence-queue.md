@@ -1937,3 +1937,4 @@
 - [ ] `chien-peut-manger-quinoa` · nouvel article 2026-12-26
 - [ ] `avis-royal-canin-medium-starter` · nouvel article 2026-12-27
 - [ ] `chien-a-bu-alcool-urgence` · nouvel article 2026-12-27
+- [ ] `avis-pro-plan-large-athletic-puppy-sensitive-digestion` · nouvel article 2026-12-28

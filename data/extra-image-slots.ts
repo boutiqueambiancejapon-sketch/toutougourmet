@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-pro-plan-large-athletic-puppy-sensitive-digestion',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy Belgian Malinois puppy about five months old (short fawn coat with black mask and black-tipped ears, ears half erect, long athletic legs, gentle brown eyes) sitting calmly on a light wooden kitchen floor next to a simple pale blue ceramic bowl filled with brown dry kibble, looking at the viewer, soft morning daylight from a window. Mouth closed. No bag, no package, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, puppy and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-28 pour l'article avis-pro-plan-large-athletic-puppy-sensitive-digestion.",
+  },
+  {
     id: 'art-chien-a-bu-alcool-urgence',
     group: 'articles',
     ratio: '3:2',
