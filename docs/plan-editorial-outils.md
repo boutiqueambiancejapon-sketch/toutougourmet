@@ -495,8 +495,8 @@ Sujets tirés de `docs/arbo-race.md` (19/12/2026). Une question par article, lie
 - [~] Taux de protéines idéal dans les croquettes pour chien → proteines-chien-besoins-qualite
 - [~] « Sous-produits animaux » sur l'étiquette : ce que ça veut dire → comprendre-etiquette-croquettes-chien (section sous-produits)
 - [x] Croquettes premium ou supermarché : la différence sur l'étiquette → croquettes-premium-ou-supermarche
-- [ ] Friandises pour chien : lesquelles éviter au rayon (sucre, glycérine, colorants)
-- [ ] Os à mâcher pour chien : peau de buffle, corne, bois de cerf, lesquels choisir
+- [~] Friandises pour chien : lesquelles éviter au rayon (sucre, glycérine, colorants) → friandises-naturelles-chien-guide (sections « Pourquoi choisir des friandises naturelles » et « Quelles friandises éviter absolument ? », 28/12)
+- [x] Os à mâcher pour chien : peau de buffle, corne, bois de cerf, lesquels choisir → os-a-macher-chien
 - [ ] Bâtonnets à mâcher et dentaires : utiles ou pas
 - [ ] Pâtée pour chien : comment lire l'étiquette et comparer avec des croquettes
 

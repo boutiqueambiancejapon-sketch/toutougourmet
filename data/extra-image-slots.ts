@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-os-a-macher-chien',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Golden Retriever (golden wavy coat, feathered ears, gentle dark brown eyes) lying on a light wooden living-room floor, holding a natural deer antler chew between its front paws and gnawing gently on it, eyes half closed with contentment. Next to it on the floor lie a short olive wood chew stick and a dried beef chew. Soft afternoon daylight. No package, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and chews filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the chews. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-28 pour l'article os-a-macher-chien.",
+  },
+  {
     id: 'art-avis-pro-plan-large-athletic-puppy-sensitive-digestion',
     group: 'articles',
     ratio: '3:2',
