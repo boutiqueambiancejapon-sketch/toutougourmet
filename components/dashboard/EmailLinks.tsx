@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TOOL_STEPS, TOOL_STEP_LABEL } from '@/lib/emails/account-tools'
 import { OFFER_STEPS, STEP_LABEL, WELCOME_STEPS } from '@/lib/emails/welcome-sequence'
 
 // @cdc e-mails — liens de l’onglet « E-mails » du tableau de bord : liens vers les aperçus privés.
@@ -8,6 +9,7 @@ const LINKS = [
   ...WELCOME_STEPS.map((step) => ({ href: `/tableau-de-bord/emails/suite/${step}`, title: `Suite, ${STEP_LABEL[step].charAt(0).toLowerCase()}${STEP_LABEL[step].slice(1)}`, note: OFFER_STEPS.includes(step) ? 'Offre partenaire.' : 'Information, puis les marques à acheter.' })),
   { href: '/tableau-de-bord/emails/relances/chien-j1', title: 'Rappel, jour 1 : ajouter son chien', note: 'À valider. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' },
   { href: '/tableau-de-bord/emails/relances/chien-j4', title: 'Rappel, jour 4 : ajouter son chien', note: 'À valider. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' },
+  ...TOOL_STEPS.map((step) => ({ href: `/tableau-de-bord/emails/relances/${step}`, title: TOOL_STEP_LABEL[step], note: 'Compte avec chien, outil encore inutilisé. Ne part pas tant que ACCOUNT_REMINDERS_ENABLED n’est pas posée.' })),
   { href: '/tableau-de-bord/emails/lettre', title: 'Lettre mensuelle', note: 'Prochaine lettre, envois programmés et annulation.' },
   { href: '/tableau-de-bord/emails/hebdo', title: 'Résumé hebdomadaire', note: 'Chiffres de la semaine, envoyés au propriétaire chaque lundi à 8 h 40.' },
 ]

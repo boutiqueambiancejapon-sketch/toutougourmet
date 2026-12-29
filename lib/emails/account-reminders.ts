@@ -1,6 +1,7 @@
 import { signupHref } from '@/lib/signup-places'
 import { button, image, paragraph, renderEmail, siteUrl, smallPrint, type RenderedEmail } from './layout'
 import { SUITE_REASON, partnerNote } from './suite/common'
+import { TOOL_DAY, TOOL_STEPS, TOOL_STEP_LABEL, toolEmail, type ToolStep } from './account-tools'
 
 // @cdc e-mails — rappels de compte (chien-j1 et chien-j4 actifs avec ACCOUNT_REMINDERS_ENABLED=1, compte-j4 toujours), voix de Milo
 // (validée par le propriétaire le 2026-11-04) : compte-j4 invite un inscrit sans compte à en créer un,
@@ -8,16 +9,20 @@ import { SUITE_REASON, partnerNote } from './suite/common'
 // vérifiées dans le code : ration préremplie (RationCalculator), fiche de garde par chien
 // (/compte/chien/[id]/garde), alerte allergies du scanner (AllergyAlert). Aucun lien partenaire.
 
-export const REMINDER_STEPS = ['compte-j4', 'chien-j1', 'chien-j4'] as const
+// outils-j3 à outils-j35 (lib/emails/account-tools.ts) : comptes avec chien, outil encore inutilisé.
+export const REMINDER_STEPS = ['compte-j4', 'chien-j1', 'chien-j4', ...TOOL_STEPS] as const
 export type ReminderStep = (typeof REMINDER_STEPS)[number]
 
-/** Jour d'envoi : depuis l'inscription à la lettre (compte-j4), depuis la création du compte (chien). */
-export const REMINDER_DAY: Record<ReminderStep, number> = { 'compte-j4': 4, 'chien-j1': 1, 'chien-j4': 4 }
+export const isToolStep = (step: string): step is ToolStep => (TOOL_STEPS as readonly string[]).includes(step)
+
+/** Jour d'envoi : depuis l'inscription à la lettre (compte-j4), la création du compte (chien), le premier chien (outils). */
+export const REMINDER_DAY: Record<ReminderStep, number> = { 'compte-j4': 4, 'chien-j1': 1, 'chien-j4': 4, ...TOOL_DAY }
 
 export const REMINDER_LABEL: Record<ReminderStep, string> = {
   'compte-j4': 'Jour 4 : créer un compte',
   'chien-j1': 'Jour 1 : ajouter son chien',
   'chien-j4': 'Jour 4 : ajouter son chien',
+  ...TOOL_STEP_LABEL,
 }
 
 export function accountRemindersEnabled(): boolean {
@@ -87,6 +92,7 @@ export function lastDogReminderEmail(unsubscribeUrl: string): RenderedEmail {
 }
 
 export function reminderEmail(step: ReminderStep, unsubscribeUrl: string): RenderedEmail {
+  if (isToolStep(step)) return toolEmail(step, unsubscribeUrl)
   if (step === 'compte-j4') return accountInviteEmail(unsubscribeUrl)
   if (step === 'chien-j1') return addDogEmail(unsubscribeUrl)
   return lastDogReminderEmail(unsubscribeUrl)

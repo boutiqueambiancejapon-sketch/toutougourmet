@@ -322,3 +322,12 @@ ALTER TABLE analytics.welcome_sends DROP CONSTRAINT IF EXISTS welcome_sends_step
 ALTER TABLE analytics.welcome_sends ADD CONSTRAINT welcome_sends_step_check
   CHECK (step IN ('j2', 'j5', 'j10', 'compte-j4', 'chien-j1', 'chien-j4', 'confirmation-rappel',
     'm0', 'm2', 'm5', 'm9', 'm14', 'm18', 'm28', 'm38', 'm48', 'm58', 'm68', 'm78', 'm88', 'service-optin'));
+
+-- E-mails « outils » du 29/12/2026 (lib/emails/account-tools.ts) : comptes avec chien, un outil par
+-- e-mail. À appliquer avant de laisser partir ces étapes : sans elles, la réservation échoue et
+-- l'envoi est seulement reporté (aucun e-mail ne part sans trace).
+ALTER TABLE analytics.welcome_sends DROP CONSTRAINT IF EXISTS welcome_sends_step_check;
+ALTER TABLE analytics.welcome_sends ADD CONSTRAINT welcome_sends_step_check
+  CHECK (step IN ('j2', 'j5', 'j10', 'compte-j4', 'chien-j1', 'chien-j4', 'confirmation-rappel',
+    'm0', 'm2', 'm5', 'm9', 'm14', 'm18', 'm28', 'm38', 'm48', 'm58', 'm68', 'm78', 'm88', 'service-optin',
+    'outils-j3', 'outils-j10', 'outils-j21', 'outils-j35'));

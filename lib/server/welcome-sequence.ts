@@ -1,5 +1,6 @@
 import type { Pool } from 'pg'
 import { REMINDER_DAY, type ReminderStep } from '@/lib/emails/account-reminders'
+import { TOOL_OF, TOOL_STEPS, type AccountTool } from '@/lib/emails/account-tools'
 import { CAPPED_KINDS } from '@/lib/emails/email-kinds'
 import { addDays, parisDate } from '@/lib/emails/schedule'
 import { NEW_FLOW_FROM, STEP_DAY, SUITE_RELAUNCH, WELCOME_STEPS, type WelcomeStep } from '@/lib/emails/welcome-sequence'
@@ -13,7 +14,8 @@ export { emailHash } from './email-hash'
 // Calendrier d'une adresse (stepForAddress), stratégie du 20/12/2026 : suite m0 à m88 comptée depuis
 // l'inscription, ou depuis SUITE_RELAUNCH pour un contact inscrit avant NEW_FLOW_FROM (il reçoit
 // alors m0 « On a tout refait ») ; m14 (créer un compte) sauté si l'adresse a un compte. Compte
-// confirmé sans chien : J1 et J4 (rappels). Un seul e-mail par jour et par adresse.
+// confirmé sans chien : J1 et J4 (rappels). Compte confirmé avec chien : outils-j3 à outils-j35, comptés
+// depuis le premier chien, chacun sauté si son outil a déjà servi. Un seul e-mail par jour et par adresse.
 
 export type SequenceStep = WelcomeStep | ReminderStep
 
@@ -59,6 +61,10 @@ export interface AccountFacts {
   createdAt: string
   verified: boolean
   hasDog: boolean
+  /** Création du premier chien (ISO 8601), point de départ des e-mails « outils » */
+  firstDogAt?: string | null
+  /** Outils qui ont déjà servi : leur e-mail ne part pas */
+  toolsUsed?: ReadonlySet<AccountTool>
 }
 
 export interface AddressFacts {
@@ -79,6 +85,12 @@ export interface PlanOptions {
 }
 
 const DOG_STEPS = ['chien-j1', 'chien-j4'] as const
+
+/** E-mails « outils » encore possibles pour ce compte : chien présent, outil pas encore utilisé. */
+function toolSteps(account: AccountFacts | null, start: string): { steps: readonly SequenceStep[]; base: string } | null {
+  if (!account?.verified || !account.hasDog || !account.firstDogAt || !afterStart(account.createdAt, start)) return null
+  return { steps: TOOL_STEPS.filter((s) => !account.toolsUsed?.has(TOOL_OF[s])), base: account.firstDogAt }
+}
 
 /** Inscrit avant le nouveau flux : il repart au jour 0 le jour de la relance. */
 export const isLegacyContact = (createdAt: string): boolean => parisDate(new Date(createdAt)) < NEW_FLOW_FROM
@@ -105,6 +117,11 @@ export function stepForAddress(facts: AddressFacts, { today, start, reminders }:
     const step = dueStep(daysSince(account.createdAt, today), sent, DOG_STEPS)
     if (step) return step
   }
+  const tools = reminders ? toolSteps(account, start) : null
+  if (tools) {
+    const step = dueStep(daysSince(tools.base, today), sent, tools.steps)
+    if (step) return step
+  }
   if (!contact || !afterStart(suiteBase(contact.createdAt), start)) return null
   // Propriétaire, 20/12/2026 : pas de relance des anciens inscrits, la nouvelle suite démarre seulement pour les nouveaux contacts (comparaison).
   if (isLegacyContact(contact.createdAt)) return null
@@ -126,9 +143,11 @@ export function nextStepFor(facts: AddressFacts, { today, start, reminders }: Pl
   const { contact, account, sent } = facts
   if (facts.optedOut || contact?.blacklisted) return null
   const dog = reminders && account?.verified && !account.hasDog && afterStart(account.createdAt, start) ? upcoming(DOG_STEPS, account.createdAt, sent, today) : null
+  const tools = reminders ? toolSteps(account, start) : null
+  const tool = tools ? upcoming(tools.steps, tools.base, sent, today) : null
   const suite = contact && afterStart(suiteBase(contact.createdAt), start) ? upcoming(suiteSteps(contact, account), suiteBase(contact.createdAt), sent, today) : null
-  if (dog && suite) return dog.inDays <= suite.inDays ? dog : suite
-  return dog ?? suite
+  const options = [dog ?? tool, suite].filter((o): o is { step: SequenceStep; inDays: number } => o !== null)
+  return options.reduce<{ step: SequenceStep; inDays: number } | null>((best, o) => (!best || o.inDays < best.inDays ? o : best), null)
 }
 
 /** Vrai si le contact s'est inscrit le jour de départ ou après (`start` : AAAA-MM-JJ, Paris). */
@@ -185,12 +204,35 @@ export function fakeContacts(today: string, start: string): SequenceContact[] {
   return contacts
 }
 
+type AccountRow = { email: string; created_at: Date; email_verified: boolean; first_dog_at: Date | null } & Record<AccountTool, boolean>
+
+// Outils déjà servis, sur les chiens du compte. Pesée : une ligne saisie après la création du chien
+// (le formulaire de création écrit déjà le premier poids). Anniversaire : page ouverte (ligne créée).
+const TOOL_USED_SQL = `
+  EXISTS (SELECT 1 FROM app.dog_reminder r JOIN app.dog d ON d.id = r.dog_id WHERE d.user_id = u.id) AS rappels,
+  EXISTS (SELECT 1 FROM app.weight_log w JOIN app.dog d ON d.id = w.dog_id WHERE d.user_id = u.id AND w.created_at > d.created_at + interval '1 minute') AS poids,
+  EXISTS (SELECT 1 FROM app.dog_birthday b JOIN app.dog d ON d.id = b.dog_id WHERE d.user_id = u.id) AS anniversaire,
+  EXISTS (SELECT 1 FROM app.dog_log l JOIN app.dog d ON d.id = l.dog_id WHERE d.user_id = u.id) AS carnet`
+
+const TOOLS: readonly AccountTool[] = ['rappels', 'poids', 'anniversaire', 'carnet']
+
 /** Comptes du site, adresse en minuscules. */
 export async function fetchAccounts(pool: Pool): Promise<Map<string, AccountFacts>> {
-  const { rows } = await pool.query<{ email: string; created_at: Date; email_verified: boolean; has_dog: boolean }>(
-    `SELECT u.email, u.created_at, u.email_verified, EXISTS (SELECT 1 FROM app.dog d WHERE d.user_id = u.id) AS has_dog FROM app."user" u`,
+  const { rows } = await pool.query<AccountRow>(
+    `SELECT u.email, u.created_at, u.email_verified, (SELECT min(d.created_at) FROM app.dog d WHERE d.user_id = u.id) AS first_dog_at, ${TOOL_USED_SQL} FROM app."user" u`,
   )
-  return new Map(rows.map((r) => [r.email.trim().toLowerCase(), { createdAt: r.created_at.toISOString(), verified: r.email_verified, hasDog: r.has_dog }]))
+  return new Map(
+    rows.map((r) => [
+      r.email.trim().toLowerCase(),
+      {
+        createdAt: r.created_at.toISOString(),
+        verified: r.email_verified,
+        hasDog: r.first_dog_at !== null,
+        firstDogAt: r.first_dog_at?.toISOString() ?? null,
+        toolsUsed: new Set(TOOLS.filter((t) => r[t])),
+      },
+    ]),
+  )
 }
 
 /**

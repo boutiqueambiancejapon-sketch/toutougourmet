@@ -1,12 +1,13 @@
 // Suite de bienvenue (stratégie du 20/12/2026) : chaque jour, envoie à chaque adresse de la liste
 // l'étape due (m0 à m88, lib/emails/welcome-sequence.ts), une seule fois par étape et par adresse.
 // Les inscrits d'avant le 21/12/2026 repartent au jour 0 le 22/12 avec « On a tout refait ». Compte
-// confirmé sans chien : J1 et J4 ajouter son chien (rappels). Tâche quotidienne :
+// confirmé sans chien : J1 et J4 ajouter son chien (rappels). Compte confirmé avec chien : outils-j3,
+// j10, j21, j35 (rappels santé, poids, anniversaire, carnet), seulement si l'outil n'a pas servi. Tâche quotidienne :
 // deploy/toutou-welcome.timer (10 h 17, heure de Paris).
 //
 // Garde-fous :
 //   - rien ne part sans WELCOME_EMAIL_ENABLED=1 ni WELCOME_SEQUENCE_START=AAAA-MM-JJ (vide = rien) ;
-//   - les 2 rappels « chien » ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 ;
+//   - les 2 rappels « chien » et les 4 e-mails « outils » ne partent pas sans ACCOUNT_REMINDERS_ENABLED=1 ;
 //   - suite : seulement les contacts de la liste (accord donné), jamais un compte hors liste ;
 //   - trace par étape dans analytics.welcome_sends (empreinte HMAC, jamais l'adresse), posée
 //     avant l'envoi, retirée si l'envoi échoue ;
@@ -119,7 +120,7 @@ async function main(): Promise<void> {
       }
       try {
         // Compte hors de la liste : Brevo seul sait s'il s'est désinscrit d'une campagne.
-        if (p.step.startsWith('chien-') && !fake && (await brevoOptedOut(p.email))) {
+        if ((p.step.startsWith('chien-') || p.step.startsWith('outils-')) && !fake && (await brevoOptedOut(p.email))) {
           counts.unsubscribed++
           continue
         }
