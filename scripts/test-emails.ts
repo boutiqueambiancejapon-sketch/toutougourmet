@@ -14,6 +14,7 @@ import { serviceOptInEmail } from '../lib/emails/suite/relance'
 import { buildOptInUrl, verifyOptInToken } from '../lib/emails/optin'
 import { afterStart, capOnePerDay, daysSince, dueStep, emailHash, sequenceStart, stepForAddress, type AddressFacts, type SequenceStep } from '../lib/server/welcome-sequence'
 import { REMINDER_STEPS, reminderEmail } from '../lib/emails/account-reminders'
+import { TOOL_STEPS, type AccountTool } from '../lib/emails/account-tools'
 import { buildTrackingRows, filterTracking, UNKNOWN_ADDRESS } from '../lib/dashboard/email-tracking'
 import { flushEmailLog } from '../lib/server/email-log'
 import { sendTransactionalEmail } from '../lib/server/mailer'
@@ -257,6 +258,29 @@ test('compte sans chien : J1 et J4, adresse confirmée, puis plus rien', () => {
   assert.equal(on(8, facts({ account })), null)
   assert.equal(on(1, facts({ account: { ...account, verified: false } })), null)
   assert.equal(on(1, facts({ account: { ...account, createdAt: '2026-10-20T10:00:00Z' } })), null)
+})
+
+test('compte avec chien : outils j3, j10, j21, j35 comptés depuis le premier chien, outil déjà servi sauté', () => {
+  const unsub = buildUnsubscribeUrl('marie@example.com', SECRET)
+  const account = { createdAt: SIGNUP, verified: true, hasDog: true, firstDogAt: SIGNUP, toolsUsed: new Set<AccountTool>() }
+  assert.equal(on(2, facts({ account })), null)
+  assert.equal(on(3, facts({ account })), 'outils-j3')
+  assert.equal(on(10, facts({ account, sent: sent('outils-j3') })), 'outils-j10')
+  assert.equal(on(21, facts({ account, sent: sent('outils-j3', 'outils-j10') })), 'outils-j21')
+  assert.equal(on(35, facts({ account, sent: sent('outils-j21') })), 'outils-j35')
+  assert.equal(on(39, facts({ account, sent: sent('outils-j21') })), null, 'au-delà du délai de grâce')
+  assert.equal(on(3, facts({ account: { ...account, toolsUsed: new Set<AccountTool>(['rappels']) } })), null, 'rappel déjà noté')
+  assert.equal(on(10, facts({ account: { ...account, toolsUsed: new Set<AccountTool>(['poids']) } })), null, 'pesée déjà faite')
+  assert.equal(on(3, facts({ account }), false), null, 'ACCOUNT_REMINDERS_ENABLED coupé')
+  assert.equal(on(3, facts({ account: { ...account, verified: false } })), null)
+  assert.equal(on(3, facts({ account: { ...account, createdAt: '2026-10-20T10:00:00Z', firstDogAt: onDay(0) } })), null, 'compte d’avant le départ')
+  assert.equal(on(4, facts({ account: { ...account, firstDogAt: onDay(1) } })), 'outils-j3', 'chien ajouté le lendemain')
+  assert.equal(on(3, facts({ contact, account, sent: sent('m2') })), 'outils-j3', 'un seul e-mail : l’outil passe avant la suite')
+  for (const step of TOOL_STEPS) {
+    const mail = reminderEmail(step, unsub)
+    assert.ok(mail.html.includes(`${SITE}/compte/outil/`), `${step} : lien vers l’outil`)
+    assert.doesNotMatch(`${mail.subject} ${mail.text}`, /—|(^|[\s«(])[Cc]e qu(i|e) /, `${step} : boileau`)
+  }
 })
 
 test('désinscrit exclu : notre lien, liste Brevo, même pour un compte hors liste', () => {

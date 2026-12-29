@@ -322,3 +322,10 @@ Plus tard : Premium (vers 300 comptes actifs, CGV d'abord), espace vétérinaire
 ### Déjà fait le 19/12
 - Menu ordinateur sans « Marques », chevauchement grand écran corrigé.
 - Titres Google de la boutique sans compteur (question + prix réel au kilo).
+
+## Usage des outils du compte (branche `feat/usage-compte-20261229`, 29/12/2026)
+Constat : 35 comptes, 31 chiens, 4 rappels santé (aucun vaccin), 1 anniversaire.
+1. Tableau de bord : `/tableau-de-bord/conversions/usage-compte` (12 semaines, totaux, % des comptes avec chien par outil), comptes de test exclus.
+2. Compte : bloc « Son prochain vaccin ? » puis antiparasitaire sur l'accueil du chien juste après sa création (date du maître, jamais de calendrier).
+3. E-mails outils-j3 (rappels santé), outils-j10 (pesée), outils-j21 (anniversaire), outils-j35 (carnet) : comptes avec chien, outil encore inutilisé, mêmes garde-fous que chien-j1/j4 ; aperçus dans le tableau de bord.
+4. tsc, lint, build, `--dry` ; branche poussée sans fusion ni mise en ligne.

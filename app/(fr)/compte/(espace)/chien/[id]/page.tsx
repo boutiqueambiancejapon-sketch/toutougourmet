@@ -9,6 +9,7 @@ import { QuestsCard } from '@/components/compte/chien/QuestsCard'
 import { TodayCard } from '@/components/compte/chien/TodayCard'
 import { TrendCards } from '@/components/compte/chien/TrendCards'
 import { WeightCard } from '@/components/compte/chien/WeightCard'
+import { CareSlot } from '@/components/compte/rappels/CareSlot'
 import { RemindersCard } from '@/components/compte/rappels/RemindersCard'
 import { FormNotice } from '@/components/compte/fields'
 import { WeightAlert } from '@/components/compte/WeightAlert'
@@ -89,6 +90,7 @@ export default async function DogPage({
     <>
       {query.pesee ? <FormNotice tone="info">Pesée enregistrée.</FormNotice> : null}
       {trend ? <WeightAlert dog={dog} trend={trend} /> : null}
+      <CareSlot dogId={dog.id} reminders={reminders} createdAt={dog.createdAt} today={today} query={query} />
       <OptinSlot email={user.email} place="chien-accueil" />
       <div className="grid items-start gap-5 min-[1180px]:grid-cols-[290px_minmax(0,1fr)]">
         <DogIdCard dog={dog} facts={dogFacts({ ...dog, weightKg })} progress={progress} photo={photo} />

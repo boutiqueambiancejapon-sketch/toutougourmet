@@ -24,6 +24,10 @@ export const EMAIL_KIND_LABEL = {
   'compte-j4': 'Rappel, jour 4 : créer un compte',
   'chien-j1': 'Rappel, jour 1 : ajouter son chien',
   'chien-j4': 'Rappel, jour 4 : ajouter son chien',
+  'outils-j3': 'Outils, jour 3 : rappels santé',
+  'outils-j10': 'Outils, jour 10 : suivi du poids',
+  'outils-j21': 'Outils, jour 21 : anniversaire',
+  'outils-j35': 'Outils, jour 35 : carnet du jour',
   outil: "Résultat d'outil",
   confirmation: "Confirmation d'adresse",
   'confirmation-rappel': "Rappel de confirmation d'adresse",
@@ -46,13 +50,14 @@ export type EmailLogState = 'sent' | 'failed' | 'simulated'
  * Types comptés dans le plafond d'un e-mail par jour. Restent à part les e-mails de sécurité du
  * compte, les tests et le résumé envoyé au propriétaire.
  */
+const TOOL_KINDS = ['outils-j3', 'outils-j10', 'outils-j21', 'outils-j35'] as const satisfies readonly EmailKind[]
 const SUITE_KINDS = ['suite-m0', 'suite-m2', 'suite-m5', 'suite-m9', 'suite-m14', 'suite-m18', 'suite-m28', 'suite-m38', 'suite-m48', 'suite-m58', 'suite-m68', 'suite-m78', 'suite-m88'] as const satisfies readonly EmailKind[]
 
-export const CAPPED_KINDS: readonly EmailKind[] = ['guide', 'bienvenue', 'suite-j2', 'suite-j5', 'suite-j10', ...SUITE_KINDS, 'service-optin', 'compte-j4', 'chien-j1', 'chien-j4', 'outil']
+export const CAPPED_KINDS: readonly EmailKind[] = ['guide', 'bienvenue', 'suite-j2', 'suite-j5', 'suite-j10', ...SUITE_KINDS, 'service-optin', 'compte-j4', 'chien-j1', 'chien-j4', ...TOOL_KINDS, 'outil']
 
 /** Nom d'expéditeur de Milo, la mascotte. Les e-mails de sécurité du compte restent au nom du site. */
 export const MILO_SENDER = 'Milo, de Toutou Gourmet'
-const MILO_KINDS: readonly EmailKind[] = ['guide', 'bienvenue', 'suite-j2', 'suite-j5', 'suite-j10', ...SUITE_KINDS, 'compte-j4', 'chien-j1', 'chien-j4', 'outil', 'test']
+const MILO_KINDS: readonly EmailKind[] = ['guide', 'bienvenue', 'suite-j2', 'suite-j5', 'suite-j10', ...SUITE_KINDS, 'compte-j4', 'chien-j1', 'chien-j4', ...TOOL_KINDS, 'outil', 'test']
 
 export function senderNameFor(kind: EmailKind, fallback: string): string {
   return MILO_KINDS.includes(kind) ? MILO_SENDER : fallback

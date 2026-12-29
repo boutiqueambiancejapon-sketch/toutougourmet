@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { dashboardAllowed } from '@/lib/dashboard/guard'
 import { accountRemindersEnabled, REMINDER_DAY, REMINDER_LABEL, REMINDER_STEPS, reminderEmail, type ReminderStep } from '@/lib/emails/account-reminders'
+import { TOOL_DAY, type ToolStep } from '@/lib/emails/account-tools'
 import { buildUnsubscribeUrl } from '@/lib/emails/unsubscribe'
 import { EmailPreview } from '@/components/dashboard/emails/EmailPreview'
 import { sendReminderTest } from '../../actions'
@@ -17,7 +18,14 @@ interface PageProps {
 
 const isStep = (v: string): v is ReminderStep => (REMINDER_STEPS as readonly string[]).includes(v)
 
+const toolWho = (step: ToolStep, tool: string) =>
+  `Envoyé ${TOOL_DAY[step]} jours après le premier chien d’un compte confirmé, sauté si ${tool} a déjà servi ou si un e-mail plus avancé de cette série est parti.`
+
 const WHO: Record<ReminderStep, string> = {
+  'outils-j3': toolWho('outils-j3', 'un rappel santé (quel qu’il soit)'),
+  'outils-j10': toolWho('outils-j10', 'une pesée saisie après la création du chien'),
+  'outils-j21': toolWho('outils-j21', 'la page anniversaire'),
+  'outils-j35': toolWho('outils-j35', 'le carnet du jour'),
   'compte-j4': 'Envoyé 4 jours après l’inscription à la lettre, sauté si l’adresse a déjà un compte.',
   'chien-j1': `Envoyé ${REMINDER_DAY['chien-j1']} jour après la création d’un compte confirmé, sauté dès qu’un chien est ajouté.`,
   'chien-j4': `Envoyé ${REMINDER_DAY['chien-j4']} jours après la création d’un compte confirmé, sauté dès qu’un chien est ajouté. Dernier rappel sur ce sujet.`,
