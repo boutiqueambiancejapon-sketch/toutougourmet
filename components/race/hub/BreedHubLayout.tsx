@@ -21,6 +21,9 @@ import { complementsNotes } from '@/lib/server/rankings'
 import { breedMidWeight } from '../breed-size'
 import { BreedBudget, BreedHealth, BreedNames, BreedSupplements, HUB_IDS } from './BreedBlocks'
 import { BreedHero } from './BreedHero'
+import { BreedOfferCards } from './BreedOfferCards'
+import { BreedOffersHero } from './BreedOffersHero'
+import { raceHeroOffresEnabled } from '@/lib/race-hero-offres'
 import { BreedRation, BREED_RATION_ID } from './BreedRation'
 import { BreedToc } from './BreedToc'
 import { BreedTopFoods, BREED_FOODS_ID } from './BreedTopFoods'
@@ -64,22 +67,33 @@ export async function BreedHubLayout({ article, breed, breadcrumb, dateDisplay, 
   ]
   const updatedIso = frontmatter.updatedAt || frontmatter.date
   const race = { slug: breed.slug, name: breed.name }
+  const meta = <ArticleMeta categorySlug="race" author={DEFAULT_AUTHOR} updatedIso={updatedIso} updatedDisplay={dateDisplay} readTime={readTime} />
+  // Maquette du 29/12/2026 : haut de page question + chiffres + offres, seulement pour les races de RACE_HERO_OFFRES.
+  const offersTop = raceHeroOffresEnabled(breed.slug) && foods !== null
 
   return (
     <article className="bg-cream pb-20">
       <div className="mx-auto grid max-w-page grid-cols-1 items-start gap-9 px-4 pt-5 md:px-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex min-w-0 flex-col gap-10">
-          <div className="flex flex-col gap-2">
-            <BreedHero
-              breed={breed}
-              breadcrumb={breadcrumb}
-              title={frontmatter.title}
-              answer={frontmatter.description}
-              coverSlot={getArticleSlot(slug, frontmatter.category)}
-              meta={<ArticleMeta categorySlug="race" author={DEFAULT_AUTHOR} updatedIso={updatedIso} updatedDisplay={dateDisplay} readTime={readTime} />}
-            />
-            <BreedToc items={toc} />
-          </div>
+          {offersTop ? (
+            <div className="flex flex-col gap-5">
+              <BreedOffersHero breed={breed} breadcrumb={breadcrumb} coverSlot={getArticleSlot(slug, frontmatter.category)} />
+              <BreedOfferCards breed={breed} data={foods} />
+              <div className="flex flex-col gap-2">{meta}<BreedToc items={toc} /></div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <BreedHero
+                breed={breed}
+                breadcrumb={breadcrumb}
+                title={frontmatter.title}
+                answer={frontmatter.description}
+                coverSlot={getArticleSlot(slug, frontmatter.category)}
+                meta={meta}
+              />
+              <BreedToc items={toc} />
+            </div>
+          )}
           <BreedTopFoods breed={breed} data={foods} />
           {/* Mobile : la colonne de droite est masquée, la carte prénom se place sous le premier bloc (mission 127). */}
           <PrenomInvite place="race-prenom" race={race} title={`Tu as un ${breed.name.toLowerCase()} ?`} text="Donne son prénom, puis son poids : sa ration au gramme et ses aliments notés au même endroit." className="lg:hidden" />
