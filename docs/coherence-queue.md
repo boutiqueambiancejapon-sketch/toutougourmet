@@ -1939,3 +1939,4 @@
 - [ ] `chien-a-bu-alcool-urgence` · nouvel article 2026-12-27
 - [ ] `avis-pro-plan-large-athletic-puppy-sensitive-digestion` · nouvel article 2026-12-28
 - [ ] `os-a-macher-chien` · nouvel article 2026-12-28
+- [ ] `avis-royal-canin-sterilised-medium` · nouvel article 2026-12-29

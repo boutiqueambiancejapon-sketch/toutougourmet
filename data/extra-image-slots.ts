@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-royal-canin-sterilised-medium',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Australian Shepherd (blue merle coat with white collar and copper points, medium build, natural bobbed tail, gentle amber eyes) sitting upright and patient in a bright kitchen in front of a simple light-blue ceramic bowl filled with small round brown kibble, looking up with a hopeful, well-behaved expression. Clean light wooden floor, soft morning daylight. No package, no bag, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-29 pour l'article avis-royal-canin-sterilised-medium.",
+  },
+  {
     id: 'art-os-a-macher-chien',
     group: 'articles',
     ratio: '3:2',

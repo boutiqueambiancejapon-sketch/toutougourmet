@@ -173,9 +173,9 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [ ] Royal Canin Rottweiler (royal canin rottweiler)
 - [x] Pro Plan Large Athletic Puppy Sensitive (pro plan large athletic puppy sensitive) → avis-pro-plan-large-athletic-puppy-sensitive-digestion
 - [ ] Acana Prairie Poultry (acana prairie poultry)
-- [ ] Hill's Light Large Breed Adult (hill's light large breed adult)
-- [ ] Real Nature Wilderness Mini Adult Green (real nature wilderness mini adult green)
-- [ ] Royal Canin Sterilised Medium (royal canin sterilised medium)
+- [~] Hill's Light Large Breed Adult (hill's light large breed adult) → fiche indexée (hills-science-plan-light-large-breed-adult-au-poulet, 29/12)
+- [~] Real Nature Wilderness Mini Adult Green (real nature wilderness mini adult green) → fiche indexée (real-nature-wilderness-mini-adult-green-coast-canard-au-saumon-et-aux-crevettes, 29/12)
+- [x] Royal Canin Sterilised Medium (royal canin sterilised medium) → avis-royal-canin-sterilised-medium
 - [ ] Pro Plan Large Puppy Athletic Poulet (pro plan large puppy athletic poulet)
 - [ ] Acana Recette Chiot (acana recette chiot)
 - [ ] Hill's Light Medium Mature Adult (hill's light medium mature adult)
