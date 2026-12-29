@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-galette-des-rois',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Cavalier King Charles Spaniel (Blenheim coat: chestnut and white, long silky feathered ears, large dark round eyes) sitting politely on a light wooden floor next to a low coffee table, looking up with a hopeful expression at a whole French galette des rois (round golden puff pastry with a scored leaf pattern on top) resting on a plain white plate, a simple gold paper crown lying flat beside the plate. Soft winter daylight, cosy living room. No humans, no text, no letters, no numbers, no logo.",
+    composition:
+      "Full frame, subject edge to edge, dog, table and galette filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the cake. Exactly 8 small confetti, only in the corners, and one small orange star, no text, no numbers, no humans.",
+    decorations: ['confetti', 'sparkle'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-29 pour l'article chien-galette-des-rois.",
+  },
+  {
     id: 'art-avis-royal-canin-sterilised-medium',
     group: 'articles',
     ratio: '3:2',
