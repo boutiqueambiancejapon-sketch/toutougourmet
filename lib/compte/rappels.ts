@@ -114,3 +114,16 @@ export function repeatLabel(everyMonths: number | null): string {
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000)
 }
+
+/**
+ * Soin à proposer sur l'accueil du chien juste après sa création : le vaccin d'abord, puis
+ * l'antiparasitaire, seulement s'il n'a encore aucun rappel de ce type. `skipped` : soins passés
+ * par « Plus tard » pendant cette visite.
+ */
+export function careToPrompt(rows: Pick<ReminderRow, 'kind'>[], skipped: readonly string[] = []): 'vaccin' | 'antiparasitaire' | null {
+  for (const kind of ['vaccin', 'antiparasitaire'] as const) if (!skipped.includes(kind) && !rows.some((r) => r.kind === kind)) return kind
+  return null
+}
+
+/** Le bloc des soins reste proposé 7 jours après la création du chien. */
+export const CARE_PROMPT_DAYS = 7

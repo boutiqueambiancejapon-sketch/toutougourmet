@@ -39,7 +39,8 @@ export async function createDogAction(_prev: FormState, form: FormData): Promise
   if (!parsed.ok) return { errors: parsed.errors }
   const id = await createDog(user.id, await withVerifiedFood(parsed.data), todayIso())
   await recordDogAdded(user.id)
-  redirect(`/compte/chien/${id}`)
+  // ?nouveau=1 : l'accueil du chien propose tout de suite le rappel du vaccin (CareSlot).
+  redirect(`/compte/chien/${id}?nouveau=1`)
 }
 
 export async function updateDogAction(dogId: string, _prev: FormState, form: FormData): Promise<FormState> {
