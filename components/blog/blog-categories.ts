@@ -181,6 +181,7 @@ const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'chien-maigrit-perte-de-poids': 'art-chien-maigrit-perte-de-poids',
   'chien-mange-nougat': 'art-chien-mange-nougat',
   'chien-galette-des-rois': 'art-chien-galette-des-rois',
+  'chien-peut-manger-beurre': 'art-chien-peut-manger-beurre',
   'chien-peut-manger-moules': 'art-chien-peut-manger-moules',
   'avis-natures-variety-no-grain-mini': 'art-avis-natures-variety-no-grain-mini',
   'fromage-a-macher-chien': 'art-fromage-a-macher-chien',

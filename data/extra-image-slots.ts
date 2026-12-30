@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-beurre',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Pembroke Welsh Corgi (red and white coat, large upright ears, fox-like face, short legs) sitting politely on a light wooden kitchen floor beside a low wooden kitchen bench, looking up with a hopeful expression at a small block of pale yellow butter on a plain white butter dish resting on the bench, a slice of bread next to it. Soft morning daylight, bright clean kitchen. No package, no wrapper, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and bench filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the butter or the dish. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-30 pour l'article chien-peut-manger-beurre.",
+  },
+  {
     id: 'art-avis-royal-canin-x-small-adult',
     group: 'articles',
     ratio: '3:2',

@@ -1942,3 +1942,4 @@
 - [ ] `avis-royal-canin-sterilised-medium` · nouvel article 2026-12-29
 - [ ] `chien-galette-des-rois` · nouvel article 2026-12-29
 - [ ] `avis-royal-canin-x-small-adult` · nouvel article 2026-12-30
+- [ ] `chien-peut-manger-beurre` · nouvel article 2026-12-30
