@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-royal-canin-x-small-adult',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult smooth-coat Chihuahua (fawn coat, large upright ears, round dark eyes, tiny delicate build) standing on a light wooden kitchen floor in front of a small shallow light-blue ceramic bowl filled with very tiny round brown kibble, leaning forward to sniff the kibble with a curious, well-behaved expression. Soft morning daylight, bright clean kitchen. No package, no bag, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-30 pour l'article avis-royal-canin-x-small-adult.",
+  },
+  {
     id: 'art-chien-galette-des-rois',
     group: 'articles',
     ratio: '3:2',

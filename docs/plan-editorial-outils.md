@@ -176,11 +176,11 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [~] Hill's Light Large Breed Adult (hill's light large breed adult) → fiche indexée (hills-science-plan-light-large-breed-adult-au-poulet, 29/12)
 - [~] Real Nature Wilderness Mini Adult Green (real nature wilderness mini adult green) → fiche indexée (real-nature-wilderness-mini-adult-green-coast-canard-au-saumon-et-aux-crevettes, 29/12)
 - [x] Royal Canin Sterilised Medium (royal canin sterilised medium) → avis-royal-canin-sterilised-medium
-- [ ] Pro Plan Large Puppy Athletic Poulet (pro plan large puppy athletic poulet)
-- [ ] Acana Recette Chiot (acana recette chiot)
-- [ ] Hill's Light Medium Mature Adult (hill's light medium mature adult)
-- [ ] Real Nature Wilderness Senior Dark Fjord (real nature wilderness senior dark fjord)
-- [ ] Royal Canin Adult X Small (royal canin adult x small)
+- [~] Pro Plan Large Puppy Athletic Poulet (pro plan large puppy athletic poulet) → fiche indexée (pro-plan-puppy-large-athletic-healthy-start-poulet, 30/12)
+- [~] Acana Recette Chiot (acana recette chiot) → fiche indexée (acana-recette-pour-chiot, 30/12)
+- [~] Hill's Light Medium Mature Adult (hill's light medium mature adult) → fiche indexée (hills-science-plan-light-medium-mature-adult-au-poulet, 30/12)
+- [~] Real Nature Wilderness Senior Dark Fjord (real nature wilderness senior dark fjord) → fiche indexée (real-nature-wilderness-senior-dark-fjord-cerf-et-saumon, 30/12)
+- [x] Royal Canin Adult X Small (royal canin adult x small) → avis-royal-canin-x-small-adult
 - [ ] Pro Plan Large Robust Puppy Poulet (pro plan large robust puppy poulet)
 - [ ] Acana Wild Prairie (acana wild prairie)
 - [ ] Hill's Light Small & Mini (hill's light small & mini)

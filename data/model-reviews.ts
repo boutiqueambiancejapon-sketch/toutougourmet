@@ -23,6 +23,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   'royal canin|croquettes pour chien maxi adulte': '/chien/avis-marques/avis-royal-canin-maxi-adulte',
   'royal canin|medium starter croquettes chien': '/chien/avis-marques/avis-royal-canin-medium-starter',
   'royal canin|sterilised medium': '/chien/avis-marques/avis-royal-canin-sterilised-medium',
+  'royal canin|shn adult x small': '/chien/avis-marques/avis-royal-canin-x-small-adult',
   'royal canin|golden retriever chiot croquettes chien': '/chien/avis-marques/avis-royal-canin-golden-retriever-chiot',
   'select gold|complete croquettes chien adulte medium poulet': '/chien/avis-marques/avis-select-gold-complete-adulte-medium-poulet',
   'select gold|complete croquettes chien senior maxi poulet': '/chien/avis-marques/avis-select-gold-complete-senior-maxi-poulet',
