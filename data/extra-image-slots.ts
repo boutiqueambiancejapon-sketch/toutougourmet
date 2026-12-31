@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-avion-repas-avant-vol',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Bichon Frise (fluffy white curly coat, round dark eyes, black nose) lying relaxed inside an open soft-sided grey pet travel carrier bag placed on a light wooden floor in front of a large window with a blurred white airplane on the tarmac outside, a small stainless steel water bowl and a few kibbles in a tiny dish next to the bag. Soft morning daylight. No logo, no brand name, no label, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog, carrier bag and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the bag or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2026-12-31 pour l'article chien-avion-repas-avant-vol.",
+  },
+  {
     id: 'art-chien-peut-manger-beurre',
     group: 'articles',
     ratio: '3:2',

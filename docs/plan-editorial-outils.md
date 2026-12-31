@@ -452,7 +452,7 @@ Sujets tirés de `docs/arbo-race.md` (19/12/2026). Une question par article, lie
 ## Fiche de garde (`fiche-de-garde`) et voyage
 
 - [x] Partir en vacances avec son chien : la liste de ce qu'il faut emporter (alimentation, eau, papiers) → partir-vacances-chien-liste-a-emporter
-- [ ] Prendre l'avion avec son chien : repas avant le vol, jeûne, eau
+- [x] Prendre l'avion avec son chien : repas avant le vol, jeûne, eau → chien-avion-repas-avant-vol
 - [ ] Voyager en train avec son chien : repas, eau, friandises pendant le trajet
 - [ ] Mettre son chien en pension : que donner, faut-il apporter ses croquettes
 - [ ] Faire garder son chien par un proche : les consignes à laisser
@@ -484,10 +484,10 @@ Sujets tirés de `docs/arbo-race.md` (19/12/2026). Une question par article, lie
 ## Bilan « Est-il bien nourri ? » (`bien-nourri`)
 
 - [x] Signes qu'un chien est bien nourri (pelage, selles, énergie) → chien-bien-nourri-signes
-- [ ] Poil terne chez le chien : l'alimentation est-elle en cause
-- [ ] Chien qui mange de l'herbe : faim, carence ou habitude
-- [ ] Chien qui mange ses crottes (coprophagie) : rôle de l'alimentation
-- [ ] Flatulences du chien : quelle part vient de la gamelle
+- [~] Poil terne chez le chien : l'alimentation est-elle en cause → alimentation-beau-pelage-chien-guide (31/12)
+- [~] Chien qui mange de l'herbe : faim, carence ou habitude → chien-mange-herbe-pourquoi (31/12)
+- [~] Chien qui mange ses crottes (coprophagie) : rôle de l'alimentation → coprophagie-chien-causes-solutions (31/12)
+- [~] Flatulences du chien : quelle part vient de la gamelle → flatulences-chien-causes-solutions-alimentation (31/12)
 
 ## Scanner (`scanner`)
 
