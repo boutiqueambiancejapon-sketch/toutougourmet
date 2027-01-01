@@ -160,6 +160,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
   'chien-avion-repas-avant-vol': 'art-chien-avion-repas-avant-vol',
   'avis-royal-canin-x-small-adult': 'art-avis-royal-canin-x-small-adult',
+  'avis-royal-canin-berger-allemand-chiot': 'art-avis-royal-canin-berger-allemand-chiot',
   'avis-royal-canin-sterilised-medium': 'art-avis-royal-canin-sterilised-medium',
   'os-a-macher-chien': 'art-os-a-macher-chien',
   'chien-a-bu-alcool-urgence': 'art-chien-a-bu-alcool-urgence',

@@ -25,6 +25,7 @@ export const MODEL_REVIEWS: Record<string, string> = {
   'royal canin|sterilised medium': '/chien/avis-marques/avis-royal-canin-sterilised-medium',
   'royal canin|shn adult x small': '/chien/avis-marques/avis-royal-canin-x-small-adult',
   'royal canin|golden retriever chiot croquettes chien': '/chien/avis-marques/avis-royal-canin-golden-retriever-chiot',
+  'royal canin|berger allemand chiot croquettes chien': '/chien/avis-marques/avis-royal-canin-berger-allemand-chiot',
   'select gold|complete croquettes chien adulte medium poulet': '/chien/avis-marques/avis-select-gold-complete-adulte-medium-poulet',
   'select gold|complete croquettes chien senior maxi poulet': '/chien/avis-marques/avis-select-gold-complete-senior-maxi-poulet',
   'franklin pet food|croquettes dinde patate douce epinards': '/chien/avis-marques/avis-franklin-light-dinde-patate-douce-epinards',

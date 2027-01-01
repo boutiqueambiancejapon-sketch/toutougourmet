@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-royal-canin-berger-allemand-chiot',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy German Shepherd puppy about four months old (black and tan coat, large ears half upright, one ear still floppy, dark eyes) lying relaxed on a light wooden kitchen floor next to a plain stainless steel bowl filled with brown kibble, a few kibbles scattered in front of its paws. Soft morning daylight, bright clean kitchen. No bag, no package, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, puppy and bowl filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2027-01-01 pour l'article avis-royal-canin-berger-allemand-chiot.",
+  },
+  {
     id: 'art-chien-avion-repas-avant-vol',
     group: 'articles',
     ratio: '3:2',
