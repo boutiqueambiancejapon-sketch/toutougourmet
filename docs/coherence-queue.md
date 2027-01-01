@@ -1945,3 +1945,4 @@
 - [ ] `chien-peut-manger-beurre` · nouvel article 2026-12-30
 - [ ] `chien-avion-repas-avant-vol` · nouvel article 2026-12-31
 - [ ] `avis-royal-canin-berger-allemand-chiot` · nouvel article 2027-01-01
+- [ ] `chien-peut-manger-citron` · nouvel article 2027-01-01

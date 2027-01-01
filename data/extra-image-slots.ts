@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-chien-peut-manger-citron',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'rose',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Shiba Inu (red and cream coat, small upright triangular ears, curled tail, fox-like face) sitting on a light wooden kitchen floor and sniffing with a slightly puzzled, wrinkled-nose expression a whole bright yellow lemon and a lemon cut in half lying on the floor in front of its paws, a plain stainless steel water bowl beside it. Soft morning daylight, bright clean kitchen. No package, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and lemons filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog, the lemons or the bowl. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2027-01-01 pour l'article chien-peut-manger-citron.",
+  },
+  {
     id: 'art-avis-royal-canin-berger-allemand-chiot',
     group: 'articles',
     ratio: '3:2',

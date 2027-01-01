@@ -158,6 +158,7 @@ const BREED_SLOT_BY_SLUG: Record<string, string> = {
  * Elle écrase aussi la cover breed historique pour les articles de race.
  */
 const ARTICLE_SLOT_BY_SLUG: Record<string, string> = {
+  'chien-peut-manger-citron': 'art-chien-peut-manger-citron',
   'chien-avion-repas-avant-vol': 'art-chien-avion-repas-avant-vol',
   'avis-royal-canin-x-small-adult': 'art-avis-royal-canin-x-small-adult',
   'avis-royal-canin-berger-allemand-chiot': 'art-avis-royal-canin-berger-allemand-chiot',
