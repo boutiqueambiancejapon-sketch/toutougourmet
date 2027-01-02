@@ -5,7 +5,7 @@ import type { SegmentSlug } from '@/lib/scanner/rankings'
 // Lien dans un paragraphe : [ancre](/adresse). Les liens sont retirés du JSON-LD.
 
 export interface RankingContent {
-  sections: { h2: string; paragraphs: string[] }[]
+  sections: { h2: string; paragraphs: string[]; table?: { head: string[]; rows: string[][] } }[]
   faqs: { q: string; a: string }[]
   sources: string[]
 }

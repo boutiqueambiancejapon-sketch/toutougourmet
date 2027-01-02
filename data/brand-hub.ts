@@ -173,16 +173,32 @@ export const BRAND_HUB: Record<string, Pick<RankingContent, 'sections'>> = {
       {
         h2: 'Combien coûte Dog Chef par jour ?',
         paragraphs: [
-          "Dog Chef annonce trois plans au 5 novembre 2026 : le plan frais à partir de 1,50 € par jour, le plan mixte à partir de 1,16 € et le plan partiel à partir de 0,75 €. Ces prix de départ concernent les petits chiens, et la facture grimpe avec le poids : le prix exact s'affiche après le questionnaire.",
+          "Dog Chef coûte à partir de 1,50 € par jour en plan frais, 1,16 € en plan mixte et 0,75 € en plan partiel, tarifs relevés le 2 janvier 2027. Le plan partiel complète la gamelle actuelle avec une demi-portion. La facture grimpe avec le poids : le tableau donne un ordre de grandeur pour un mâle adulte stérilisé, et le prix exact s'affiche après le questionnaire.",
           "La livraison est annoncée gratuite et la box d'essai bénéficie de −35 %. Notre page [code promo Dog Chef](/codes-promo/dog-chef) explique comment l'obtenir. Pour comparer avec des croquettes sur toute l'année, notre outil de [coût annuel](/outils/cout) fait le calcul selon ton chien.",
         ],
+        table: {
+          head: ['Gabarit, en 100 % frais', 'Par jour', 'Par mois'],
+          rows: [
+            ['Moins de 10 kg', '2,10 à 2,80 €', '63 à 83 €'],
+            ['De 10 à 25 kg', '2,80 à 5,10 €', '83 à 153 €'],
+            ['Plus de 25 kg', '5,40 à 6,60 €', '163 à 197 €'],
+          ],
+        },
       },
       {
         h2: 'Dog Chef a-t-il des avis négatifs ?',
         paragraphs: [
-          "Oui, comme toute marque, mais ils restent rares : Trustpilot affiche 4,7 sur 5 pour 5 569 avis au 5 novembre 2026, dont environ 3 % à une étoile. Trustpilot mêle clients invités par la marque et clients spontanés, donc une note ne suffit pas.",
-          "Les avis à une étoile qu'on a lus parlent surtout du service client et de la livraison : créneaux, transporteur, réponses jugées lentes. Quelques-uns évoquent des colis mal dosés. Notre lecture porte sur les 7 avis affichés ce jour-là, à prendre comme une tendance et pas comme une statistique.",
+          "Oui, comme toute marque, mais ils restent rares : Trustpilot affiche 4,7 sur 5 pour 5 847 avis au 2 janvier 2027, dont 3 % à une étoile. Trustpilot mêle clients invités par la marque et clients spontanés, donc une note ne suffit pas.",
+          "Le résumé des avis publié par Trustpilot relève trois reproches : un abonnement lancé sans que le client l'ait voulu en commandant la box d'essai, des livraisons en retard et de légers écarts de poids dans les portions. Le premier s'évite en résiliant depuis ton compte juste après la commande d'essai.",
           "Un chien qui refuse ses repas reste le risque le plus simple à tester. La transition se fait sur 7 jours, et notre guide de la [transition alimentaire](/chien/alimentation-quotidienne/transition-alimentaire-chien) aide si son ventre proteste.",
+        ],
+      },
+      {
+        h2: 'Comment résilier ou mettre en pause Dog Chef ?',
+        paragraphs: [
+          "Tout se fait dans ton compte Dog Chef, onglet « Mon abonnement », à tout moment et sans durée minimale. Pour arrêter, choisis « Arrêter l'abonnement », indique une raison, puis attends la confirmation. La pause démarre dès que tu l'actives, et tu fixes toi-même la date de reprise.",
+          "La box d'essai ouvre un abonnement. Si tu veux seulement goûter, résilie juste après avoir commandé : ta box part quand même, comme toute commande déjà confirmée. Elle couvre environ 14 jours, et Dog Chef annonce un remboursement dans les 30 jours suivant sa réception si tu n'es pas satisfait.",
+          "Après l'essai, tu peux aussi commander à la carte, sans abonnement, un peu plus cher. La livraison est alors gratuite dès 49,95 €.",
         ],
       },
       {

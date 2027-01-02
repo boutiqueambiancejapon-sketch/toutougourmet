@@ -1,3 +1,4 @@
+import { suiteDe } from '@/lib/article-suites'
 import { pageTypeOf } from '@/lib/page-type'
 import { CONFIRMED_DISCOUNTS, shortDiscount } from '@/data/partner-discounts'
 
@@ -84,7 +85,14 @@ interface MidCtaInput {
   ownBrands?: string[]
 }
 
-export function getMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBrandCompare = false, ownBrands = [] }: MidCtaInput): MidCtaConfig | null {
+/** Encart du milieu, avec le lien secondaire propre à l'article quand il en a un (lib/article-suites.ts). */
+export function getMidCta(input: MidCtaInput): MidCtaConfig | null {
+  const cta = choisirMidCta(input)
+  const lien = suiteDe(input.slug)?.lien
+  return cta && lien ? { ...cta, secondary: lien } : cta
+}
+
+function choisirMidCta({ slug, categorySlug, verdict, hasOwnAffiliate, hasBrandCompare = false, ownBrands = [] }: MidCtaInput): MidCtaConfig | null {
   // 20/12/2026 : un comparatif « X vs Y » qui ne parle pas de Dog Chef reçoit l'encart Dog Chef, même avec ses propres boutons.
   if (categorySlug === 'avis-marques' && slug.includes('-vs-') && !slug.includes('dog-chef') && !ownBrands.some((b) => /dog chef/i.test(b))) return DOG_CHEF
   // @cdc cro-carte — l'article porte déjà sa propre offre (affiliateA, comparatif race) : pas de doublon.

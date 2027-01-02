@@ -31,6 +31,16 @@ export function RankingSections({ sections }: { sections: RankingContent['sectio
           {s.paragraphs.map((p) => (
             <p key={p.slice(0, 40)} className="m-0 text-base leading-relaxed text-ink-2"><Inline text={p} /></p>
           ))}
+          {s.table ? (
+            <table className="mt-1 w-full border-collapse text-left text-[15px] text-ink">
+              <thead><tr>{s.table.head.map((h) => <th key={h} scope="col" className="border-b-2 border-ink py-2 pr-2 align-bottom font-bold">{frTypo(h)}</th>)}</tr></thead>
+              <tbody>
+                {s.table.rows.map((r) => (
+                  <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`border-b border-line py-2 pr-2 align-top ${i ? '' : 'font-semibold'}`}>{frTypo(c)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
         </section>
       ))}
     </>
