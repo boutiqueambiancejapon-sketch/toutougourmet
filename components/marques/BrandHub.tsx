@@ -12,12 +12,30 @@ import { titleTypo } from '@/lib/title-typo'
 
 const SHOWN = 6
 
-export async function BrandHub({ brand }: { brand: Brand }) {
-  const hub = BRAND_HUB[brand.slug]
-  if (!hub) return null
-  const recipes = (await rankedRecipes().catch(() => []))
+async function recettesDe(brand: Brand) {
+  return (await rankedRecipes().catch(() => []))
     .filter((r) => fold(r.brand) === fold(brand.name))
     .sort((a, b) => b.score - a.score)
+}
+
+/** Fiches indexées de la marque qui ne sont pas déjà dans la liste des `max` recettes notées de la page. */
+export async function AutresFiches({ brand, max }: { brand: Brand; max: number }) {
+  const recipes = await recettesDe(brand)
+  return <MarqueFiches marque={brand.name} dejaListees={recipes.slice(0, max).map((r) => r.key)} />
+}
+
+/** `recettesAilleurs` : la page affiche déjà toutes les recettes notées, le hub ne garde que ses textes. */
+export async function BrandHub({ brand, recettesAilleurs = false }: { brand: Brand; recettesAilleurs?: boolean }) {
+  const hub = BRAND_HUB[brand.slug]
+  if (!hub) return null
+  if (recettesAilleurs) {
+    return (
+      <div className="flex max-w-prose flex-col gap-8">
+        <RankingSections sections={hub.sections} />
+      </div>
+    )
+  }
+  const recipes = await recettesDe(brand)
   const [first, ...rest] = hub.sections
   return (
     <div className="flex max-w-prose flex-col gap-8">

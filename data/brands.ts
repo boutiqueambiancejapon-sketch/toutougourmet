@@ -108,7 +108,7 @@ const ALL_BRANDS: Brand[] = [
       serviceClient: 4.7,
     },
     pros: [
-      "Élu Produit de l'Année 2026, 4,7/5 sur 5 569 avis Trustpilot au 5 novembre 2026",
+      "Élu Produit de l'Année 2026, 4,7/5 sur 5 847 avis Trustpilot au 2 janvier 2027",
       'Recettes formulées avec des vétérinaires nutritionnistes, selon Dog Chef',
       'Ration calculée sur le profil du chien, recalculée quand son poids change',
       'Boosters ciblés : Puppy, Senior, Mobility, Transit',

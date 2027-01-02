@@ -11,7 +11,7 @@ import { getPromoPage, promoPath } from '@/data/promo-codes'
 import { compactDiscount, shortDiscount, isOfferSlug } from '@/data/partner-discounts'
 import { BrandHero, BrandIdentity } from './BrandHero'
 import { BrandPresentation, BrandProsCons, BrandRecipes } from './BrandDetails'
-import { BrandHub } from './BrandHub'
+import { AutresFiches, BrandHub } from './BrandHub'
 import { BrandVerdict } from './BrandVerdict'
 import { StickyOffer } from '@/components/blog/StickyOffer'
 import { RecettesPartenaire } from '@/components/promo/RecettesPartenaire'
@@ -74,6 +74,8 @@ export function BrandPage({ brand }: { brand: Brand }) {
         </div>
         <BrandPresentation brand={brand} paragraphs={brandDescriptions[brand.slug] ?? []} />
         <BrandProsCons brand={brand} />
+        {/* @cdc seo — prix, avis négatifs et résiliation avant les recettes : ce sont les requêtes de la page (02/01/2027). */}
+        <BrandHub brand={brand} recettesAilleurs={isOfferSlug(brand.slug)} />
         <BrandRecipes brand={brand} recipes={brandRecipes[brand.slug] ?? []} />
         {/* @cdc seo — page mère de la marque (20/12/2026) : la note de chaque recette, chacune reliée à sa fiche. */}
         {isOfferSlug(brand.slug) ? (
@@ -85,7 +87,7 @@ export function BrandPage({ brand }: { brand: Brand }) {
           />
         ) : null}
         {brand.slug === 'dog-chef' ? <DogChefExtras /> : null}
-        <BrandHub brand={brand} />
+        {isOfferSlug(brand.slug) ? <AutresFiches brand={brand} max={12} /> : null}
         <BrandVerdict brand={brand} verdict={frTypo(verdict)} />
 
         {faqs.length > 0 ? (

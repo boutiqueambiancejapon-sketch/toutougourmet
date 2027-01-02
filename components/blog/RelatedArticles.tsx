@@ -2,6 +2,7 @@
  * Section "Continuer votre lecture…"
  *
  * Algorithme de sélection :
+ *  0. Les articles choisis à la main pour cette page (lib/article-suites.ts)
  *  1. Jusqu'à 3 articles de la même catégorie (pertinence éditoriale)
  *  2. Compléter jusqu'à 6 avec des articles d'autres catégories
  *     sélectionnés via un pseudo-aléatoire seedé sur le slug courant
@@ -11,6 +12,7 @@
  */
 
 import { ArticleTile } from '@/components/article/ArticleTile'
+import { suiteDe } from '@/lib/article-suites'
 import type { Article } from '@/lib/mdx'
 
 // @cdc alimentation — composant maillage interne
@@ -36,7 +38,8 @@ function slugToSeed(slug: string): number {
 }
 
 export function RelatedArticles({ currentSlug, categorySlug, allArticles }: Props) {
-  const others = allArticles.filter((a) => a.slug !== currentSlug)
+  const choisis = (suiteDe(currentSlug)?.lire ?? []).flatMap((slug) => allArticles.find((a) => a.slug === slug) ?? [])
+  const others = allArticles.filter((a) => a.slug !== currentSlug && !choisis.includes(a))
 
   // Même catégorie en priorité (max 3)
   const sameCategory = others
@@ -49,7 +52,7 @@ export function RelatedArticles({ currentSlug, categorySlug, allArticles }: Prop
   const shuffled = seededShuffle(otherCategory, seed)
 
   const fillCount = Math.max(0, 6 - sameCategory.length)
-  const related = [...sameCategory, ...shuffled.slice(0, fillCount)]
+  const related = [...choisis, ...sameCategory, ...shuffled.slice(0, fillCount)].slice(0, 6)
 
   if (related.length === 0) return null
 
