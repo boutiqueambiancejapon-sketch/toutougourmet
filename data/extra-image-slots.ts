@@ -16,6 +16,20 @@ import type { ImageSlot } from '@/data/images-manifest'
  */
 export const EXTRA_IMAGE_SLOTS: readonly ImageSlot[] = [
   {
+    id: 'art-avis-royal-canin-bichon-frise-adulte',
+    group: 'articles',
+    ratio: '3:2',
+    tone: 'blue',
+    imageReady: true,
+    ext: 'webp',
+    subject:
+      "A calm, healthy adult Bichon Frise (fluffy curly pure white coat, rounded powder-puff head, dark round eyes, black nose, plumed tail curled over the back) sitting on a light wooden floor in a bright living room, looking up attentively beside a plain white ceramic bowl filled with small brown kibble, a shallow glass water bowl next to it. Soft daylight. No package, no bag, no label, no logo, no brand name, no writing, no numbers, no humans.",
+    composition:
+      "Full frame, subject edge to edge, dog and bowls filling the whole width, no empty band. Photographic dog with no drawn lines at all on its body, no outline, no contour strokes on the dog or the bowls. Exactly 8 small confetti, only in the corners, no text, no numbers, no humans.",
+    decorations: ['confetti'],
+    notes: "Cover générée par scripts/generate-images.mjs (Gemini) le 2027-01-02 pour l'article avis-royal-canin-bichon-frise-adulte.",
+  },
+  {
     id: 'art-chien-peut-manger-citron',
     group: 'articles',
     ratio: '3:2',

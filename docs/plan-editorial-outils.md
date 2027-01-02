@@ -194,10 +194,10 @@ Titre : « {Modèle} : avis et composition ». Les marques alternent dans la lis
 - [ ] Hill's Medium Adulte Poulet (hill's medium adulte poulet)
 - [~] Real Nature Wilderness Senior True Country (real nature wilderness senior true country) → fiche indexée (real-nature-wilderness-senior-true-country-poulet-au-poisson, 01/01)
 - [x] Royal Canin Berger Allemand Chiot (royal canin berger allemand chiot) → avis-royal-canin-berger-allemand-chiot
-- [ ] Pro Plan Puppy Medium Healthy Start (pro plan puppy medium healthy start)
-- [ ] Hill's Medium Chiot Poulet (hill's medium chiot poulet)
-- [ ] Real Nature Wilderness Wild Valley Senior (real nature wilderness wild valley senior)
-- [ ] Royal Canin Bichon Frise Adulte (royal canin bichon frise adulte)
+- [~] Pro Plan Puppy Medium Healthy Start (pro plan puppy medium healthy start) → fiche indexée (pro-plan-puppy-medium-healthy-start-poulet, 02/01)
+- [~] Hill's Medium Chiot Poulet (hill's medium chiot poulet) → fiche indexée (hills-science-plan-medium-puppy-poulet, 02/01)
+- [~] Real Nature Wilderness Wild Valley Senior (real nature wilderness wild valley senior) → fiche indexée (real-nature-wilderness-wild-valley-senior, 02/01)
+- [x] Royal Canin Bichon Frise Adulte (royal canin bichon frise adulte) → avis-royal-canin-bichon-frise-adulte
 - [ ] Pro Plan Puppy Medium Sensitive Skin (pro plan puppy medium sensitive skin)
 - [ ] Hill's Oral Care Adult Poulet (hill's oral care adult poulet)
 - [ ] Royal Canin Boxer Adulte (royal canin boxer adulte)
